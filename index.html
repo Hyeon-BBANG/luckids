@@ -2,130 +2,238 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f8a47">
 <title>럭키즈 학급 플랫폼</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 따뜻하고 명랑한 초등 교실, 아이가 매일 아침 펼치는 공책
-   IDEA: 줄 공책 + 네잎클로버 도장판 — 글을 쓰면 클로버가 하나씩 자란다
-   PICTURE: 줄이 그어진 글똥누기 공책, 달력, 채점 리포트가 각 화면의 주인공
-   COLOUR and TYPE: 클로버 초록(주) · 공책 크림 노랑(보조) · 산호(강조) / Jua + Gowun Dodum
-   LAYOUT: 상단 바 + 탭 + 한 열 카드, 선생님 화면은 번호판 격자 + 목록 */
+/* VOICE: 아이들이 매일 아침 여는 다정한 앱 — 명랑하지만 정돈된 교실 도구
+   IDEA: 네잎클로버 마스코트 '럭키'가 사는 작은 정원, 글을 쓰면 클로버가 자란다
+   PICTURE: 입장 화면의 큰 럭키 일러스트, 학생 홈의 프로필 카드, 제출 축하 장면
+   COLOUR and TYPE: 클로버 초록(주) · 크림(바탕) · 햇살 노랑(보조) · 산호(강조) / Jua 제목 + Gowun Dodum 본문
+   LAYOUT: 학생은 앱처럼 프로필 카드 + 메뉴(휴대폰은 하단 탭바), 선생님은 왼쪽 메뉴 + 작업 영역 */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f8ee,#0f1a12);--paper:light-dark(#fffdf4,#18251b);--ink:light-dark(#1d2a1f,#e9f2e6);
---muted:light-dark(#5d6d5f,#a6b8a8);--green:light-dark(#2f9e4f,#4fb46c);--green-d:light-dark(#1f7a3a,#8fe0a5);
---green-l:light-dark(#dff2e2,#1f3a26);--yellow:light-dark(#ffe58a,#5a4b12);--yink:light-dark(#3b3000,#fff3c4);--coral:light-dark(#e2483a,#ff8a7d);
---coral-l:light-dark(#ffe3df,#3a1c19);--line:light-dark(#cfe3d2,#2c4232);--rule:light-dark(#b9d6f0,#2b4560)}
+--bg:light-dark(#f4f8ef,#0e1810);--paper:light-dark(#ffffff,#16241a);--soft:light-dark(#f7faf3,#1b2c20);--ink:light-dark(#18261b,#e8f2e5);
+--muted:light-dark(#5f6f61,#a4b7a7);--green:light-dark(#1f8a47,#3fae66);--green-d:light-dark(#166534,#8fe0a5);--forest:light-dark(#14532d,#0b2414);
+--green-l:light-dark(#e3f4e6,#1d3a25);--sun:light-dark(#ffd43b,#e0b520);--sun-l:light-dark(#fff6cf,#3d3410);--sink:light-dark(#4a3b00,#fff3c4);
+--coral:light-dark(#e8503f,#ff8a7d);--coral-l:light-dark(#ffe7e3,#3a1c19);--line:light-dark(#e2ebdf,#2a3d2e);
+--shadow:0 1px 2px rgba(20,83,45,.06),0 8px 24px rgba(20,83,45,.08);--r:24px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,h4,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.2;margin:0}
-h3{font-size:24px}h4{font-size:19px}
+h2{font-size:clamp(30px,5vw,46px)}h3{font-size:23px}h4{font-size:19px}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 18px;background:var(--green);color:#fff;font-family:Jua,sans-serif;font-size:18px}
-button.ghost{background:transparent;color:var(--green-d);border:2px solid var(--line)}
-button.warn{background:var(--coral)}
-button.small{min-height:36px;font-size:15px;padding:0 12px}
-button:disabled{opacity:.45;cursor:not-allowed}
+button{cursor:pointer;border:0;border-radius:16px;min-height:46px;padding:0 20px;background:var(--green);color:#fff;font-family:Jua,sans-serif;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,background .2s,box-shadow .2s;box-shadow:0 3px 0 var(--forest)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--forest)}
+button.ghost{background:var(--paper);color:var(--green-d);border:2px solid var(--line);box-shadow:none}
+button.warn{background:var(--coral);box-shadow:0 3px 0 #a3271a}
+button.small{min-height:36px;font-size:15px;padding:0 12px;border-radius:12px}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-input,select,textarea{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
-input[type=checkbox]{width:20px;height:20px;min-height:0}
-label{display:block;font-size:15px;color:var(--muted);margin:12px 0 4px}
-.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px) 60px}
-header.top{background:var(--green);color:#fff;padding:12px max(4vw,14px)}
-header.top .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header.top h1{font-size:30px;display:flex;align-items:center;gap:8px}
-header.top .who{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:15px}
-header.top .who button{background:rgba(255,255,255,.18);min-height:36px;font-size:15px}
-.mode{font-size:12px;background:var(--yellow);color:var(--yink);border-radius:99px;padding:2px 10px}
-.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,26px);margin-top:18px}
-.tabs{display:flex;gap:8px;margin-top:18px;overflow-x:auto;padding-bottom:4px}
-.tabs button{flex:none;background:var(--paper);color:var(--ink);border:2px solid var(--line)}
-.tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:26px}
-.hero h2{font-size:clamp(34px,6vw,52px);text-wrap:balance}
-.hero p{color:var(--muted)}
+input,select,textarea{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:10px 14px;min-height:46px;font-size:16px;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:none}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--green)}
+label{display:block;font-size:15px;color:var(--muted);margin:14px 0 6px}
 .muted{color:var(--muted);font-size:15px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .between{justify-content:space-between}
-.notice{background:var(--yellow);color:var(--yink);border-radius:16px;padding:12px 16px;margin-top:18px}
-.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 16px}
-.moods button{background:var(--bg);color:var(--ink);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 4px;min-height:70px;font-family:"Gowun Dodum";font-size:14px}
-.moods button span{font-size:28px;line-height:1.1}
+.card{background:var(--paper);border-radius:var(--r);padding:clamp(18px,3vw,28px);margin-top:16px;box-shadow:var(--shadow)}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-size:15px;z-index:50;max-width:90vw;text-align:center;box-shadow:var(--shadow)}
+
+/* 상단 바 */
+.top{background:var(--green);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,16px) 10px}
+.top .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.top .logo{display:flex;align-items:center;gap:8px;font-family:Jua;font-size:27px}
+.top .mode{font-size:12px;background:var(--sun);color:#3b2f00;border-radius:99px;padding:2px 10px}
+.top .who{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:15px}
+.top .who button{background:rgba(255,255,255,.16);box-shadow:none;min-height:36px;font-size:15px;padding:0 14px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+
+/* 입장 */
+.login{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(20px,5vw,56px)}
+.garden{position:relative;background:linear-gradient(180deg,light-dark(#dff3e3,#173222),light-dark(#c7ebcf,#123020));border-radius:32px;padding:28px;min-height:420px;overflow:hidden}
+.garden h2{position:relative;z-index:2;color:var(--forest);max-width:62%}
+:root[data-theme=dark] .garden h2{color:#e8f2e5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .garden h2{color:#e8f2e5}}
+.garden p{position:relative;z-index:2;max-width:58%;color:var(--muted)}
+.garden .hill{position:absolute;left:-10%;right:-10%;bottom:-60px;height:170px;background:light-dark(#9fd9ad,#1e4a2b);border-radius:50%}
+.garden .lucky{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:min(36%,220px);animation:bob 3.2s ease-in-out infinite}
+.garden .mini{position:absolute;width:38px;opacity:.9}
+.feat{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:60%}
+.feat span{background:var(--paper);border-radius:99px;padding:6px 12px;font-size:14px;box-shadow:var(--shadow);display:inline-flex;gap:6px;align-items:center}
+.feat svg.i{width:18px;height:18px;color:var(--green)}
+@keyframes bob2{50%{transform:translateY(-8px)}}@keyframes bob{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 10px)) rotate(-2deg)}}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:16px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--muted);box-shadow:none;min-height:42px}
+.seg button[aria-selected=true]{background:var(--paper);color:var(--green-d);box-shadow:var(--shadow)}
+.pinrow{display:flex;gap:8px}
+
+/* 학생 홈 */
+.profile{margin-top:18px;background:var(--forest);color:#fff;border-radius:28px;padding:20px clamp(18px,3vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;position:relative;overflow:hidden}
+.profile:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.avatar{width:72px;height:72px;border-radius:50%;background:#e3f4e6;display:grid;place-items:center}
+.avatar svg{width:58px}
+.profile h3{font-size:clamp(22px,4vw,28px)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-size:15px}
+.pill b{font-family:Jua;font-weight:400;font-size:18px}
+.pill svg.i{width:18px;height:18px}
+.notice{display:flex;gap:10px;align-items:flex-start;background:var(--sun-l);color:var(--sink);border-radius:18px;padding:12px 16px;margin-top:14px}
+.notice svg.i{color:#c49000;margin-top:3px}
+.nav{display:flex;gap:6px;margin-top:16px;background:var(--paper);border-radius:20px;padding:6px;box-shadow:var(--shadow);overflow-x:auto}
+.nav button{flex:1 0 auto;background:transparent;color:var(--muted);box-shadow:none;min-height:48px;font-size:17px;border-radius:14px}
+.nav button[aria-selected=true]{background:var(--green-l);color:var(--green-d)}
+.nav .cnt{background:var(--sun);color:#3b2f00;border-radius:99px;font-size:13px;padding:0 8px;font-family:"Gowun Dodum"}
+@media(max-width:700px){
+  body.student{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  body.student .nav{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:22px 22px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20;overflow:visible}
+  body.student .nav button{flex:1 1 0;flex-direction:column;gap:2px;font-size:12.5px;min-height:58px;padding:0 2px;font-family:"Gowun Dodum"}
+  body.student .nav .cnt{position:absolute;margin:-30px 0 0 26px}
+  body.student .nav button{position:relative}
+}
+
+/* 글쓰기 */
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.moods button{background:var(--soft);color:var(--ink);box-shadow:none;border:2px solid transparent;flex-direction:column;gap:0;padding:8px 4px;min-height:76px;font-family:"Gowun Dodum";font-size:14px}
+.moods button span{font-size:30px;line-height:1.15;transition:transform .2s}
 .moods button[aria-pressed=true]{border-color:var(--green);background:var(--green-l)}
-.note{background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);background-position:0 9px;border-left:6px solid var(--coral);line-height:34px;padding:8px 14px 8px 18px;min-height:220px;resize:vertical;font-size:17px}
-.essay{min-height:320px;line-height:1.8;resize:vertical}
+.moods button[aria-pressed=true] span{transform:scale(1.18)}
+.note{background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 33px,light-dark(#cfe3f4,#2b4560) 33px 34px);background-position:0 9px;border:2px solid var(--line);border-left:6px solid var(--coral);line-height:34px;padding:8px 14px 8px 18px;min-height:220px;resize:vertical;font-size:17px;border-radius:16px}
+.essay{min-height:320px;line-height:1.85;resize:vertical}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.chip{font-size:14px;border-radius:99px;padding:4px 12px;background:var(--green-l);color:var(--green-d)}
-.chip.ok{background:var(--green);color:#fff}
-.mission{margin-top:12px}
-.mission .bar{height:16px;border-radius:99px;background:var(--green-l);overflow:hidden}
-.mission .bar i{display:block;height:100%;background:var(--coral);border-radius:99px;transition:width .3s}
-.mission.done .bar i{background:var(--green)}
-.mission .lab{display:flex;justify-content:space-between;font-family:Jua;font-size:17px;margin-bottom:4px}
-.fb{border:3px dashed var(--green);border-radius:20px;padding:18px;margin-top:16px;background:var(--green-l);animation:pop .5s ease}
-.fb h4{color:var(--green-d)}
+.chip{font-size:14px;border-radius:99px;padding:4px 12px;background:var(--soft);color:var(--muted);border:1.5px solid var(--line)}
+.chip.ok{background:var(--green-l);color:var(--green-d);border-color:transparent}
+.mission{margin-top:14px}
+.mission .bar{height:14px;border-radius:99px;background:var(--soft);overflow:hidden}
+.mission .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9b6b,var(--coral));border-radius:99px;transition:width .35s}
+.mission.done .bar i{background:linear-gradient(90deg,#55c27a,var(--green))}
+.mission .lab{display:flex;justify-content:space-between;font-family:Jua;font-size:17px;margin-bottom:6px}
+.fb{border-radius:20px;padding:18px;margin-top:16px;background:var(--green-l);animation:pop .45s ease}
+.fb h4{color:var(--green-d);display:flex;gap:8px;align-items:center}
+.fb h4 svg{width:30px}
 .fb p{margin:8px 0}
-.fb .lab{font-family:Jua;color:var(--green-d);margin-right:6px}
+.fb .lab{display:inline-block;font-family:Jua;color:var(--green-d);background:var(--paper);border-radius:8px;padding:0 8px;margin-right:6px;font-size:15px}
 .stars{color:#e0a800;font-size:22px;letter-spacing:2px}
-.alertbox{border-color:var(--coral);background:var(--coral-l)}
-.tc{background:var(--yellow);color:var(--yink);border-radius:14px;padding:10px 14px;margin-top:10px}
-@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.fb,.mission .bar i{animation:none;transition:none}}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-.stat{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center;font-size:15px}
-.stat b{display:block;font-family:Jua;font-size:clamp(26px,5vw,36px);color:var(--green-d);font-weight:400}
-.entry{border-top:2px dashed var(--line);padding:14px 0}
+.alertbox{background:var(--coral-l)}
+.tc{background:var(--sun-l);color:var(--sink);border-radius:16px;padding:12px 16px;margin-top:10px}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--paper);border-radius:20px;padding:14px;text-align:center;font-size:15px;box-shadow:var(--shadow);color:var(--muted)}
+.stat b{display:block;font-family:Jua;font-size:clamp(26px,5vw,36px);color:var(--green-d);font-weight:400;line-height:1.2}
+.entry{border-top:1.5px solid var(--line);padding:16px 0}
 .entry:first-child{border-top:0;padding-top:0}
+.entry:last-child{padding-bottom:0}
 .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--muted)}
 .txt{white-space:pre-wrap;margin:6px 0}
+details summary{cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:12px}
-.tile{border-radius:14px;padding:8px 4px;text-align:center;background:var(--bg);border:2px solid var(--line);font-size:13px;min-height:64px}
-.tile b{display:block;font-family:Jua;font-size:18px;font-weight:400}
-.tile.done{background:var(--green-l);border-color:var(--green)}
-.tile.warn{background:var(--coral-l);border-color:var(--coral)}
+.tile{border-radius:16px;padding:8px 4px;text-align:center;background:var(--soft);font-size:13px;min-height:64px;color:var(--muted)}
+.tile b{display:block;font-family:Jua;font-size:18px;font-weight:400;color:var(--ink)}
+.tile.done{background:var(--green-l);color:var(--green-d)}
+.tile.warn{background:var(--coral-l);color:var(--coral)}
 .badge{font-size:13px;border-radius:99px;padding:2px 10px;background:var(--coral);color:#fff;white-space:nowrap}
-.badge.g{background:var(--green)}
-.bars .b{display:grid;grid-template-columns:6em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:15px;margin:6px 0}
-.bars .b i{display:block;height:14px;border-radius:99px;background:var(--green)}
+.badge.g{background:var(--green)}.badge.y{background:var(--sun);color:#3b2f00}.badge.n{background:var(--soft);color:var(--muted)}
+.bars .b{display:grid;grid-template-columns:6.2em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:15px;margin:8px 0 2px}
+.bars .b i{display:block;height:12px;border-radius:99px;background:var(--green)}
 .bars .b span:last-child{text-align:right;white-space:nowrap}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
 .cal .h{text-align:center;font-size:14px;color:var(--muted)}
-.cal button{background:var(--bg);color:var(--ink);border:2px solid var(--line);min-height:58px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-family:"Gowun Dodum";font-size:13px;border-radius:12px}
-.cal button.has{background:var(--green-l);border-color:var(--green)}
-.cal button.today{outline:2px solid var(--coral);outline-offset:-2px}
+.cal button{background:var(--soft);color:var(--ink);box-shadow:none;min-height:62px;padding:4px 0;flex-direction:column;justify-content:flex-start;gap:0;font-family:"Gowun Dodum";font-size:13px;border-radius:14px;position:relative}
+.cal button.has{background:var(--green-l)}
+.cal button.today{box-shadow:inset 0 0 0 2px var(--coral)}
 .cal button[aria-pressed=true]{background:var(--green);color:#fff}
-.cal button span{font-size:22px;line-height:1.2}
-.cal .empty{min-height:58px}
-.score{font-family:Jua;font-size:clamp(48px,10vw,72px);color:var(--green-d);line-height:1}
-.fix{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:2px 10px;margin:3px 4px 3px 0;font-size:15px}
+.cal button span{font-size:22px;line-height:1.25}
+.cal button em{position:absolute;right:4px;top:2px;font-style:normal;font-size:12px}
+.cal .empty{min-height:62px}
+.score{font-family:Jua;font-size:clamp(46px,9vw,66px);color:var(--green-d);line-height:1}
+.fix{display:inline-block;background:var(--paper);border-radius:10px;padding:2px 10px;margin:3px 4px 3px 0;font-size:15px}
 .fix s{color:var(--coral)}
-.secret{background:var(--green);color:#fff;border-radius:22px;padding:26px;text-align:center}
+.secret{background:linear-gradient(160deg,var(--green),var(--forest));color:#fff;border-radius:28px;padding:28px;text-align:center;margin-top:16px;position:relative;overflow:hidden}
 .secret .name{font-family:Jua;font-size:clamp(36px,8vw,56px);margin:8px 0}
-.reward{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:2px dashed var(--line)}
+.secret.reveal{background:linear-gradient(160deg,#ff8a6b,var(--coral))}
+.mcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px;border-radius:20px;background:var(--soft);margin-top:10px;cursor:pointer;border:2px solid transparent;text-align:left;color:var(--ink);box-shadow:none;width:100%;font-family:"Gowun Dodum";font-size:16px;min-height:0}
+.mcard[aria-pressed=true]{border-color:var(--green);background:var(--green-l)}
+.mcard .t{font-family:Jua;font-size:19px;display:block}
+.reward{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1.5px solid var(--line)}
 .reward:first-child{border-top:0}
+.reward .ic{width:48px;height:48px;border-radius:16px;background:var(--sun-l);display:grid;place-items:center;color:#c49000}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:400}
 td.n{text-align:right;white-space:nowrap}
-.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:8px 0}
-.checks label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:6px 8px;font-size:15px;cursor:pointer}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin:10px 0}
+.checks label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink);background:var(--soft);border-radius:12px;padding:8px;font-size:15px;cursor:pointer}
 .inline-q{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-size:15px;z-index:9;max-width:90vw;text-align:center}
-.hide{display:none!important}
-@media(max-width:600px){.hero{grid-template-columns:1fr}header.top h1{font-size:26px}.cal button{min-height:48px}.cal button span{font-size:18px}
- .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--muted)}}
+.empty-st{text-align:center;padding:10px 0}
+.empty-st svg{width:110px;margin:0 auto 6px;display:block}
+
+/* 선생님 */
+.tlayout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}
+.side{position:sticky;top:14px;background:var(--paper);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px}
+.side button{justify-content:flex-start;background:transparent;color:var(--muted);box-shadow:none;font-size:17px;border-radius:14px}
+.side button[aria-selected=true]{background:var(--green-l);color:var(--green-d)}
+.side .cls{padding:8px 12px 12px;border-bottom:1.5px solid var(--line);margin-bottom:6px}
+.tlayout .main>.card:first-child,.tlayout .main>.stats:first-child{margin-top:0}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
+.twocol>.card{margin-top:0}
+@media(max-width:900px){.tlayout{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto}.side .cls{display:none}.side button{flex:none}.twocol{grid-template-columns:1fr}}
+
+/* 축하 */
+.celebrate{position:fixed;inset:0;background:rgba(10,30,16,.55);display:grid;place-items:center;z-index:40;padding:20px;animation:fade .2s}
+.celebrate .box{background:var(--paper);border-radius:32px;padding:28px 26px;text-align:center;max-width:360px;width:100%;position:relative;animation:jump .5s cubic-bezier(.3,1.6,.5,1)}
+.celebrate .box svg.m{width:130px;margin:-80px auto 4px;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))}
+.celebrate .plus{font-family:Jua;font-size:30px;color:var(--green-d)}
+.burst{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.burst i{position:absolute;left:50%;top:30%;font-style:normal;font-size:22px;animation:fly 1s ease-out forwards}
+@keyframes fade{from{opacity:0}}@keyframes jump{from{transform:scale(.7);opacity:0}}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-width:700px){.login{grid-template-columns:1fr}.garden{min-height:0;padding-bottom:130px}.garden h2,.garden p{max-width:100%}.garden .lucky{width:110px;top:auto;bottom:14px;right:16px;transform:none;animation:bob2 3.2s ease-in-out infinite}.feat{max-width:calc(100% - 110px)}.profile{grid-template-columns:auto minmax(0,1fr)}.avatar{width:58px;height:58px}.avatar svg{width:46px}
+ .top .logo{font-size:23px}.top .who span{display:none}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--muted)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lucky" viewBox="0 0 120 130">
+      <path d="M60 78 q6 26 22 44" stroke="#2f7d3c" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g><circle cx="38" cy="38" r="26" fill="#3fae66"/><circle cx="82" cy="38" r="26" fill="#4cbb73"/><circle cx="38" cy="78" r="26" fill="#34a05a"/><circle cx="82" cy="78" r="26" fill="#3fae66"/>
+      <circle cx="60" cy="58" r="30" fill="#55c27a"/>
+      <path d="M30 26 q8 -8 18 -4" stroke="#8fe0a5" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+      <ellipse cx="49" cy="56" rx="4.2" ry="5.5" fill="#173a1f"/><ellipse cx="71" cy="56" rx="4.2" ry="5.5" fill="#173a1f"/>
+      <circle cx="50.5" cy="54" r="1.5" fill="#fff"/><circle cx="72.5" cy="54" r="1.5" fill="#fff"/>
+      <ellipse cx="41" cy="66" rx="5" ry="3" fill="#ff9b8a" opacity=".8"/><ellipse cx="79" cy="66" rx="5" ry="3" fill="#ff9b8a" opacity=".8"/>
+      <path d="M53 66 q7 7 14 0" stroke="#173a1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18v-0M12 9v11M12 9c-2-5-7-5-6-1.5C6.5 9 12 9 12 9zM12 9c2-5 7-5 6-1.5C17.5 9 12 9 12 9z"/></symbol>
+    <symbol id="i-clover" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.5"/><circle cx="15.5" cy="8.5" r="3.5"/><circle cx="8.5" cy="15.5" r="3.5"/><circle cx="15.5" cy="15.5" r="3.5"/><path d="M12 12l5 9"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21c4 0 7-2.6 7-6.5 0-4-3-6-4-9.5-2 2-2.5 4-2.5 5.5C11 9 9.5 8 9 6c-2.5 2.5-4 5.5-4 8.5C5 18.4 8 21 12 21z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </defs>
+</svg>
 <header class="top"><div class="in">
-  <h1><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><g fill="#fff"><circle cx="14" cy="14" r="8"/><circle cx="26" cy="14" r="8"/><circle cx="14" cy="26" r="8"/><circle cx="26" cy="26" r="8"/></g><path d="M20 22 q4 10 10 14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>럭키즈</h1>
+  <div class="logo"><svg width="34" height="34" viewBox="0 0 120 130" aria-hidden="true"><use href="#lucky"/></svg>럭키즈</div>
   <span class="mode" id="modeTag"></span>
   <div class="who" id="who"></div>
 </div></header>
 <main class="wrap" id="app"></main>
 <div class="toast hide" id="toast" role="status"></div>
+<div id="overlay"></div>
 
 <script>
 /* =========================================================
@@ -239,6 +347,59 @@ function assignManito(nos,excludes){
   throw '제외 조건이 너무 많아서 배정할 수 없어요. 제외 쌍을 줄여 주세요.';
 }
 
+
+/* ---------- 1년 글쓰기 미션 (3월~다음 해 2월, 한 달에 2개) ---------- */
+var MISSION_BANK=[
+ ['우리 반에 꼭 필요한 규칙 한 가지','쉬는 시간에 복도에서 걷는 규칙이 꼭 필요하다','복도에서 뛰다가 부딪히는 일이 많다','지난주에 친구가 뛰다가 넘어져서 무릎을 다쳤다'],
+ ['학급 회장은 꼭 있어야 할까?','학급 회장은 꼭 있어야 한다','반 의견을 모아 선생님께 전할 사람이 필요하다','회의 때 사회를 보는 사람이 없으면 시간이 오래 걸린다'],
+ ['교실에서 휴대폰을 걷어야 할까?','수업 시간에는 휴대폰을 걷어야 한다','알림 소리 때문에 수업에 집중하기 어렵다','쉬는 시간에도 휴대폰만 보면 친구와 대화가 줄어든다'],
+ ['급식 시간에 좋아하는 친구와 앉아도 될까?','급식 시간에는 좋아하는 친구와 앉아도 된다','편한 친구와 먹으면 밥을 더 즐겁게 먹을 수 있다','자리 때문에 다투는 시간이 줄어든다'],
+ ['숙제는 꼭 필요할까?','숙제는 조금은 꼭 필요하다','배운 내용을 집에서 한 번 더 익힐 수 있다','스스로 공부하는 습관을 기를 수 있다'],
+ ['어린이날에 학교 행사가 더 필요할까?','어린이날 즈음에 학교 행사가 더 필요하다','친구들과 함께 즐거운 추억을 만들 수 있다','평소에 못 해 본 활동을 경험할 수 있다'],
+ ['교실에 반려 식물을 키워야 할까?','교실에서 반려 식물을 키워야 한다','식물을 돌보면서 책임감을 기를 수 있다','초록색 식물이 있으면 교실 공기와 기분이 좋아진다'],
+ ['일회용품 사용을 줄여야 할까?','일회용품 사용을 줄여야 한다','버려진 플라스틱이 바다 생물을 아프게 한다','텀블러를 쓰면 쓰레기가 눈에 띄게 줄어든다'],
+ ['방학 숙제는 없어도 될까?','방학 숙제는 스스로 정한 한 가지만 있으면 된다','방학에는 하고 싶은 것을 마음껏 경험해야 한다','스스로 정한 숙제는 더 끝까지 하게 된다'],
+ ['더운 날 체육은 실내에서 해야 할까?','더운 날 체육은 실내에서 해야 한다','햇볕이 강하면 어지럽고 위험하다','실내에서도 충분히 재미있는 운동을 할 수 있다'],
+ ['2학기 짝은 스스로 정해도 될까?','짝은 선생님이 정하는 것이 좋다','스스로 정하면 소외되는 친구가 생길 수 있다','새로운 친구와 친해질 기회가 생긴다'],
+ ['운동회 종목을 학생이 정해도 될까?','운동회 종목은 학생이 정해야 한다','우리가 원하는 종목이면 더 열심히 참여한다','학급 회의로 정하면 모두의 의견을 들을 수 있다'],
+ ['추석에 꼭 고향에 가야 할까?','추석에는 가능하면 가족을 만나러 가야 한다','오랜만에 친척과 이야기를 나눌 수 있다','명절의 의미를 몸으로 느낄 수 있다'],
+ ['한글날을 더 의미 있게 보내려면?','한글날에는 우리말 바르게 쓰기 활동을 해야 한다','줄임말과 외계어를 너무 많이 쓰고 있다','바른 말을 쓰면 오해와 다툼이 줄어든다'],
+ ['독서 시간을 늘려야 할까?','아침 독서 시간을 늘려야 한다','책을 읽으면 생각하는 힘이 자란다','아침에 책을 읽으면 하루를 차분하게 시작할 수 있다'],
+ ['학교에 매점이 있어야 할까?','학교에 건강한 간식만 파는 매점이 있으면 좋겠다','배가 고프면 수업에 집중하기 어렵다','건강한 간식만 팔면 걱정도 줄어든다'],
+ ['동물원은 꼭 필요할까?','동물원은 동물을 보호하는 곳으로 바뀌어야 한다','좁은 우리에서 동물이 스트레스를 받는다','멸종 위기 동물을 보호하는 역할은 꼭 필요하다'],
+ ['초등학생에게 스마트폰 사용 시간 제한이 필요할까?','초등학생에게 스마트폰 사용 시간 제한이 필요하다','스마트폰을 오래 하면 눈이 나빠지고 잠을 늦게 잔다','가족이나 친구와 이야기하는 시간이 줄어든다'],
+ ['급식 잔반을 줄이려면 어떻게 해야 할까?','','',''],
+ ['겨울 방학 계획, 무엇을 가장 먼저 해야 할까?','','',''],
+ ['새해 우리 반 목표 한 가지','','',''],
+ ['AI에게 숙제를 도와 달라고 해도 될까?','','',''],
+ ['졸업식은 어떤 모습이면 좋을까?','','',''],
+ ['다음 학년에게 꼭 전하고 싶은 한 가지','','','']];
+function yearMissions(today){
+  var y=Number(today.slice(0,4)), mo=Number(today.slice(5,7)); if(mo<3) y-=1;
+  var out=[], k=0;
+  for(var i=0;i<12;i++){ var yy=y+Math.floor((2+i)/12), mm=(2+i)%12+1, last=new Date(Date.UTC(yy,mm,0)).getUTCDate(), pre=yy+'-'+(mm<10?'0':'')+mm+'-';
+    out.push({id:'y'+yy+'-'+mm+'a',topic:MISSION_BANK[k++][0],minChars:i<2?150:200,start:pre+'01',end:pre+'14'});
+    out.push({id:'y'+yy+'-'+mm+'b',topic:MISSION_BANK[k++][0],minChars:i<2?150:200,start:pre+'15',end:pre+last}); }
+  return out;
+}
+
+/* ---------- 짝 배정 (제외 쌍 지키고, 지난 짝과는 되도록 다시 안 만나게) ---------- */
+function assignPairs(nos,excludes,prevRounds){
+  if(nos.length<2) throw '짝은 2명 이상일 때 정할 수 있어요.';
+  var bad={}; (excludes||[]).forEach(function(p){ bad[p[0]+'-'+p[1]]=1; bad[p[1]+'-'+p[0]]=1; });
+  var met={}; (prevRounds||[]).slice(-3).forEach(function(r){ r.pairs.forEach(function(g){ g.forEach(function(a){ g.forEach(function(b){ if(a!==b) met[a+'-'+b]=1; }); }); }); });
+  var best=null, bestCost=1e9;
+  for(var t=0;t<3000;t++){
+    var a=nos.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x; }
+    var groups=[]; for(var k=0;k+1<a.length;k+=2) groups.push([a[k],a[k+1]]); if(a.length%2) groups[groups.length-1].push(a[a.length-1]);
+    var ok=true, cost=0;
+    groups.forEach(function(g){ g.forEach(function(p){ g.forEach(function(q){ if(p!==q){ if(bad[p+'-'+q]) ok=false; if(met[p+'-'+q]) cost++; } }); }); });
+    if(ok&&cost<bestCost){ best=groups; bestCost=cost; if(!cost) break; }
+  }
+  if(!best) throw '제외 조건이 너무 많아서 짝을 정할 수 없어요.';
+  return best;
+}
+
 /* ---------- 클로버 ---------- */
 function cloversOf(no,D){
   var n=0;
@@ -249,17 +410,25 @@ function cloversOf(no,D){
 }
 
 var DEFAULT_SETTINGS = {className:'우리 반',classCode:'LUCKY',teacherPin:'1234',minLines:3,
-  mission:{id:'m1',topic:'초등학생에게 스마트폰 사용 시간 제한이 필요할까?',minChars:200,on:true},
+  missions:[{id:'m1',topic:'초등학생에게 스마트폰 사용 시간 제한이 필요할까?',minChars:200,start:'',end:''}],
   rewards:[{id:'r1',name:'자리 바꾸기권',cost:10},{id:'r2',name:'급식 먼저 먹기',cost:15},{id:'r3',name:'선생님과 점심 데이트',cost:20},{id:'r4',name:'숙제 하루 면제',cost:25}],
   notices:[{id:'n1',date:'',text:'오늘은 글똥누기 3줄 이상 쓰기! 기분 + 있었던 일 + 그 이유를 꼭 넣어 봐요.'}],
-  manito:{pairs:[],excludes:[],revealed:false,startedAt:''}};
+  manito:{pairs:[],excludes:[],revealed:false,startedAt:'',history:[]},partners:{rounds:[]}};
+
+/* ---------- 글쓰기 미션 일정 ---------- */
+function missionsOf(S){
+  if(!S.missions){ var m=S.mission; S.missions=m?[{id:m.id,topic:m.topic,minChars:m.minChars,start:'',end:m.on===false?'2000-01-01':''}]:[]; delete S.mission; }
+  return S.missions;
+}
+function missionStatus(m,today){ if(m.start&&today<m.start) return 'upcoming'; if(m.end&&today>m.end) return 'closed'; return 'open'; }
+function withStatus(list,today){ return list.map(function(m){ var c=JSON.parse(JSON.stringify(m)); c.status=missionStatus(m,today); return c; }); }
 
 /* ---------- 요청 처리 ----------
    R: 저장소 { all(table), put(table,obj), del(table,id), settings(), saveSettings(s) }
    hooks: { ai(kind,payload) } (서버에서만, 없으면 규칙 피드백) */
 function runAction(R,p,hooks){
   hooks=hooks||{};
-  var S=R.settings();
+  var S=R.settings(); missionsOf(S);
   function pub(s){ return {no:s.no,name:s.name}; }
   function needCode(){ if(String(p.code||'').trim().toUpperCase()!==String(S.classCode).toUpperCase()) throw '접속 코드가 맞지 않아요.'; }
   function student(){ needCode(); var s=R.all('students').filter(function(x){return x.no==p.no;})[0];
@@ -281,17 +450,21 @@ function runAction(R,p,hooks){
     case 'teacherLogin': teacher(); return true;
     case 'home': { var me=student(), D=data(), M=S.manito||{};
       var giveTo=(M.pairs||[]).filter(function(x){return x[0]==me.no;})[0], getFrom=(M.pairs||[]).filter(function(x){return x[1]==me.no;})[0], names=nameMap();
-      return {me:pub(me),className:S.className,minLines:S.minLines,mission:S.mission,rewards:S.rewards,notice:(S.notices||[]).slice(-1)[0]||null,
+      return {me:pub(me),className:S.className,minLines:S.minLines,missions:withStatus(S.missions,today).filter(function(m){return m.status!=='upcoming';}),rewards:S.rewards,notice:(S.notices||[]).slice(-1)[0]||null,
         diaries:D.diaries.filter(function(d){return d.no==me.no;}),essays:D.essays.filter(function(e){return e.no==me.no;}),
         ledger:D.ledger.filter(function(l){return l.no==me.no;}),clovers:cloversOf(me.no,D),
-        manito:{started:!!(M.pairs&&M.pairs.length),revealed:!!M.revealed,giveTo:giveTo?names[giveTo[1]]||'':'',getFrom:(M.revealed&&getFrom)?names[getFrom[0]]||'':''}}; }
+        manito:{started:!!(M.pairs&&M.pairs.length),revealed:!!M.revealed,giveTo:giveTo?names[giveTo[1]]||'':'',getFrom:(M.revealed&&getFrom)?names[getFrom[0]]||'':'',startedAt:M.startedAt||'',
+          history:(M.history||[]).map(function(hh){ var g=hh.pairs.filter(function(x){return x[0]==me.no;})[0], f=hh.pairs.filter(function(x){return x[1]==me.no;})[0];
+            return {startedAt:hh.startedAt,endedAt:hh.endedAt,giveTo:g?names[g[1]]||'':'',getFrom:f?names[f[0]]||'':''}; }).reverse()},
+        partners:((S.partners&&S.partners.rounds)||[]).map(function(r){ var g=r.pairs.filter(function(x){return x.indexOf(me.no)>=0;})[0]||[];
+          return {date:r.date,names:g.filter(function(n){return n!=me.no;}).map(function(n){return names[n]||(n+'번');})}; }).reverse()}; }
     case 'submitDiary': { var me2=student(), text=String(p.text||'').slice(0,3000);
       if(countLines(text)<S.minLines) throw S.minLines+'줄 이상 써 주세요.'; if(MOOD_KEYS.indexOf(p.mood)<0) throw '오늘 기분을 골라 주세요.';
       var al=isAlert(text), fb=null; if(!al&&hooks.ai) fb=hooks.ai('diary',{mood:p.mood,text:text}); if(!fb) fb=diaryFeedback(p.mood,text); fb.alert=al;
       var old=R.all('diaries').filter(function(d){return d.no==me2.no&&d.date===today;})[0];
       var d={id:old?old.id:'d'+now+'_'+me2.no,date:today,no:me2.no,name:me2.name,mood:p.mood,text:text,feedback:fb,teacherComment:old?old.teacherComment:'',alert:al,createdAt:now};
       R.put('diaries',d); return d; }
-    case 'submitEssay': { var me3=student(), mi=S.mission; if(!mi||!mi.on) throw '지금은 글쓰기 미션이 없어요.';
+    case 'submitEssay': { var me3=student(), mi=S.missions.filter(function(m){return m.id===p.missionId;})[0]; if(!mi||missionStatus(mi,today)!=='open') throw '지금은 제출할 수 없는 미션이에요.';
       var tx=String(p.text||'').slice(0,6000), ti=String(p.title||'').trim().slice(0,60);
       if(!ti) throw '제목을 써 주세요.'; if(charCount(tx)<mi.minChars) throw mi.minChars+'자 이상 써야 제출할 수 있어요.';
       var rep=null; if(hooks.ai) rep=hooks.ai('essay',{topic:mi.topic,title:ti,text:tx}); var base=gradeEssay(ti,tx,mi.minChars);
@@ -305,7 +478,15 @@ function runAction(R,p,hooks){
 
     /* ---- 선생님 ---- */
     case 'tDay': teacher(); return {students:R.all('students').map(pub),diaries:R.all('diaries').filter(function(d){return d.date===p.date;}),minLines:S.minLines};
-    case 'tEssays': teacher(); return {students:R.all('students').map(pub),mission:S.mission,essays:R.all('essays').filter(function(e){return e.missionId===S.mission.id;})};
+    case 'tEssays': { teacher(); var ms=withStatus(S.missions,today), cur=ms.filter(function(m){return m.id===p.missionId;})[0]||ms.filter(function(m){return m.status==='open';})[0]||ms[ms.length-1]||null;
+      var all=R.all('essays'); ms.forEach(function(m){ m.count=all.filter(function(e){return e.missionId===m.id;}).length; });
+      return {students:R.all('students').map(pub),missions:ms,mission:cur,essays:cur?all.filter(function(e){return e.missionId===cur.id;}):[]}; }
+    case 'tMissionSave': { teacher(); var q2=p.mission||{}, topic=String(q2.topic||'').trim().slice(0,100); if(!topic) throw '미션 주제를 써 주세요.';
+      var dt=/^\d{4}-\d{2}-\d{2}$/, st2=dt.test(q2.start||'')?q2.start:'', en=dt.test(q2.end||'')?q2.end:''; if(st2&&en&&en<st2) throw '마감일이 시작일보다 빨라요.';
+      var obj={id:q2.id||'m'+now,topic:topic,minChars:Math.max(50,Math.min(2000,Number(q2.minChars)||200)),start:st2,end:en};
+      var ix=S.missions.map(function(m){return m.id;}).indexOf(obj.id); if(ix>=0) S.missions[ix]=obj; else S.missions.push(obj);
+      R.saveSettings(S); return obj; }
+    case 'tMissionDelete': teacher(); S.missions=S.missions.filter(function(m){return m.id!==p.id;}); R.saveSettings(S); return true;
     case 'tAll': teacher(); return data();
     case 'tComment': { teacher(); var tb=p.kind==='essay'?'essays':'diaries', it=R.all(tb).filter(function(x){return x.id===p.id;})[0]; if(!it) throw '글을 찾을 수 없어요.';
       it.teacherComment=String(p.comment||'').slice(0,500); R.put(tb,it); return true; }
@@ -315,8 +496,6 @@ function runAction(R,p,hooks){
       if(q.classCode!=null){ var cc=String(q.classCode).trim().toUpperCase(); if(!/^[A-Z0-9]{3,10}$/.test(cc)) throw '접속 코드는 영어·숫자 3~10자예요.'; S.classCode=cc; }
       if(q.teacherPin){ if(String(q.teacherPin).length<4) throw '선생님 비밀번호는 4자 이상이에요.'; S.teacherPin=String(q.teacherPin); }
       if(q.minLines!=null) S.minLines=Math.max(1,Math.min(10,Number(q.minLines)||3));
-      if(q.mission){ var nm2=q.mission, changed=nm2.topic!=null&&nm2.topic!==S.mission.topic;
-        S.mission={id:changed?'m'+now:S.mission.id,topic:nm2.topic!=null?String(nm2.topic).slice(0,100):S.mission.topic,minChars:Math.max(50,Math.min(2000,Number(nm2.minChars)||S.mission.minChars)),on:nm2.on!=null?!!nm2.on:S.mission.on}; }
       if(q.rewards) S.rewards=q.rewards.filter(function(r){return r.name;}).map(function(r,i){return {id:r.id||'r'+now+i,name:String(r.name).slice(0,30),cost:Math.max(1,Number(r.cost)||1)};});
       if(q.notice){ S.notices=(S.notices||[]).concat([{id:'n'+now,date:today,text:String(q.notice).slice(0,500)}]).slice(-20); }
       R.saveSettings(S); return true; }
@@ -328,7 +507,7 @@ function runAction(R,p,hooks){
       return true; }
     case 'tLedger': { teacher(); var D2=data(); return {ledger:D2.ledger,balances:R.all('students').map(function(s){return {no:s.no,name:s.name,clovers:cloversOf(s.no,D2)};})}; }
     case 'tLedgerDone': { teacher(); var it2=R.all('ledger').filter(function(x){return x.id===p.id;})[0]; if(it2){ it2.status='완료'; R.put('ledger',it2); } return true; }
-    case 'tManito': { teacher(); var M2=S.manito||{}, nm3=nameMap(); return {students:R.all('students').map(pub),excludes:M2.excludes||[],revealed:!!M2.revealed,startedAt:M2.startedAt||'',
+    case 'tManito': { teacher(); var M2=S.manito||{}, nm3=nameMap(); return {students:R.all('students').map(pub),excludes:M2.excludes||[],revealed:!!M2.revealed,startedAt:M2.startedAt||'',history:(M2.history||[]).map(function(x){return {startedAt:x.startedAt,endedAt:x.endedAt};}),
       pairs:(M2.pairs||[]).map(function(x){return {from:x[0],fromName:nm3[x[0]]||'?',to:x[1],toName:nm3[x[1]]||'?'};})}; }
     case 'tManitoExclude': { teacher(); var M3=S.manito=S.manito||{pairs:[],excludes:[]}, a=Number(p.a), b=Number(p.b);
       if(p.remove){ M3.excludes=(M3.excludes||[]).filter(function(x){return !((x[0]==a&&x[1]==b)||(x[0]==b&&x[1]==a));}); }
@@ -337,7 +516,14 @@ function runAction(R,p,hooks){
     case 'tManitoStart': { teacher(); var M4=S.manito=S.manito||{excludes:[]};
       M4.pairs=assignManito(R.all('students').map(function(s){return s.no;}),M4.excludes); M4.revealed=false; M4.startedAt=today; R.saveSettings(S); return true; }
     case 'tManitoReveal': teacher(); S.manito.revealed=!!p.on; R.saveSettings(S); return true;
-    case 'tManitoReset': teacher(); S.manito.pairs=[]; S.manito.revealed=false; S.manito.startedAt=''; R.saveSettings(S); return true;
+    case 'tManitoReset': teacher(); if(S.manito.pairs&&S.manito.pairs.length){ (S.manito.history=S.manito.history||[]).push({startedAt:S.manito.startedAt,endedAt:today,pairs:S.manito.pairs}); }
+      S.manito.pairs=[]; S.manito.revealed=false; S.manito.startedAt=''; R.saveSettings(S); return true;
+    case 'tPartners': { teacher(); var nm4=nameMap(), P=S.partners||{rounds:[]};
+      return {students:R.all('students').map(pub),excludes:(S.manito&&S.manito.excludes)||[],rounds:P.rounds.map(function(r){ return {id:r.id,date:r.date,groups:r.pairs.map(function(g){ return g.map(function(n){ return {no:n,name:nm4[n]||'?'}; }); })}; }).reverse()}; }
+    case 'tPartnerStart': { teacher(); var P2=S.partners=S.partners||{rounds:[]};
+      P2.rounds.push({id:'p'+now,date:today,pairs:assignPairs(R.all('students').map(function(s){return s.no;}),(S.manito&&S.manito.excludes)||[],P2.rounds)});
+      R.saveSettings(S); return true; }
+    case 'tPartnerUndo': teacher(); if(S.partners&&S.partners.rounds.length) S.partners.rounds.pop(); R.saveSettings(S); return true;
   }
   throw '알 수 없는 요청이에요.';
 }
@@ -349,39 +535,84 @@ const MOODS=[{k:'best',e:'😄'},{k:'good',e:'🙂'},{k:'excited',e:'🤩'},{k:'
 const moodOf=k=>MOODS.find(m=>m.k===k)||MOODS[3];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const korDate=s=>{const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')';};
+const ic=(n,c='')=>`<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const lucky=(w=60,c='')=>`<svg class="${c}" width="${w}" viewBox="0 0 120 130" aria-hidden="true"><use href="#lucky"/></svg>`;
+const korDate=s=>{if(!s)return '';const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')';};
+const shortDate=s=>{if(!s)return '';const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate();};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),2800);}
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
-/* 미리보기처럼 form 제출이 막힌 곳에서도 동작하도록 클릭·Enter로 처리 */
 function onGo(form,fn){form.querySelectorAll('button:not([type=button])').forEach(b=>{b.type='button';b.onclick=fn;});
   form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();fn();}});}
-/* 확인 창 대신 버튼 옆에 '정말요?'를 띄움 */
 function confirmBtn(btn,question,fn){btn.onclick=()=>{const s=document.createElement('span');s.className='inline-q';s.innerHTML=`${esc(question)} <button class="small warn" type="button">네</button><button class="small ghost" type="button">아니요</button>`;
   btn.replaceWith(s);const [y,n]=s.querySelectorAll('button');y.onclick=fn;n.onclick=()=>s.replaceWith(btn);};}
+function celebrate(title,sub,plus){return new Promise(res=>{const o=$('#overlay');
+  const parts=Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2,r=110+Math.random()*60;return `<i style="--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--r:${Math.random()*360}deg">🍀</i>`;}).join('');
+  o.innerHTML=`<div class="celebrate" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="box"><div class="burst">${parts}</div>${lucky(130,'m')}<h3>${esc(title)}</h3><p class="muted" style="margin:6px 0">${esc(sub)}</p>${plus?`<div class="plus">+${plus} 🍀</div>`:''}<button type="button" id="cok" style="width:100%;margin-top:14px">피드백 보러 가기</button></div></div>`;
+  const close=()=>{o.innerHTML='';res();};$('#cok').onclick=close;$('#cok').focus();});}
 
 /* ---------- 체험 모드 저장소 ---------- */
-const KEY='luckids-demo-v2';let mem=null;
+const KEY='luckids-demo-v6';let mem=null;
 function seedDB(){
   const names=['김하늘','이도윤','박서연','최지호','정하린','강민준','조예린','윤시우','장수아','임준서','한지안','오태윤','서다은','신우진','권나윤','황현우','안채원','송건우','류소율','전은호'];
-  const t=kstToday(), d=new Date(t+'T00:00:00'), back=n=>{const x=new Date(d);x.setDate(d.getDate()-n);return ymd(x);};
+  const t=kstToday(), d0=new Date(t+'T00:00:00'), back=n=>{const x=new Date(d0);x.setDate(d0.getDate()-n);return ymd(x);};
+  const h=s=>hashStr(String(s));
   const db={students:names.map((n,i)=>({id:String(i+1),no:i+1,name:n,pin:'0000',createdAt:0})),diaries:[],essays:[],ledger:[],settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS))};
-  db.settings.notices[0].date=t;
-  const S=[[1,0,'best','어제 저녁에 가족이랑 고기를 먹었다.\n오랜만에 외식이라 정말 행복했다.\n왜냐하면 아빠가 요즘 바빠서 같이 밥을 못 먹었기 때문이다.'],
-    [2,0,'tired','오늘 아침에 늦잠을 잤다.\n엄마가 깨워서 겨우 일어났다.\n어제 늦게까지 게임을 해서 그런 것 같다. 오늘은 일찍 자야겠다.'],
-    [3,0,'excited','이번 주말에 사촌 동생이 놀러 온다.\n같이 보드게임을 하기로 했다.\n벌써부터 설레서 잠이 안 올 것 같다.'],
-    [5,0,'sad','어제 학원에서 단어 시험을 봤다.\n열심히 외웠는데 많이 틀려서 속상했다.\n그래도 다음엔 더 잘하고 싶다.'],
-    [7,0,'soso','오늘은 그냥 평범한 날이다.\n아침에 밥을 먹고 학교에 왔다.\n그리고 친구랑 이야기를 했다.'],
-    [1,1,'good','어제는 체육 시간에 피구를 했다.\n우리 팀이 이겨서 기뻤다.\n내가 마지막까지 살아남았기 때문이다.'],
-    [1,2,'worry','내일 수학 단원평가가 있다.\n분수 나눗셈이 아직 헷갈려서 걱정된다.\n오늘 저녁에 문제집을 풀어 봐야겠다.'],
-    [1,4,'excited','오늘 아침에 눈이 왔다.\n첫눈이라서 너무 설렜다.\n쉬는 시간에 친구들이랑 눈사람을 만들 것이다.']];
-  S.forEach(([no,ago,mood,text],i)=>db.diaries.push({id:'d'+i,date:back(ago),no,name:names[no-1],mood,text,feedback:diaryFeedback(mood,text),teacherComment:i===0?'가족과의 시간이 정말 소중했겠구나! 🍀':'',alert:false,createdAt:Date.now()-i*6e5}));
-  const ess=' 요즘 많은 초등학생이 스마트폰을 오래 사용합니다. 나는 초등학생에게 스마트폰 사용 시간 제한이 필요하다고 생각합니다.\n 첫째, 스마트폰을 오래 하면 눈이 나빠지고 잠을 늦게 자게 됩니다. 실제로 저도 밤에 영상을 보다가 늦게 자서 다음 날 수업 시간에 졸았던 적이 있습니다.\n 둘째, 스마트폰 때문에 가족이나 친구와 이야기하는 시간이 줄어듭니다. 예를 들어 저녁을 먹을 때도 휴대폰만 보면 대화를 할 수 없습니다.\n 따라서 하루 사용 시간을 정해 두고 지키는 것이 필요합니다. 스스로 시간을 정하면 더 건강하고 즐겁게 생활할 수 있을 것입니다.';
-  db.essays.push({id:'e1',date:t,no:3,name:names[2],missionId:'m1',topic:db.settings.mission.topic,title:'스마트폰, 시간을 정해서 쓰자',text:ess,report:gradeEssay('',ess,200),teacherComment:'',alert:false,createdAt:Date.now()});
-  db.ledger.push({id:'l1',date:t,no:1,name:names[0],delta:5,reason:'청소 당번 최고!',status:'지급',createdAt:Date.now()});
-  db.ledger.push({id:'l2',date:t,no:3,name:names[2],delta:-10,reason:'자리 바꾸기권 교환',status:'요청',createdAt:Date.now()});
-  db.ledger.push({id:'l3',date:t,no:3,name:names[2],delta:12,reason:'발표왕',status:'지급',createdAt:Date.now()});
-  db.settings.manito.excludes=[[4,6]];
+  const st=db.settings;
+  st.notices=[{id:'n0',date:back(6),text:'다음 주 월요일부터 글쓰기 미션이 새로 열려요. 주제를 미리 생각해 봐요!'},{id:'n1',date:back(2),text:'금요일은 체육복 입고 오기. 피구 대회가 있어요.'},{id:'n2',date:t,text:'오늘은 글똥누기 3줄 이상 쓰기! 기분 + 있었던 일 + 그 이유를 꼭 넣어 봐요.'}];
+  st.missions=yearMissions(t);
+  /* 글똥누기 예시 */
+  const D=[['best','어제 저녁에 가족이랑 고기를 먹었다.\n오랜만에 외식이라 정말 행복했다.\n왜냐하면 아빠가 요즘 바빠서 같이 밥을 못 먹었기 때문이다.'],
+    ['tired','오늘 아침에 늦잠을 잤다.\n엄마가 깨워서 겨우 일어났다.\n어제 늦게까지 게임을 해서 그런 것 같다. 오늘은 일찍 자야겠다.'],
+    ['excited','이번 주말에 사촌 동생이 놀러 온다.\n같이 보드게임을 하기로 했다.\n벌써부터 설레서 잠이 안 올 것 같다.'],
+    ['sad','어제 학원에서 단어 시험을 봤다.\n열심히 외웠는데 많이 틀려서 속상했다.\n그래도 다음엔 더 잘하고 싶다.'],
+    ['soso','오늘은 그냥 평범한 날이다.\n아침에 밥을 먹고 학교에 왔다.\n그리고 친구랑 이야기를 했다.'],
+    ['good','어제는 체육 시간에 피구를 했다.\n우리 팀이 이겨서 기뻤다.\n내가 마지막까지 살아남았기 때문이다.'],
+    ['worry','내일 수학 단원평가가 있다.\n분수 나눗셈이 아직 헷갈려서 걱정된다.\n오늘 저녁에 문제집을 풀어 봐야겠다.'],
+    ['excited','오늘 아침에 눈이 왔다.\n첫눈이라서 너무 설렜다.\n쉬는 시간에 친구들이랑 눈사람을 만들 것이다.'],
+    ['good','어제 강아지랑 공원에 산책을 갔다.\n강아지가 신나서 뛰어다니는 모습이 귀여웠다.\n덕분에 나도 기분이 좋아졌다.'],
+    ['angry','어제 동생이 내 색연필을 허락 없이 썼다.\n아끼던 거라서 화가 났다.\n다음부터는 먼저 물어보라고 말해야겠다.'],
+    ['best','어제 수영 대회에서 2등을 했다.\n한 달 동안 연습해서 너무 뿌듯했다.\n엄마가 맛있는 떡볶이를 사 주셨다.'],
+    ['soso','오늘 아침은 조금 쌀쌀했다.\n버스를 기다리면서 노래를 들었다.\n특별한 일은 없었지만 괜찮은 아침이다.'],
+    ['tired','어제 저녁에 태권도를 두 시간이나 했다.\n다리가 아파서 계단을 오르기 힘들었다.\n오늘은 스트레칭을 꼭 해야겠다.'],
+    ['good','어제 할머니 댁에 갔다.\n할머니가 만들어 주신 김치전이 정말 맛있었다.\n다음 주에 또 가고 싶다.'],
+    ['sad','어제 키우던 화분의 꽃이 시들었다.\n물을 자주 못 줘서 미안했다.\n새 씨앗을 심어서 다시 잘 키워 보고 싶다.'],
+    ['excited','오늘 6교시에 과학 실험을 한다.\n화산 폭발 실험이라고 해서 너무 기대된다.\n왜냐하면 지난번 실험이 정말 재밌었기 때문이다.'],
+    ['worry','오늘 발표 순서가 내 차례다.\n사람들 앞에서 말하는 게 아직 긴장된다.\n어제 거울 보고 연습했으니 잘할 수 있을 것 같다.'],
+    ['good','어제 친구랑 도서관에 갔다.\n재미있는 탐정 소설을 빌렸다.\n오늘 쉬는 시간에 이어서 읽을 거다.'],
+    ['angry','어제 축구를 하다가 친구랑 말다툼을 했다.\n반칙이 아니었는데 반칙이라고 해서 억울했다.\n오늘은 먼저 이야기해서 풀고 싶다.'],
+    ['best','어제가 내 생일이었다.\n친구들이 깜짝 편지를 써 줘서 감동이었다.\n오늘 하루도 행복할 것 같다.'],
+    ['soso','어제는 숙제를 하고 일찍 잤다.\n오늘 아침에는 시리얼을 먹었다.\n그냥 그런 하루가 될 것 같다.'],
+    ['tired','어제 밤에 비가 많이 와서 잠을 설쳤다.\n천둥소리가 너무 커서 자꾸 깼다.\n그래서 지금 졸리다.']];
+  const pickD=k=>D[h(k)%D.length];
+  const days=[];for(let i=1;i<=21;i++){const x=new Date(d0);x.setDate(d0.getDate()-i);if(x.getDay()%6)days.push(ymd(x));}
+  const TC=['오늘도 솔직하게 써 줘서 고마워!','이유까지 쓴 거 정말 멋지다 👍','선생님도 그 마음 알 것 같아.','다음 이야기도 기대할게!','푹 쉬고 오늘도 힘내자!'];
+  let n=0;const addD=(no,date,mood,text,tc)=>db.diaries.push({id:'d'+(n++),date,no,name:names[no-1],mood,text,feedback:diaryFeedback(mood,text),teacherComment:tc||'',alert:isAlert(text),createdAt:new Date(date+'T08:'+String(10+no).padStart(2,'0')+':00').getTime()});
+  names.forEach((_,i)=>{const no=i+1,rate=[9,8,7,9,6][no%5];
+    days.forEach(dt=>{if(h(no+'/'+dt)%10<rate){const [m,tx]=pickD(no*7+dt);addD(no,dt,m,tx,h('c'+no+dt)%6===0?TC[h(dt+no)%TC.length]:'');}});});
+  addD(12,back(1),'sad','요즘 단톡방에서 친구들이 나만 빼고 이야기하는 것 같다.\n왕따를 당하는 것 같아서 학교 오기가 싫다.\n아무한테도 말을 못 하겠다.');
+  [[16,'best',0,'가족과의 시간이 정말 소중했겠구나! 🍀'],[17,'tired',1],[18,'excited',2],[19,'sad',3],[20,'soso',4]].forEach(([no,m,k,tc])=>addD(no,t,m,D[k][1],tc));
+  /* 글쓰기 미션 예시: 지난 미션마다 반 학생 70%쯤 제출 */
+  const bankOf=topic=>MISSION_BANK.find(b=>b[0]===topic);
+  const buildEssay=(bk,q)=>{const ind=q>1?' ':'',sep=q>0?'\n':' ';
+    return `${ind}이 주제에 대해 나는 ${bk[1]}고 생각합니다.${sep}${ind}첫째, ${bk[2]}. ${q>1?'왜냐하면 우리 모두에게 영향을 주는 일이기 때문입니다. ':''}둘째, ${bk[3]}. ${q>1?'예를 들어 우리 반에서도 비슷한 일이 있었습니다. ':''}${sep}${q>0?ind+'따라서 ':'그래서 '}${bk[1]}고 생각합니다. 우리 반 친구들도 함께 생각해 보면 좋겠습니다.${q===0?' 모두가 지킬수 있으면 좋겠습니다.':''}${q===1?' 그러면 더 좋아 질것 같습니다. 꼭 그렇게 되요.':''}`;};
+  const TITLES=['내 생각은 이래요','함께 생각해 봐요','이렇게 하면 좋겠어요','우리 반을 위한 제안'];
+  let en=0;st.missions.forEach(m=>{const stt=missionStatus(m,t),bk=bankOf(m.topic);if(stt==='upcoming'||!bk||!bk[1])return;
+    names.forEach((nm,i)=>{const no=i+1,k=h(m.id+no);if(k%10>=(stt==='open'?4:7))return;
+      const q=[0,1,2,2,1,2][h('q'+m.id+no)%6],tx=buildEssay(bk,q),span=Math.max(1,(new Date((stt==='open'?t:m.end)+'T00:00:00')-new Date(m.start+'T00:00:00'))/864e5),dt=ymd(new Date(new Date(m.start+'T00:00:00').getTime()+(k%span)*864e5));
+      db.essays.push({id:'e'+(en++),date:dt,no,name:nm,missionId:m.id,topic:m.topic,title:TITLES[k%TITLES.length],text:tx,report:gradeEssay('',tx,m.minChars),teacherComment:q===2&&k%3===0?'근거가 구체적이라 설득력이 있어!':'',alert:false,createdAt:new Date(dt+'T15:00:00').getTime()});});});
+  /* 클로버 */
+  const WHY=['발표왕','청소 당번 최고!','친구 도와주기','숙제 성실','급식 잔반 0','수업 집중','칭찬 릴레이'];
+  let ln=0;names.forEach((nm,i)=>{const no=i+1,k=h('l'+no)%4;for(let j=0;j<k;j++){const dt=back(1+h(no+'w'+j)%14);db.ledger.push({id:'l'+(ln++),date:dt,no,name:nm,delta:1+h(no+'v'+j)%3,reason:WHY[h(no+'y'+j)%WHY.length],status:'지급',createdAt:new Date(dt).getTime()});}});
+  [[1,'r1','완료',5],[6,'r2','완료',4],[16,'r1','요청',0],[9,'r1','요청',0]].forEach(([no,rid,stt,ago])=>{const r=st.rewards.find(x=>x.id===rid);db.ledger.push({id:'l'+(ln++),date:back(ago),no,name:names[no-1],delta:-r.cost,reason:r.name+' 교환',status:stt,createdAt:Date.now()-ago*864e5});});
+  /* 마니또 (진행 중) */
+  const nos=db.students.map(s=>s.no),ex=[[4,6],[12,15]],yr=t.slice(0,4)-(Number(t.slice(5,7))<3?1:0);
+  st.manito={excludes:ex,pairs:assignManito(nos,ex),revealed:false,startedAt:back(3),
+    history:[{startedAt:yr+'-05-11',endedAt:yr+'-05-22',pairs:assignManito(nos,ex)},{startedAt:yr+'-09-07',endedAt:yr+'-09-18',pairs:assignManito(nos,ex)}]};
+  /* 짝: 3월부터 한 달에 한 번 바꾼 기록 */
+  st.partners={rounds:[]};
+  for(let mm=3;;mm++){const yy=yr+Math.floor((mm-1)/12),m2=(mm-1)%12+1;const dd=new Date(yy,m2-1,2);while(dd.getDay()%6===0)dd.setDate(dd.getDate()+1);const dt=ymd(dd);if(dt>t)break;
+    st.partners.rounds.push({id:'p'+mm,date:dt,pairs:assignPairs(nos,ex,st.partners.rounds)});}
   return db;
 }
 function load(){if(mem)return mem;try{mem=JSON.parse(store.get(KEY));}catch(e){}if(!mem||!mem.settings)mem=seedDB();return mem;}
@@ -396,7 +627,7 @@ async function api(action,p={}){
 }
 
 /* ---------- 상태 ---------- */
-const S={role:null,code:'',no:null,pin:'',tpin:'',name:'',tab:'diary',ttab:'today',date:kstToday(),cal:kstToday().slice(0,7),pick:null,edit:{}};
+const S={role:null,code:'',no:null,pin:'',tpin:'',name:'',tab:'diary',ttab:'today',date:kstToday(),cal:kstToday().slice(0,7),pick:null,edit:{},mid:null,tmid:null};
 try{Object.assign(S,JSON.parse(sessionStorage.getItem('lk-s')||'{}'));}catch(e){}
 function keep(){try{sessionStorage.setItem('lk-s',JSON.stringify({role:S.role,code:S.code,no:S.no,pin:S.pin,tpin:S.tpin,name:S.name}));}catch(e){}}
 const cred=()=>({code:S.code,no:S.no,pin:S.pin}), tc=()=>({tpin:S.tpin});
@@ -404,39 +635,38 @@ $('#modeTag').textContent=API_URL?'우리 반 연결됨':'체험 모드';
 let autosave=null;
 function header(){$('#who').innerHTML=S.role?`<span>${S.role==='t'?'선생님':esc(S.no+'번 '+S.name)}</span><button id="out" type="button">나가기</button>`:'';
   if(S.role)$('#out').onclick=()=>{Object.assign(S,{role:null,no:null,pin:'',tpin:'',name:''});keep();render();};}
-async function render(){clearInterval(autosave);header();try{if(!S.role)await vLogin();else if(S.role==='s')await vStudent();else await vTeacher();}catch(e){toast(String(e));}}
-function tabs(list,cur,attr){return `<div class="tabs" role="tablist">${list.map(([k,l])=>`<button type="button" role="tab" ${attr}="${k}" aria-selected="${cur===k}">${l}</button>`).join('')}</div>`;}
+async function render(){clearInterval(autosave);header();document.body.className=S.role==='s'?'student':S.role==='t'?'teacher':'';
+  try{if(!S.role)await vLogin();else if(S.role==='s')await vStudent();else await vTeacher();}catch(e){toast(String(e));}}
 
 /* ---------- 입장 ---------- */
-async function vLogin(step){
-  $('#app').innerHTML=`<section class="hero">
-    <div><h2>매일 아침,<br>마음 한 줄이<br>행운이 되는 곳</h2><p>접속 코드와 출석 번호로 들어와요. 처음 온 번호라면 이름과 비밀번호를 직접 정해요.</p></div>
+async function vLogin(){
+  $('#app').innerHTML=`<section class="login">
+    <div class="garden"><h2>매일 아침,<br>마음 한 줄이<br>행운이 되는 곳</h2>
+      <p>글똥누기를 쓰면 럭키가 바로 답장을 해 주고, 네잎클로버가 하나씩 자라요.</p>
+      <div class="feat"><span>${ic('pen')}글똥누기</span><span>${ic('doc')}글쓰기 미션</span><span>${ic('cal')}내 기록</span><span>${ic('gift')}마니또</span><span>${ic('clover')}클로버 상점</span></div>
+      <div class="hill"></div>${lucky(260,'lucky')}</div>
     <div class="card" style="margin-top:0">
-      ${tabs([['s','학생'],['t','선생님']],'s','data-lt').replace('margin-top:18px','')}
+      <div class="seg" role="tablist"><button type="button" role="tab" data-lt="s" aria-selected="true">학생</button><button type="button" role="tab" data-lt="t" aria-selected="false">선생님</button></div>
       <form id="fS"><div id="step1"><label for="code">접속 코드</label><input id="code" autocomplete="off" autocapitalize="characters" value="${esc(S.code)}" placeholder="선생님이 알려 준 코드">
         <label for="no">출석 번호 (숫자 2자리까지)</label><input id="no" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="예) 7">
-        <button style="width:100%;margin-top:14px">다음</button></div><div id="step2"></div></form>
-      <form id="fT" class="hide"><label for="tp">선생님 비밀번호</label><input id="tp" type="password" autocomplete="off"><button style="width:100%;margin-top:14px">선생님으로 입장</button></form>
-      ${API_URL?'':'<p class="muted" style="margin-bottom:0">체험 모드 · 접속 코드 LUCKY · 1~20번 비밀번호 0000 · 21번부터는 새로 등록해 보세요 · 선생님 1234</p>'}
+        <button style="width:100%;margin-top:18px">다음</button></div><div id="step2"></div></form>
+      <form id="fT" class="hide"><label for="tp">선생님 비밀번호</label><input id="tp" type="password" autocomplete="off"><button style="width:100%;margin-top:18px">선생님으로 입장</button></form>
+      ${API_URL?'':'<p class="muted" style="margin:16px 0 0">체험 모드 · 접속 코드 LUCKY · 비밀번호 0000<br>1~20번 모두 글똥누기 3주 치, 올해 미션 글, 짝·마니또 기록, 클로버가 들어 있어요 · 1~15번은 오늘 글 쓰기 가능 · 21번부터 직접 등록 · 선생님 1234</p>'}
     </div></section>`;
   $$('[data-lt]').forEach(b=>b.onclick=()=>{const t=b.dataset.lt;$$('[data-lt]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#fS').classList.toggle('hide',t!=='s');$('#fT').classList.toggle('hide',t!=='t');});
   $('#no').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,2);
   $('#code').oninput=e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
   onGo($('#fT'),async()=>{try{const p=$('#tp').value;await api('teacherLogin',{tpin:p});Object.assign(S,{tpin:p,role:'t',ttab:'today'});keep();render();}catch(e){toast(String(e));}});
-  const step1=async()=>{const code=$('#code').value.trim(),no=$('#no').value.trim();if(!code||!no){toast('접속 코드와 출석 번호를 써 주세요.');return;}
-    try{const r=await api('checkNo',{code,no});S.code=code;S.no=Number(no);showStep2(r);}catch(e){toast(String(e));}};
-  onGo($('#fS'),step1);
+  onGo($('#fS'),async()=>{const code=$('#code').value.trim(),no=$('#no').value.trim();if(!code||!no){toast('접속 코드와 출석 번호를 써 주세요.');return;}
+    try{const r=await api('checkNo',{code,no});S.code=code;S.no=Number(no);showStep2(r);}catch(e){toast(String(e));}});
   function showStep2(r){
     $('#step1').classList.add('hide');
-    $('#step2').innerHTML=r.exists?`<h4 style="margin-top:6px">${esc(S.no)}번 ${esc(r.name)} 친구구나!</h4><p class="muted" style="margin:4px 0">비밀번호를 입력해 줘.</p>
-      <label for="pin">비밀번호 4자리</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
-      <div class="row" style="margin-top:14px"><button type="button" id="go2" style="flex:1">입장하기</button><button type="button" class="ghost" id="back">다른 번호</button></div>
-      <p class="muted">내 번호가 아니라면 '다른 번호'를 눌러 내 번호로 다시 들어와요. 비밀번호를 잊었으면 선생님께 말해요.</p>`
-     :`<h4 style="margin-top:6px">${esc(S.no)}번, 처음 왔구나!</h4><p class="muted" style="margin:4px 0">이름(닉네임)과 사용할 비밀번호를 정해 줘.</p>
-      <label for="nm">이름(닉네임)</label><input id="nm" maxlength="10" autocomplete="off">
-      <label for="pin">비밀번호 4자리 (숫자)</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
-      <label for="pin2">비밀번호 한 번 더</label><input id="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
-      <div class="row" style="margin-top:14px"><button type="button" id="go2" style="flex:1">등록하고 입장</button><button type="button" class="ghost" id="back">다른 번호</button></div>`;
+    $('#step2').innerHTML=`<div class="row" style="margin-top:16px;gap:12px">${lucky(56)}<div><h4>${r.exists?`${esc(S.no)}번 ${esc(r.name)} 친구구나!`:`${esc(S.no)}번, 처음 왔구나!`}</h4><p class="muted" style="margin:2px 0 0">${r.exists?'비밀번호를 입력해 줘.':'이름(닉네임)과 사용할 비밀번호를 정해 줘.'}</p></div></div>
+      ${r.exists?'':'<label for="nm">이름(닉네임)</label><input id="nm" maxlength="10" autocomplete="off">'}
+      <label for="pin">비밀번호 4자리${r.exists?'':' (숫자)'}</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+      ${r.exists?'':'<label for="pin2">비밀번호 한 번 더</label><input id="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off">'}
+      <div class="row" style="margin-top:18px"><button type="button" id="go2" style="flex:1">${r.exists?'입장하기':'등록하고 입장'}</button><button type="button" class="ghost" id="back">다른 번호</button></div>
+      ${r.exists?'<p class="muted">내 번호가 아니라면 \'다른 번호\'를 눌러요. 비밀번호를 잊었으면 선생님께 말해요.</p>':''}`;
     $('#back').onclick=()=>vLogin();
     $$('#step2 input[inputmode=numeric]').forEach(i=>i.oninput=()=>i.value=i.value.replace(/\D/g,'').slice(0,4));
     const go=async()=>{try{const pin=$('#pin').value;let me;
@@ -450,128 +680,159 @@ async function vLogin(step){
 
 /* ---------- 학생 공통 조각 ---------- */
 function fbHTML(f,tcm){if(!f)return '';
-  return `<div class="fb ${f.alert?'alertbox':''}"><div class="row between"><h4>${f.source==='ai'?'AI 선생님':'럭키 도우미'}의 피드백</h4>${f.stars?`<span class="stars" aria-label="별 ${f.stars}개">${'★'.repeat(f.stars)}${'☆'.repeat(3-f.stars)}</span>`:''}</div>
+  return `<div class="fb ${f.alert?'alertbox':''}"><div class="row between"><h4>${lucky(30)}${f.source==='ai'?'AI 선생님':'럭키'}의 답장</h4>${f.stars?`<span class="stars" aria-label="별 ${f.stars}개">${'★'.repeat(f.stars)}${'☆'.repeat(3-f.stars)}</span>`:''}</div>
     <p><span class="lab">칭찬</span>${esc(f.praise)}</p><p><span class="lab">공감</span>${esc(f.empathy)}</p>
     ${f.tip?`<p><span class="lab">한 걸음 더</span>${esc(f.tip)}</p>`:''}${f.question?`<p><span class="lab">생각 질문</span>${esc(f.question)}</p>`:''}</div>${tcm?`<div class="tc"><b class="jua">선생님 댓글</b> ${esc(tcm)}</div>`:''}`;}
 function reportHTML(r,tcm){if(!r)return '';
-  return `<div class="fb"><div class="row between"><h4>선생님 채점 리포트</h4><div class="score">${r.score}<span style="font-size:22px">점</span></div></div>
-    <p>${esc(r.summary)}</p><div class="bars">${r.items.map(i=>`<div class="b"><span>${esc(i.k)}</span><i style="width:${Math.max(4,i.s/i.m*100)}%;${i.s/i.m<.6?'background:var(--coral)':''}"></i><span>${i.s}/${i.m}</span></div><p class="muted" style="margin:0 0 6px 6.5em">${esc(i.msg)}</p>`).join('')}</div>
+  return `<div class="fb"><div class="row between"><h4>${lucky(30)}선생님 채점 리포트</h4><div class="score">${r.score}<span style="font-size:22px">점</span></div></div>
+    <p>${esc(r.summary)}</p><div class="bars">${r.items.map(i=>`<div class="b"><span>${esc(i.k)}</span><i style="width:${Math.max(4,i.s/i.m*100)}%;${i.s/i.m<.6?'background:var(--coral)':''}"></i><span>${i.s}/${i.m}</span></div><p class="muted" style="margin:0 0 4px 6.7em">${esc(i.msg)}</p>`).join('')}</div>
     ${r.spelling.length?`<p><span class="lab">맞춤법</span>${r.spelling.map(x=>`<span class="fix"><s>${esc(x.w)}</s> → ${esc(x.f)}</span>`).join('')}</p>`:''}
     ${r.spacing.length?`<p><span class="lab">띄어쓰기</span>${r.spacing.map(x=>`<span class="fix"><s>${esc(x.w)}</s> → ${esc(x.f)}</span>`).join('')}</p>`:''}
     ${r.ai?`<p><span class="lab">AI 선생님</span>${esc(r.ai.comment||'')}</p>${r.ai.logic?`<p><span class="lab">논리 구조</span>${esc(r.ai.logic)}</p>`:''}`:''}</div>${tcm?`<div class="tc"><b class="jua">선생님 댓글</b> ${esc(tcm)}</div>`:''}`;}
 function missionBar(cur,goal,unit,doneText){const ok=cur>=goal;return `<div class="mission ${ok?'done':''}"><div class="lab"><span>${ok?doneText:'미션 달성 중'}</span><span>${Math.min(cur,9999)}${unit} / ${goal}${unit}</span></div><div class="bar"><i style="width:${Math.min(100,cur/goal*100)}%"></i></div></div>`;}
-function draftTools(key,getVal,setInfo){
-  const saveDraft=silent=>{const v=getVal();if(!v.trim())return;const ok=store.set(key,JSON.stringify({v,at:Date.now()}));if(!silent)toast(ok?'임시 저장했어! 컴퓨터가 꺼져도 다시 불러올 수 있어.':'이 화면에서는 임시 저장이 막혀 있어요.');if(ok&&setInfo)setInfo();};
-  autosave=setInterval(()=>saveDraft(true),120000); /* 2분마다 몰래 자동 저장 */
-  return saveDraft;}
 function readDraft(key){try{return JSON.parse(store.get(key)||'null');}catch(e){return null;}}
+function draftTools(key,getObj){
+  const sv=silent=>{const o=getObj();if(!(o.v||'').trim())return;const ok=store.set(key,JSON.stringify({...o,at:Date.now()}));if(!silent)toast(ok?'임시 저장했어! 컴퓨터가 꺼져도 다시 불러올 수 있어.':'이 화면에서는 임시 저장이 막혀 있어요.');};
+  autosave=setInterval(()=>sv(true),120000); /* 2분마다 몰래 자동 저장 */
+  return ()=>sv(false);}
+const emptyState=(t,s)=>`<div class="card empty-st">${lucky(110)}<h3>${t}</h3><p class="muted">${s}</p></div>`;
+const missionDates=m=>m.start||m.end?`${m.start?shortDate(m.start):'언제든'} ~ ${m.end?shortDate(m.end):'계속'}`:'기한 없음';
+const stBadge=s=>s==='open'?'<span class="badge g">진행 중</span>':s==='upcoming'?'<span class="badge y">예정</span>':'<span class="badge n">마감</span>';
 
 /* ---------- 학생 ---------- */
+function streakOf(ds){const set=new Set(ds.map(d=>d.date));let n=0;const d=new Date(kstToday()+'T00:00:00');
+  for(let i=0;i<90;i++){const k=ymd(d),w=d.getDay();if(set.has(k))n++;else if(w!==0&&w!==6&&i>0)break;d.setDate(d.getDate()-1);}return n;}
 async function vStudent(){
-  const H=await api('home',cred());S.name=H.me.name;
-  $('#app').innerHTML=`${H.notice?`<div class="notice"><b class="jua">알림장</b> · ${esc(H.notice.date?korDate(H.notice.date):'')}<br>${esc(H.notice.text)}</div>`:''}
-    ${tabs([['diary','글똥누기'],['essay','글쓰기 미션'],['cal','내 기록'],['manito','나의 마니또'],['clover','클로버 '+H.clovers]],S.tab,'data-t')}<div id="pane"></div>`;
+  const H=await api('home',cred());S.name=H.me.name;header();
+  const openN=H.missions.filter(m=>m.status==='open'&&!H.essays.some(e=>e.missionId===m.id)).length;
+  const hr=new Date().getHours(),hi=hr<11?'좋은 아침':hr<17?'반가워':'오늘도 수고했어';
+  const items=[['diary','pen','글똥누기'],['essay','doc','글쓰기 미션',openN],['cal','cal','내 기록'],['manito','gift','짝·마니또'],['clover','clover','클로버']];
+  $('#app').innerHTML=`<section class="profile"><div class="avatar">${lucky(58)}</div><div><p style="margin:0;opacity:.8;font-size:15px">${esc(H.className)} · ${esc(korDate(kstToday()))}</p><h3>${hi}, ${esc(H.me.name)}!</h3>
+      <div class="pills"><span class="pill">${ic('clover')}<b>${H.clovers}</b>클로버</span><span class="pill">${ic('fire')}<b>${streakOf(H.diaries)}</b>일 연속</span><span class="pill">${ic('pen')}<b>${H.diaries.length}</b>편</span></div></div></section>
+    ${H.notice?`<div class="notice">${ic('bell')}<div><b class="jua">알림장</b> <span style="opacity:.8;font-size:14px">${esc(korDate(H.notice.date))}</span><br>${esc(H.notice.text)}</div></div>`:''}
+    <nav class="nav" role="tablist" aria-label="학생 메뉴">${items.map(([k,i,l,c])=>`<button type="button" role="tab" data-t="${k}" aria-selected="${S.tab===k}">${ic(i)}<span>${l}</span>${c?`<span class="cnt">${c}</span>`:''}</button>`).join('')}</nav>
+    <div id="pane"></div>`;
   $$('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;S.edit={};render();});
   ({diary:sDiary,essay:sEssay,cal:sCal,manito:sManito,clover:sClover})[S.tab](H,$('#pane'));
 }
 function sDiary(H,pane){
   const today=kstToday(),d=H.diaries.find(x=>x.date===today);
-  if(d&&!S.edit.diary){pane.innerHTML=`<div class="card"><div class="row between"><h3>${esc(korDate(today))} 글똥누기 완료! 🍀</h3><button class="ghost small" id="ed" type="button">고쳐 쓰기</button></div>
-    <p class="muted" style="margin:6px 0">${moodOf(d.mood).e} 오늘 기분: ${esc(moodOf(d.mood).t)}</p><div class="txt">${esc(d.text)}</div>${fbHTML(d.feedback,d.teacherComment)}</div>`;
+  if(d&&!S.edit.diary){pane.innerHTML=`<div class="card"><div class="row between"><h3>오늘 글똥누기 완료! 🍀</h3><button id="ed" type="button" class="ghost">${ic('pen')}다시 쓰기</button></div>
+    <p class="muted" style="margin:6px 0">${moodOf(d.mood).e} 오늘 기분: ${esc(moodOf(d.mood).t)} · 하루에 한 편, 고치고 싶으면 '다시 쓰기'</p><div class="txt">${esc(d.text)}</div>${fbHTML(d.feedback,d.teacherComment)}</div>`;
     $('#ed').onclick=()=>{S.edit.diary=d;render();};return;}
   const key='lk-draft-d-'+S.no, dr=readDraft(key), init=S.edit.diary?S.edit.diary.text:(dr?dr.v:'');let mood=S.edit.diary?S.edit.diary.mood:null;
-  pane.innerHTML=`<form class="card" id="fw"><div class="row between"><h3>${esc(H.me.name)}, 오늘 아침 기분은 어때?</h3><button type="button" class="ghost small" id="tmp">임시 저장</button></div>
+  pane.innerHTML=`<form class="card" id="fw"><div class="row between"><h3>오늘 아침 기분은 어때?</h3><button type="button" class="ghost small" id="tmp">${ic('save')}임시 저장</button></div>
     ${dr&&!S.edit.diary?`<p class="muted" style="margin:4px 0">임시 저장한 글을 불러왔어요.</p>`:''}
     <div class="moods" role="group" aria-label="오늘 기분">${MOODS.map(m=>`<button type="button" data-m="${m.k}" aria-pressed="${mood===m.k}"><span>${m.e}</span>${m.t}</button>`).join('')}</div>
     <label for="txt" class="jua" style="font-size:20px;color:var(--ink)">어제·오늘 있었던 일과 그때 기분을 ${H.minLines}줄 이상 써 봐요</label>
     <div class="chips" id="chips"></div>
     <textarea id="txt" class="note" placeholder="예) 어제 저녁에 동생이랑 자전거를 탔다.&#10;처음으로 손을 놓고 탈 수 있어서 너무 뿌듯했다.&#10;왜냐하면 일주일 동안 연습했기 때문이다.">${esc(init)}</textarea>
-    <div id="mb"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button id="go" disabled>제출하고 피드백 받기</button></div></form>`;
+    <div id="mb"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button id="go" disabled>제출하고 피드백 받기</button></div></form>`;
   const txt=$('#txt');
   $$('[data-m]').forEach(b=>b.onclick=()=>{mood=b.dataset.m;$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));check();});
   function check(){const v=txt.value,n=countLines(v),t=v.replace(/\s+/g,' ');
-    $('#chips').innerHTML=[['기분 낱말',hasW(t,WORDS.pos.concat(WORDS.neg)).length>0],['언제 있었던 일',hasW(t,WORDS.time).length>0],['이유',hasW(t,WORDS.reason).length>0],['오늘 기분 고르기',!!mood]].map(([l,ok])=>`<span class="chip ${ok?'ok':''}">${ok?'✓ ':''}${l}</span>`).join('');
+    $('#chips').innerHTML=[['오늘 기분 고르기',!!mood],['기분 낱말',hasW(t,WORDS.pos.concat(WORDS.neg)).length>0],['언제 있었던 일',hasW(t,WORDS.time).length>0],['이유',hasW(t,WORDS.reason).length>0]].map(([l,ok])=>`<span class="chip ${ok?'ok':''}">${ok?'✓ ':''}${l}</span>`).join('');
     $('#mb').innerHTML=missionBar(n,H.minLines,'줄','글똥누기 미션 완료! 이제 제출할 수 있어');$('#go').disabled=!(n>=H.minLines&&mood);}
   txt.oninput=check;check();
-  const sv=draftTools(key,()=>txt.value);$('#tmp').onclick=()=>sv(false);
+  $('#tmp').onclick=draftTools(key,()=>({v:txt.value}));
   onGo($('#fw'),async()=>{const text=txt.value.trim();if(countLines(text)<H.minLines||!mood){toast('기분을 고르고 '+H.minLines+'줄 이상 써 주세요.');return;}
-    $('#go').disabled=true;$('#go').textContent='피드백 만드는 중…';
-    try{await api('submitDiary',{...cred(),mood,text});store.del(key);S.edit={};toast('멋진 기록이야! 선생님께 소중하게 전달했어 🍀');render();}
+    $('#go').disabled=true;$('#go').textContent='럭키가 읽는 중…';
+    try{await api('submitDiary',{...cred(),mood,text});store.del(key);const first=!d;S.edit={};
+      await celebrate('멋진 기록이야!','선생님께 소중하게 전달했어.',first?1:0);render();}
     catch(e){toast(String(e));$('#go').disabled=false;$('#go').textContent='제출하고 피드백 받기';}});
 }
-const SAMPLE_ESSAY={title:'스마트폰, 시간을 정해서 쓰자',text:' 요즘 우리 반 친구들은 쉬는 시간에도 스마트폰 이야기를 많이 합니다. 나는 초등학생에게 스마트폰 사용 시간 제한이 필요하다고 생각합니다.\n 첫째, 스마트폰을 오래 하면 눈이 나빠지고 잠을 늦게 자게 됩니다. 저도 밤에 영상을 보다가 늦게 자서 다음 날 수업 시간에 졸게 됬습니다.\n 둘째, 스마트폰 때문에 가족과 대화하는 시간이 줄어듭니다. 예를 들어 저녁을 먹을 때도 휴대폰만 보면 이야기를 나눌수 없습니다.\n 따라서 하루 사용 시간을 정해 두고 지키는 것이 필요합니다. 스스로 약속을 지키면 더 건강하고 즐겁게 생활할 수 있을 것입니다.'};
+const SAMPLE_ESSAY={title:'우리의 생각을 담은 글',text:' 요즘 우리 반 친구들은 쉬는 시간에도 이 이야기를 많이 합니다. 나는 이 문제에 대해 우리가 함께 약속을 정해야 한다고 생각합니다.\n 첫째, 약속이 없으면 서로 다르게 행동해서 다툼이 생깁니다. 저도 지난주에 친구와 생각이 달라서 속상했던 적이 있습니다.\n 둘째, 스스로 정한 약속은 더 잘 지키게 됩니다. 예를 들어 우리 반이 함께 정한 청소 규칙은 모두가 잘 지키고 있습니다.\n 따라서 학급 회의에서 함께 의견을 나눌수 있으면 좋겠습니다. 그렇게 되면 우리 반이 더 즐거워 질 것이라고 생각이 됬습니다.'};
 function sEssay(H,pane){
-  const mi=H.mission;if(!mi||!mi.on){pane.innerHTML='<div class="card"><h3>지금은 글쓰기 미션이 없어요</h3><p class="muted">선생님이 새 미션을 열면 여기에 나타나요.</p></div>';return;}
-  const e=H.essays.find(x=>x.missionId===mi.id);
-  if(e&&!S.edit.essay){pane.innerHTML=`<div class="card"><p class="muted" style="margin:0">글쓰기 미션 · ${esc(mi.topic)}</p><div class="row between"><h3>${esc(e.title)}</h3><button class="ghost small" id="ed" type="button">고쳐 쓰기</button></div>
-    <div class="txt">${esc(e.text)}</div>${reportHTML(e.report,e.teacherComment)}</div>`;$('#ed').onclick=()=>{S.edit.essay=e;render();};return;}
-  const key='lk-draft-e-'+S.no+'-'+mi.id, dr=readDraft(key), init=S.edit.essay?{t:S.edit.essay.title,v:S.edit.essay.text}:(dr?{t:dr.t||'',v:dr.v}:{t:'',v:''});
-  pane.innerHTML=`<form class="card" id="fe"><div class="row between"><p class="muted" style="margin:0">이번 글쓰기 미션 · 주장하는 글</p><button type="button" class="ghost small" id="tmp">임시 저장</button></div>
-    <h3 style="margin-top:4px">${esc(mi.topic)}</h3>
+  const open=H.missions.filter(m=>m.status==='open'),closed=H.missions.filter(m=>m.status==='closed').sort((a,b)=>(b.start||'').localeCompare(a.start||'')),mine=id=>H.essays.find(e=>e.missionId===id);
+  if(!H.missions.length){pane.innerHTML=emptyState('아직 글쓰기 미션이 없어요','선생님이 미션을 열면 여기에 나타나요.');return;}
+  if(!S.mid||!H.missions.some(m=>m.id===S.mid))S.mid=(open.find(m=>!mine(m.id))||open[0]||H.missions[H.missions.length-1]).id;
+  const m=H.missions.find(x=>x.id===S.mid),e=mine(m.id);
+  const list=arr=>arr.map(x=>`<button type="button" class="mcard" data-mid="${esc(x.id)}" aria-pressed="${x.id===S.mid}"><span><span class="t">${esc(x.topic)}</span><span class="muted">${missionDates(x)} · ${x.minChars}자 이상</span></span>${mine(x.id)?`<span class="badge g">${mine(x.id).report.score}점</span>`:x.status==='open'?'<span class="badge">미제출</span>':'<span class="badge n">마감</span>'}</button>`).join('');
+  pane.innerHTML=`<div class="twocol" style="margin-top:16px"><div class="card"><h4>진행 중인 미션</h4>${list(open)||'<p class="muted">지금 열린 미션이 없어요.</p>'}
+      ${closed.length?`<h4 style="margin-top:18px">지난 미션</h4>${list(closed)}`:''}</div><div id="mpane"></div></div>`;
+  $$('[data-mid]').forEach(b=>b.onclick=()=>{S.mid=b.dataset.mid;S.edit={};sEssay(H,pane);});
+  const mp=$('#mpane');
+  if(e&&!S.edit.essay){mp.innerHTML=`<div class="card" style="margin-top:0"><div class="row between"><span>${stBadge(m.status)}</span>${m.status==='open'?`<button class="ghost small" id="ed" type="button">${ic('pen')}고쳐 쓰기</button>`:''}</div>
+      <p class="muted" style="margin:8px 0 0">${esc(m.topic)}</p><h3>${esc(e.title)}</h3><div class="txt">${esc(e.text)}</div>${reportHTML(e.report,e.teacherComment)}</div>`;
+    if($('#ed'))$('#ed').onclick=()=>{S.edit.essay=e;sEssay(H,pane);};return;}
+  if(m.status!=='open'){mp.innerHTML=`<div class="card" style="margin-top:0">${stBadge(m.status)}<h3 style="margin-top:8px">${esc(m.topic)}</h3><p class="muted">이 미션은 마감됐어요. 제출한 글이 없어요.</p></div>`;return;}
+  const key='lk-draft-e-'+S.no+'-'+m.id, dr=readDraft(key), init=S.edit.essay?{t:S.edit.essay.title,v:S.edit.essay.text}:(dr?{t:dr.t||'',v:dr.v}:{t:'',v:''});
+  mp.innerHTML=`<form class="card" id="fe" style="margin-top:0"><div class="row between"><span>${stBadge('open')} <span class="muted">${missionDates(m)}</span></span><button type="button" class="ghost small" id="tmp">${ic('save')}임시 저장</button></div>
+    <h3 style="margin-top:8px">${esc(m.topic)}</h3>
     <p class="muted">내 주장 → 근거 두 가지(첫째, 둘째) → 정리(따라서). 문단은 Enter로 나누고, 문단 첫머리는 한 칸 띄어 써요.</p>
     <label for="ti">제목</label><input id="ti" maxlength="60" value="${esc(init.t)}">
     <label for="tx">내용</label><textarea id="tx" class="essay">${esc(init.v)}</textarea>
-    <div id="mb"></div><div class="row" style="justify-content:flex-end;margin-top:12px">${API_URL?'':'<button type="button" class="ghost" id="ex">예시 글 자동 완성</button>'}<button id="go" disabled>제출하고 피드백 받기</button></div></form>`;
+    <div id="mb"></div><div class="row" style="justify-content:flex-end;margin-top:14px">${API_URL?'':'<button type="button" class="ghost" id="ex">예시 글 자동 완성</button>'}<button id="go" disabled>제출하고 피드백 받기</button></div></form>`;
   const tx=$('#tx'),ti=$('#ti');
-  const check=()=>{const n=charCount(tx.value);$('#mb').innerHTML=missionBar(n,mi.minChars,'자','글쓰기 미션 완료! 이제 제출할 수 있어');$('#go').disabled=!(n>=mi.minChars&&ti.value.trim());};
+  const check=()=>{const n=charCount(tx.value);$('#mb').innerHTML=missionBar(n,m.minChars,'자','글쓰기 미션 완료! 이제 제출할 수 있어');$('#go').disabled=!(n>=m.minChars&&ti.value.trim());};
   tx.oninput=check;ti.oninput=check;check();
-  const sv=draftTools(key,()=>tx.value);$('#tmp').onclick=()=>{const ok=store.set(key,JSON.stringify({t:ti.value,v:tx.value,at:Date.now()}));toast(ok?'임시 저장했어! 컴퓨터가 꺼져도 다시 불러올 수 있어.':'이 화면에서는 임시 저장이 막혀 있어요.');};
+  $('#tmp').onclick=draftTools(key,()=>({t:ti.value,v:tx.value}));
   if($('#ex'))$('#ex').onclick=()=>{ti.value=SAMPLE_ESSAY.title;tx.value=SAMPLE_ESSAY.text;check();};
-  onGo($('#fe'),async()=>{if(charCount(tx.value)<mi.minChars||!ti.value.trim()){toast('제목을 쓰고 '+mi.minChars+'자 이상 채워 주세요.');return;}
+  onGo($('#fe'),async()=>{if(charCount(tx.value)<m.minChars||!ti.value.trim()){toast('제목을 쓰고 '+m.minChars+'자 이상 채워 주세요.');return;}
     $('#go').disabled=true;$('#go').textContent='채점하는 중…';
-    try{await api('submitEssay',{...cred(),title:ti.value,text:tx.value});store.del(key);S.edit={};toast('멋진 글이야! 선생님께 소중하게 전달했어 ✏️');render();}
-    catch(e){toast(String(e));$('#go').disabled=false;$('#go').textContent='제출하고 피드백 받기';}});
+    try{await api('submitEssay',{...cred(),missionId:m.id,title:ti.value,text:tx.value});store.del(key);const first=!e;S.edit={};
+      await celebrate('멋진 글이야!','선생님께 소중하게 전달했어. 채점 리포트를 확인해 봐!',first?2:0);render();}
+    catch(err){toast(String(err));$('#go').disabled=false;$('#go').textContent='제출하고 피드백 받기';}});
 }
-function streakOf(ds){const set=new Set(ds.map(d=>d.date));let n=0;const d=new Date(kstToday()+'T00:00:00');
-  for(let i=0;i<90;i++){const k=ymd(d),w=d.getDay();if(set.has(k))n++;else if(w!==0&&w!==6&&i>0)break;d.setDate(d.getDate()-1);}return n;}
 function sCal(H,pane){
   const [y,m]=S.cal.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),by={};H.diaries.forEach(d=>by[d.date]=d);
   const eDates=new Set(H.essays.map(e=>e.date)),today=kstToday();
   let cells='';for(let i=0;i<first.getDay();i++)cells+='<div class="empty"></div>';
-  for(let dd=1;dd<=days;dd++){const k=ymd(new Date(y,m-1,dd)),d=by[k];
-    cells+=`<button type="button" data-d="${k}" class="${d?'has':''} ${k===today?'today':''}" aria-pressed="${S.pick===k}" aria-label="${m}월 ${dd}일${d?' 글 있음':''}">${dd}<span>${d?moodOf(d.mood).e:eDates.has(k)?'✏️':''}</span></button>`;}
-  const pk=S.pick&&by[S.pick],pe=S.pick&&H.essays.filter(e=>e.date===S.pick);
+  for(let dd=1;dd<=days;dd++){const k=ymd(new Date(y,m-1,dd)),d=by[k],e=eDates.has(k);
+    cells+=`<button type="button" data-d="${k}" class="${d||e?'has':''} ${k===today?'today':''}" aria-pressed="${S.pick===k}" aria-label="${m}월 ${dd}일${d?' 글똥누기':''}${e?' 미션 글':''}">${dd}<span>${d?moodOf(d.mood).e:''}</span>${e?'<em>✏️</em>':''}</button>`;}
+  const pk=S.pick&&by[S.pick],pe=S.pick?H.essays.filter(e=>e.date===S.pick):[];
+  const essays=[...H.essays].sort((a,b)=>b.date.localeCompare(a.date));
   pane.innerHTML=`<div class="stats"><div class="stat"><b>${H.diaries.length}</b>글똥누기</div><div class="stat"><b>${streakOf(H.diaries)}</b>연속 기록(평일)</div><div class="stat"><b>${H.essays.length}</b>미션 글</div></div>
     <div class="card"><div class="row between"><button type="button" class="ghost small" id="pm" aria-label="이전 달">‹</button><h3>${y}년 ${m}월</h3><button type="button" class="ghost small" id="nm" aria-label="다음 달">›</button></div>
     <div class="cal">${'일월화수목금토'.split('').map(c=>`<div class="h">${c}</div>`).join('')}${cells}</div>
-    <p class="muted" style="margin:10px 0 0">날짜를 누르면 그날 쓴 글과 피드백을 볼 수 있어요.</p></div>
+    <p class="muted" style="margin:10px 0 0">기분 이모지는 글똥누기, ✏️는 미션 글을 쓴 날이에요. 날짜를 누르면 다시 볼 수 있어요.</p></div>
     ${S.pick?`<div class="card"><h3>${esc(korDate(S.pick))}</h3>${pk?`<p class="muted" style="margin:6px 0">${moodOf(pk.mood).e} ${esc(moodOf(pk.mood).t)}</p><div class="txt">${esc(pk.text)}</div>${fbHTML(pk.feedback,pk.teacherComment)}`:'<p class="muted">이날은 글똥누기를 쓰지 않았어요.</p>'}
-      ${(pe||[]).map(e=>`<div class="entry" style="margin-top:12px"><h4>✏️ ${esc(e.title)}</h4><details><summary class="muted">미션 글과 리포트 보기</summary><div class="txt">${esc(e.text)}</div>${reportHTML(e.report,e.teacherComment)}</details></div>`).join('')}</div>`:''}`;
+      ${pe.map(e=>`<div class="entry" style="margin-top:14px"><h4>✏️ ${esc(e.title)}</h4><details><summary class="muted">미션 글과 리포트 보기</summary><div class="txt">${esc(e.text)}</div>${reportHTML(e.report,e.teacherComment)}</details></div>`).join('')}</div>`:''}
+    <div class="card"><h3>내 미션 글 모아보기</h3>${essays.map(e=>`<div class="entry"><div class="meta">${esc(korDate(e.date))}<span class="badge g">${e.report.score}점</span>${e.teacherComment?'<span class="badge y">선생님 댓글</span>':''}</div><h4 style="margin-top:4px">${esc(e.title)}</h4><p class="muted" style="margin:2px 0">${esc(e.topic)}</p>
+      <details><summary class="muted">글과 리포트 보기</summary><div class="txt">${esc(e.text)}</div>${reportHTML(e.report,e.teacherComment)}</details></div>`).join('')||'<p class="muted">아직 낸 미션 글이 없어요.</p>'}</div>`;
   const mv=n=>{const d=new Date(y,m-1+n,1);S.cal=ymd(d).slice(0,7);S.pick=null;sCal(H,pane);};
   $('#pm').onclick=()=>mv(-1);$('#nm').onclick=()=>mv(1);
   $$('[data-d]').forEach(b=>b.onclick=()=>{S.pick=b.dataset.d;sCal(H,pane);});
 }
 function sManito(H,pane){
-  const M=H.manito;
-  if(!M.started){pane.innerHTML='<div class="card"><h3>마니또가 아직 시작되지 않았어요</h3><p class="muted">선생님이 마니또를 시작하면 내가 몰래 챙겨 줄 친구가 여기에 나타나요.</p></div>';return;}
-  pane.innerHTML=`${M.revealed?`<div class="secret" style="margin-top:18px;background:var(--coral)"><p style="margin:0">두구두구… 나를 몰래 챙겨 준 마니또는</p><div class="name">${esc(M.getFrom||'?')}</div><p style="margin:0">고맙다고 한마디 해 볼까?</p></div>`:''}
-    <div class="secret" style="margin-top:18px"><p style="margin:0">내가 몰래 챙겨 줄 친구는</p><div class="name" id="nm">? ? ?</div><button type="button" class="ghost" id="sh" style="color:#fff;border-color:rgba(255,255,255,.6)">눌러서 확인하기</button>
-    <p style="margin:10px 0 0;font-size:15px">친구들이 옆에서 보지 않을 때 확인해요. 들키지 않는 게 핵심!</p></div>
-    <div class="card"><h3>마니또 미션 아이디어</h3><ul>${['아침에 먼저 인사하기','칭찬 쪽지 몰래 책상에 넣기','청소 당번 몰래 도와주기','모둠 활동 때 의견에 맞장구쳐 주기','급식 메뉴 중 좋아하는 것 물어보기'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
-  let on=false;$('#sh').onclick=()=>{on=!on;$('#nm').textContent=on?M.giveTo:'? ? ?';$('#sh').textContent=on?'다시 숨기기':'눌러서 확인하기';};
+  const M=H.manito,P=H.partners,cur=P[0];
+  pane.innerHTML=`<div class="twocol" style="margin-top:16px"><div>
+      <div class="secret" style="margin-top:0">${lucky(70)}<p style="margin:6px 0 0">${cur?esc(korDate(cur.date))+'부터 내 짝은':'아직 짝이 정해지지 않았어요'}</p><div class="name">${cur?esc(cur.names.join(', ')):'—'}</div><p style="margin:0;font-size:15px;opacity:.85">짝과 서로 도와주며 지내요!</p></div>
+      <div class="card"><h3>지금까지 내 짝</h3><p class="muted" style="margin:4px 0 0">선생님이 짝을 바꿀 때마다 기록돼요.</p>
+        ${P.length?`<table style="margin-top:8px"><thead><tr><th>바꾼 날</th><th>짝</th></tr></thead><tbody>${P.map((r,i)=>`<tr><td>${esc(korDate(r.date))}${i===0?' <span class="badge g">지금</span>':''}</td><td>${esc(r.names.join(', '))}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">아직 기록이 없어요.</p>'}</div></div>
+    <div>${M.started?`${M.revealed?`<div class="secret reveal" style="margin-top:0"><p style="margin:0">두구두구… 나를 몰래 챙겨 준 마니또는</p><div class="name">${esc(M.getFrom||'?')}</div><p style="margin:0">고맙다고 한마디 해 볼까?</p></div>`:''}
+      <div class="secret" style="${M.revealed?'':'margin-top:0'}"><p style="margin:0">${esc(korDate(M.startedAt))}에 시작한 마니또 · 내가 몰래 챙겨 줄 친구는</p><div class="name" id="nm">? ? ?</div><button type="button" class="ghost" id="sh">눌러서 확인하기</button>
+      <p style="margin:12px 0 0;font-size:15px;opacity:.85">친구들이 옆에서 보지 않을 때 확인해요. 들키지 않는 게 핵심!</p></div>
+      <div class="card"><h3>마니또 미션 아이디어</h3><ul style="margin:10px 0 0;padding-left:1.2em">${['아침에 먼저 인사하기','칭찬 쪽지 몰래 책상에 넣기','청소 당번 몰래 도와주기','모둠 활동 때 의견에 맞장구쳐 주기','좋아하는 급식 메뉴 물어보기'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`
+      :`<div class="card empty-st" style="margin-top:0">${lucky(90)}<h3>지금은 마니또 기간이 아니에요</h3><p class="muted">선생님이 마니또를 시작하면 여기에 나타나요.</p></div>`}
+      <div class="card"><h3>지난 마니또</h3>${M.history.length?`<table style="margin-top:8px"><thead><tr><th>기간</th><th>내가 챙긴 친구</th><th>나를 챙긴 친구</th></tr></thead><tbody>${M.history.map(r=>`<tr><td>${esc(shortDate(r.startedAt))}~${esc(shortDate(r.endedAt))}</td><td>${esc(r.giveTo||'-')}</td><td>${esc(r.getFrom||'-')}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">아직 끝난 마니또가 없어요.</p>'}</div></div></div>`;
+  if($('#sh')){let on=false;$('#sh').onclick=()=>{on=!on;$('#nm').textContent=on?M.giveTo:'? ? ?';$('#sh').textContent=on?'다시 숨기기':'눌러서 확인하기';};}
 }
 function sClover(H,pane){
   const bal=H.clovers;
-  pane.innerHTML=`<div class="card"><div class="row between"><h3>내 네잎클로버</h3><span class="score">${bal}</span></div>
-    <p class="muted">글똥누기 1편 +1 · 별 3개 글 +1 · 글쓰기 미션 +2 · 선생님 칭찬은 선생님이 직접 줘요</p></div>
-    <div class="card"><h3>클로버 상점</h3>${H.rewards.map(r=>`<div class="reward"><div><b class="jua" style="font-size:19px">${esc(r.name)}</b><br><span class="muted">🍀 ${r.cost}개</span></div><button type="button" data-r="${esc(r.id)}" ${bal<r.cost?'disabled':''}>바꾸기</button></div>`).join('')||'<p class="muted">아직 보상이 없어요.</p>'}</div>
+  pane.innerHTML=`<div class="card"><div class="row between"><div><h3>내 네잎클로버</h3><p class="muted" style="margin:4px 0 0">글똥누기 +1 · 별 3개 글 +1 · 글쓰기 미션 +2 · 선생님 칭찬</p></div><span class="score">${bal}</span></div></div>
+    <div class="card"><h3>클로버 상점</h3>${H.rewards.map(r=>`<div class="reward"><span class="ic">${ic('gift')}</span><div><b class="jua" style="font-size:19px">${esc(r.name)}</b><br><span class="muted">🍀 ${r.cost}개${bal<r.cost?` · ${r.cost-bal}개 더 모으면 돼요`:''}</span></div><button type="button" data-r="${esc(r.id)}" ${bal<r.cost?'disabled':''}>바꾸기</button></div>`).join('')||'<p class="muted">아직 보상이 없어요.</p>'}</div>
     <div class="card"><h3>클로버 기록</h3>${H.ledger.length?`<table class="stack"><thead><tr><th>날짜</th><th>내용</th><th>클로버</th><th>상태</th></tr></thead><tbody>${H.ledger.slice().reverse().map(l=>`<tr><td>${esc(korDate(l.date))}</td><td>${esc(l.reason)}</td><td class="n">${l.delta>0?'+':''}${l.delta}</td><td>${esc(l.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">선생님 칭찬과 교환 기록이 여기에 쌓여요.</p>'}</div>`;
   $$('[data-r]').forEach(b=>{const r=H.rewards.find(x=>x.id===b.dataset.r);confirmBtn(b,`클로버 ${r.cost}개로 바꿀까?`,async()=>{try{await api('redeem',{...cred(),rewardId:r.id});toast('교환 요청 완료! 선생님이 확인해 줄 거야.');render();}catch(e){toast(String(e));}});});
 }
 
 /* ---------- 선생님 ---------- */
 async function vTeacher(){
-  $('#app').innerHTML=tabs([['today','제출 현황'],['essay','글쓰기 미션'],['manito','마니또'],['clover','클로버'],['set','학급 설정'],['data','자료']],S.ttab,'data-tt')+'<div id="pane"></div>';
+  const items=[['today','chart','제출 현황'],['essay','doc','글쓰기 미션'],['manito','gift','짝·마니또'],['clover','clover','클로버'],['set','gear','학급 설정'],['data','down','자료']];
+  $('#app').innerHTML=`<div class="tlayout"><nav class="side" aria-label="선생님 메뉴"><div class="cls row">${lucky(40)}<div><b class="jua">선생님 화면</b><br><span class="muted" style="font-size:13px">${esc(korDate(kstToday()))}</span></div></div>
+    ${items.map(([k,i,l])=>`<button type="button" data-tt="${k}" aria-selected="${S.ttab===k}">${ic(i)}${l}</button>`).join('')}</nav><div class="main" id="pane"></div></div>`;
   $$('[data-tt]').forEach(b=>b.onclick=()=>{S.ttab=b.dataset.tt;render();});
   await ({today:tToday,essay:tEssay,manito:tManito,clover:tClover,set:tSet,data:tData})[S.ttab]($('#pane'));
 }
-function commentRow(kind,it){return `<div class="row" style="margin-top:8px"><input data-c="${esc(it.id)}" value="${esc(it.teacherComment)}" placeholder="선생님 댓글 (학생에게 보여요)" style="flex:1 1 220px"><button type="button" class="small" data-s="${esc(it.id)}" data-k="${kind}">저장</button></div>`;}
+function commentRow(kind,it){return `<div class="row" style="margin-top:10px"><input data-c="${esc(it.id)}" value="${esc(it.teacherComment)}" placeholder="선생님 댓글 (학생에게 보여요)" style="flex:1 1 220px"><button type="button" class="small" data-s="${esc(it.id)}" data-k="${kind}">저장</button></div>`;}
 function bindComments(){$$('[data-s]').forEach(b=>b.onclick=async()=>{const v=document.querySelector(`[data-c="${CSS.escape(b.dataset.s)}"]`).value;try{await api('tComment',{...tc(),kind:b.dataset.k,id:b.dataset.s,comment:v});toast('댓글을 저장했어요.');}catch(e){toast(String(e));}});}
 async function tToday(pane){
   const {students,diaries}=await api('tDay',{...tc(),date:S.date}),by=new Map(diaries.map(d=>[String(d.no),d]));
   const counts=MOODS.map(m=>({m,n:diaries.filter(d=>d.mood===m.k).length})).filter(x=>x.n),max=Math.max(1,...counts.map(x=>x.n));
   const alerts=diaries.filter(d=>d.alert),order=[...diaries].sort((a,b)=>(b.alert-a.alert)||a.no-b.no);
-  pane.innerHTML=`<div class="card"><div class="row between"><h3>${esc(korDate(S.date))} 글똥누기 ${diaries.length} / ${students.length}명</h3><input type="date" id="dt" value="${S.date}" style="width:auto"></div>
+  const rate=students.length?Math.round(diaries.length/students.length*100):0;
+  pane.innerHTML=`<div class="stats"><div class="stat"><b>${diaries.length}/${students.length}</b>제출</div><div class="stat"><b>${rate}%</b>제출률</div><div class="stat"><b style="${alerts.length?'color:var(--coral)':''}">${alerts.length}</b>확인 필요</div></div>
+    <div class="card"><div class="row between"><h3>${esc(korDate(S.date))} 글똥누기</h3><input type="date" id="dt" value="${S.date}" style="width:auto"></div>
     ${alerts.length?`<p style="color:var(--coral);margin:8px 0 0"><b class="jua">선생님 확인 필요 ${alerts.length}건</b> · 힘든 마음이나 위험 신호 낱말이 들어간 글이에요. 목록 맨 위에 있어요.</p>`:''}
     <div class="grid">${students.map(s=>{const d=by.get(String(s.no));return `<div class="tile ${d?(d.alert?'warn':'done'):''}" title="${esc(s.name)}"><b>${esc(s.no)}</b>${d?moodOf(d.mood).e:esc(s.name)}</div>`;}).join('')}</div>
     <p class="muted" style="margin:10px 0 0">아직 안 쓴 친구: ${esc(students.filter(s=>!by.has(String(s.no))).map(s=>s.no+'번 '+s.name).join(', ')||'없음')}</p></div>
@@ -581,26 +842,50 @@ async function tToday(pane){
   $('#dt').onchange=e=>{S.date=e.target.value||kstToday();render();};bindComments();
 }
 async function tEssay(pane){
-  const {students,mission,essays}=await api('tEssays',tc()),by=new Map(essays.map(e=>[String(e.no),e]));
-  const avg=essays.length?Math.round(essays.reduce((a,e)=>a+e.report.score,0)/essays.length):0;
-  pane.innerHTML=`<div class="card"><p class="muted" style="margin:0">지금 미션 · 최소 ${mission.minChars}자 · ${mission.on?'열림':'닫힘'} (학급 설정에서 바꿔요)</p><h3 style="margin-top:4px">${esc(mission.topic)}</h3>
-    <div class="stats"><div class="stat"><b>${essays.length}/${students.length}</b>제출</div><div class="stat"><b>${avg}</b>평균 점수</div><div class="stat"><b>${essays.filter(e=>e.report.score>=90).length}</b>90점 이상</div></div>
-    <div class="grid">${students.map(s=>{const e=by.get(String(s.no));return `<div class="tile ${e?'done':''}"><b>${esc(s.no)}</b>${e?e.report.score+'점':esc(s.name)}</div>`;}).join('')}</div></div>
-    <div class="card">${essays.sort((a,b)=>a.no-b.no).map(e=>`<div class="entry"><div class="meta"><b class="jua" style="color:var(--ink)">${esc(e.no)}번 ${esc(e.name)}</b><span class="badge g">${e.report.score}점</span>${e.alert?'<span class="badge">확인 필요</span>':''}</div>
-      <h4 style="margin-top:4px">${esc(e.title)}</h4><details><summary class="muted">글과 채점 리포트 보기</summary><div class="txt">${esc(e.text)}</div>${reportHTML(e.report)}</details>${commentRow('essay',e)}</div>`).join('')||'<p class="muted">아직 제출된 글이 없어요.</p>'}</div>`;
+  const D=await api('tEssays',{...tc(),missionId:S.tmid}),m=D.mission;if(m)S.tmid=m.id;
+  const by=new Map(D.essays.map(e=>[String(e.no),e])),avg=D.essays.length?Math.round(D.essays.reduce((a,e)=>a+e.report.score,0)/D.essays.length):0;
+  const editing=S.edit.mission;
+  pane.innerHTML=`<div class="twocol"><div class="card"><div class="row between"><h3>미션 목록</h3><button type="button" class="small" id="new">${ic('plus')}새 미션</button></div>
+      ${[...D.missions].sort((a,b)=>({open:0,upcoming:1,closed:2}[a.status]-{open:0,upcoming:1,closed:2}[b.status])||(a.status==='closed'?b.start.localeCompare(a.start):a.start.localeCompare(b.start))).map(x=>`<button type="button" class="mcard" data-tm="${esc(x.id)}" aria-pressed="${m&&x.id===m.id}"><span><span class="t">${esc(x.topic)}</span><span class="muted">${missionDates(x)} · ${x.minChars}자 · 제출 ${x.count}명</span></span>${stBadge(x.status)}</button>`).join('')||'<p class="muted">미션이 없어요. 새 미션을 만들어 주세요.</p>'}
+      <div id="mform"></div></div>
+    <div>${m?`<div class="card" style="margin-top:0"><div class="row between">${stBadge(m.status)}<div class="row"><button type="button" class="ghost small" id="edm">수정</button><button type="button" class="ghost small" id="delm">삭제</button></div></div>
+      <h3 style="margin-top:8px">${esc(m.topic)}</h3><p class="muted" style="margin:4px 0 0">${missionDates(m)} · 최소 ${m.minChars}자</p>
+      <div class="stats"><div class="stat"><b>${D.essays.length}/${D.students.length}</b>제출</div><div class="stat"><b>${avg}</b>평균 점수</div><div class="stat"><b>${D.essays.filter(e=>e.report.score>=90).length}</b>90점 이상</div></div>
+      <div class="grid">${D.students.map(s=>{const e=by.get(String(s.no));return `<div class="tile ${e?'done':''}"><b>${esc(s.no)}</b>${e?e.report.score+'점':esc(s.name)}</div>`;}).join('')}</div></div>
+      <div class="card">${D.essays.sort((a,b)=>a.no-b.no).map(e=>`<div class="entry"><div class="meta"><b class="jua" style="color:var(--ink)">${esc(e.no)}번 ${esc(e.name)}</b><span class="badge g">${e.report.score}점</span>${e.alert?'<span class="badge">확인 필요</span>':''}<span>${esc(korDate(e.date))}</span></div>
+        <h4 style="margin-top:4px">${esc(e.title)}</h4><details><summary class="muted">글과 채점 리포트 보기</summary><div class="txt">${esc(e.text)}</div>${reportHTML(e.report)}</details>${commentRow('essay',e)}</div>`).join('')||'<p class="muted">아직 제출된 글이 없어요.</p>'}</div>`:''}</div></div>`;
+  const form=x=>{$('#mform').innerHTML=`<div class="fb" style="background:var(--soft)"><h4>${x.id?'미션 수정':'새 미션 만들기'}</h4>
+      <label for="mt">주제</label><input id="mt" value="${esc(x.topic||'')}" placeholder="예) 급식 잔반을 줄이려면?">
+      <div class="row"><div style="flex:1 1 120px"><label for="ms">시작일</label><input id="ms" type="date" value="${x.start||''}"></div><div style="flex:1 1 120px"><label for="me">마감일</label><input id="me" type="date" value="${x.end||''}"></div></div>
+      <label for="mc">최소 글자 수 (공백 빼고)</label><input id="mc" type="number" min="50" max="2000" value="${x.minChars||200}">
+      <p class="muted">날짜를 비우면 기한 없이 열려 있어요. 시작일이 미래면 그날부터 학생에게 보여요.</p>
+      <div class="row"><button type="button" id="msave">저장</button><button type="button" class="ghost" id="mcancel">취소</button></div></div>`;
+    $('#mcancel').onclick=()=>{$('#mform').innerHTML='';};
+    $('#msave').onclick=async()=>{try{const r=await api('tMissionSave',{...tc(),mission:{id:x.id,topic:$('#mt').value,start:$('#ms').value,end:$('#me').value,minChars:$('#mc').value}});S.tmid=r.id;toast('미션을 저장했어요.');render();}catch(e){toast(String(e));}};
+    $('#mt').focus();};
+  $('#new').onclick=()=>form({start:kstToday()});
+  $$('[data-tm]').forEach(b=>b.onclick=()=>{S.tmid=b.dataset.tm;render();});
+  if($('#edm'))$('#edm').onclick=()=>form(m);
+  if($('#delm'))confirmBtn($('#delm'),'미션을 지울까요? (낸 글은 남아요)',async()=>{await api('tMissionDelete',{...tc(),id:m.id});S.tmid=null;toast('미션을 지웠어요.');render();});
   bindComments();
 }
 async function tManito(pane){
-  const M=await api('tManito',tc()),nm=n=>{const s=M.students.find(x=>x.no==n);return s?s.no+'번 '+s.name:n+'번';};
+  const [M,PA]=await Promise.all([api('tManito',tc()),api('tPartners',tc())]),pcur=PA.rounds[0],nm=n=>{const s=M.students.find(x=>x.no==n);return s?s.no+'번 '+s.name:n+'번';};
   const opts=M.students.map(s=>`<option value="${s.no}">${esc(s.no)}번 ${esc(s.name)}</option>`).join('');
-  pane.innerHTML=`<div class="card"><h3>매칭하면 안 되는 학생</h3><p class="muted">학교폭력 이력이나 갈등이 있는 학생끼리는 서로 마니또가 되지 않게 해요. 학생에게는 보이지 않아요.</p>
-    <div class="row"><select id="ea" style="flex:1 1 140px">${opts}</select><span>↔</span><select id="eb" style="flex:1 1 140px">${opts}</select><button type="button" id="eadd">제외 추가</button></div>
-    ${M.excludes.map(x=>`<div class="row between entry"><span>${esc(nm(x[0]))} ↔ ${esc(nm(x[1]))}</span><button type="button" class="small ghost" data-x="${x[0]}-${x[1]}">삭제</button></div>`).join('')||'<p class="muted">제외 쌍이 없어요.</p>'}</div>
+  pane.innerHTML=`<div class="card" style="margin-top:0"><div class="row between"><h3>짝</h3><div class="row"><button type="button" id="pnew">새 짝 정하기</button>${pcur?'<button type="button" class="ghost small" id="pundo">방금 정한 짝 되돌리기</button>':''}</div></div>
+      <p class="muted">새로 정할 때는 최근 세 번 동안 짝이었던 친구와 되도록 다시 만나지 않게 하고, 아래 '함께 두면 안 되는 학생'도 지켜요. 홀수면 한 모둠은 3명이에요.</p>
+      ${pcur?`<p class="muted" style="margin:0">${esc(korDate(pcur.date))}에 정한 짝</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${pcur.groups.map(g=>`<div class="tile done" style="min-height:0;padding:10px">${g.map(s=>`<b style="font-size:16px">${esc(s.no)}번 ${esc(s.name)}</b>`).join('')}</div>`).join('')}</div>
+      <details style="margin-top:12px"><summary class="muted">지난 짝 기록 ${PA.rounds.length-1}번</summary>${PA.rounds.slice(1).map(r=>`<div class="entry" style="margin-top:8px"><b class="jua">${esc(korDate(r.date))}</b><p class="muted" style="margin:4px 0 0">${r.groups.map(g=>g.map(s=>s.no+'번 '+esc(s.name)).join('·')).join(' / ')}</p></div>`).join('')}</details>`:'<p class="muted">아직 짝을 정하지 않았어요.</p>'}</div>
     <div class="card"><h3>마니또 ${M.pairs.length?'진행 중':'시작하기'}</h3>
     ${M.pairs.length?`<p class="muted">${esc(korDate(M.startedAt))}에 배정 · ${M.revealed?'공개됨':'비공개'}</p>
       <div class="row"><button type="button" id="rv">${M.revealed?'공개 취소':'마니또 공개하기'}</button><button type="button" class="ghost" id="tg">배정표 보기</button><button type="button" class="ghost" id="re">다시 배정</button><button type="button" class="ghost" id="rs">마니또 끝내기</button></div>
       <div id="tbl" class="hide" style="margin-top:12px"><table class="stack"><thead><tr><th>몰래 챙겨 주는 사람</th><th>챙김 받는 친구</th></tr></thead><tbody>${M.pairs.map(p=>`<tr><td>${esc(p.from+'번 '+p.fromName)}</td><td>${esc(p.to+'번 '+p.toName)}</td></tr>`).join('')}</tbody></table></div>`
-     :`<p class="muted">누르면 등록된 학생 ${M.students.length}명 모두에게 마니또가 자동 배정돼요. 화면 공유 중이라면 배정표는 열지 마세요.</p><button type="button" id="st">마니또 시작하기</button>`}</div>`;
+     :`${M.history&&M.history.length?`<p class="muted">지난 마니또 ${M.history.length}번 진행</p>`:''}<p class="muted">누르면 등록된 학생 ${M.students.length}명 모두에게 마니또가 자동 배정돼요. 화면 공유 중이라면 배정표는 열지 마세요.</p><button type="button" id="st">${ic('gift')}마니또 시작하기</button>`}</div>
+    <div class="card"><h3>함께 두면 안 되는 학생 (짝·마니또 공통)</h3><p class="muted">갈등이나 학교폭력 이력이 있는 학생끼리는 짝이나 마니또가 되지 않게 해요. 학생에게는 보이지 않아요.</p>
+    <div class="row"><select id="ea" style="flex:1 1 140px">${opts}</select><span>↔</span><select id="eb" style="flex:1 1 140px">${opts}</select><button type="button" id="eadd">제외 추가</button></div>
+    ${M.excludes.map(x=>`<div class="row between entry" style="margin-top:10px"><span>${esc(nm(x[0]))} ↔ ${esc(nm(x[1]))}</span><button type="button" class="small ghost" data-x="${x[0]}-${x[1]}">삭제</button></div>`).join('')||'<p class="muted">제외 쌍이 없어요.</p>'}</div>`;
+  $('#pnew').onclick=async()=>{try{await api('tPartnerStart',tc());toast('새 짝을 정했어요!');render();}catch(e){toast(String(e));}};
+  if($('#pundo'))confirmBtn($('#pundo'),'가장 최근 짝 기록을 지울까요?',async()=>{await api('tPartnerUndo',tc());render();});
   $('#eadd').onclick=async()=>{try{await api('tManitoExclude',{...tc(),a:$('#ea').value,b:$('#eb').value});render();}catch(e){toast(String(e));}};
   $$('[data-x]').forEach(b=>b.onclick=async()=>{const [a,c]=b.dataset.x.split('-');await api('tManitoExclude',{...tc(),a,b:c,remove:true});render();});
   const start=async()=>{try{await api('tManitoStart',tc());toast('마니또 배정 완료! 학생 화면에서 확인할 수 있어요.');render();}catch(e){toast(String(e));}};
@@ -612,10 +897,10 @@ async function tManito(pane){
 }
 async function tClover(pane){
   const L=await api('tLedger',tc()),req=L.ledger.filter(l=>l.status==='요청');
-  pane.innerHTML=`<div class="card"><h3>칭찬 클로버 주기</h3><div class="checks">${L.balances.map(s=>`<label><input type="checkbox" value="${s.no}">${esc(s.no)}번 ${esc(s.name)}</label>`).join('')}</div>
-    <div class="row"><button type="button" class="ghost small" id="all">모두 선택</button><input id="gd" type="number" value="1" style="width:90px" aria-label="클로버 개수"><input id="gr" placeholder="이유 (예: 발표왕)" style="flex:1 1 180px"><button type="button" id="give">주기</button></div>
+  pane.innerHTML=`<div class="card" style="margin-top:0"><h3>칭찬 클로버 주기</h3><div class="checks">${L.balances.map(s=>`<label><input type="checkbox" value="${s.no}">${esc(s.no)}번 ${esc(s.name)}</label>`).join('')}</div>
+    <div class="row"><button type="button" class="ghost small" id="all">모두 선택</button><input id="gd" type="number" value="1" style="width:90px" aria-label="클로버 개수"><input id="gr" placeholder="이유 (예: 발표왕)" style="flex:1 1 180px"><button type="button" id="give">${ic('clover')}주기</button></div>
     <p class="muted" style="margin-bottom:0">빼야 할 때는 개수에 -1처럼 음수를 써요.</p></div>
-    <div class="card"><h3>교환 요청 ${req.length}건</h3>${req.map(l=>`<div class="row between entry"><span>${esc(l.no)}번 ${esc(l.name)} · ${esc(l.reason)} · ${esc(korDate(l.date))}</span><button type="button" class="small" data-done="${esc(l.id)}">지급 완료</button></div>`).join('')||'<p class="muted">새 요청이 없어요.</p>'}</div>
+    <div class="card"><h3>교환 요청 ${req.length}건</h3>${req.map(l=>`<div class="row between entry" style="margin-top:10px"><span>${esc(l.no)}번 ${esc(l.name)} · ${esc(l.reason)} · ${esc(korDate(l.date))}</span><button type="button" class="small" data-done="${esc(l.id)}">지급 완료</button></div>`).join('')||'<p class="muted">새 요청이 없어요.</p>'}</div>
     <div class="card"><h3>학생별 클로버</h3><table><thead><tr><th>번호</th><th>이름</th><th style="text-align:right">클로버</th></tr></thead><tbody>${L.balances.map(s=>`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td class="n">🍀 ${s.clovers}</td></tr>`).join('')}</tbody></table></div>`;
   $('#all').onclick=()=>$$('.checks input').forEach(c=>c.checked=true);
   $('#give').onclick=async()=>{const nos=$$('.checks input:checked').map(c=>Number(c.value));if(!nos.length){toast('학생을 골라 주세요.');return;}
@@ -625,18 +910,16 @@ async function tClover(pane){
 async function tSet(pane){
   const {settings:st,students}=await api('tSettings',tc());let rewards=st.rewards.map(r=>({...r}));
   const notes=(st.notices||[]).slice().reverse().slice(0,3);
-  pane.innerHTML=`<div class="card"><h3>알림장</h3><textarea id="nt" rows="3" placeholder="예) 내일 체육복 챙겨 오기"></textarea><div class="row" style="margin-top:10px"><button type="button" id="np">올리기</button></div>
-    ${notes.map(n=>`<div class="entry" style="margin-top:10px"><div class="meta">${esc(n.date?korDate(n.date):'')}</div><div class="txt">${esc(n.text)}</div></div>`).join('')}</div>
+  pane.innerHTML=`<div class="card" style="margin-top:0"><h3>알림장</h3><textarea id="nt" rows="3" placeholder="예) 내일 체육복 챙겨 오기"></textarea><div class="row" style="margin-top:10px"><button type="button" id="np">${ic('bell')}올리기</button></div>
+    ${notes.map(n=>`<div class="entry" style="margin-top:12px"><div class="meta">${esc(korDate(n.date))}</div><div class="txt">${esc(n.text)}</div></div>`).join('')}</div>
     <div class="card"><h3>입장과 글똥누기</h3>
       <label for="cn">반 이름</label><input id="cn" value="${esc(st.className)}">
       <label for="cc">접속 코드 (학생이 입장할 때 써요)</label><input id="cc" value="${esc(st.classCode)}" autocapitalize="characters">
       <label for="ml">글똥누기 최소 줄 수</label><input id="ml" type="number" min="1" max="10" value="${st.minLines}">
-      <label for="tpw">선생님 비밀번호 바꾸기 (비워 두면 그대로)</label><input id="tpw" type="password" autocomplete="new-password"></div>
-    <div class="card"><h3>글쓰기 미션</h3><label for="mt">주제 (바꾸면 새 미션으로 시작해요)</label><input id="mt" value="${esc(st.mission.topic)}">
-      <label for="mc">최소 글자 수 (공백 빼고)</label><input id="mc" type="number" min="50" max="2000" value="${st.mission.minChars}">
-      <label class="row" style="color:var(--ink)"><input type="checkbox" id="mo" ${st.mission.on?'checked':''}> 학생에게 미션 열기</label></div>
-    <div class="card"><h3>클로버 상점 보상</h3><div id="rw"></div><button type="button" class="ghost small" id="radd" style="margin-top:8px">보상 추가</button></div>
-    <div class="row" style="margin-top:18px"><button type="button" id="save" style="flex:1">설정 저장</button></div>
+      <label for="tpw">선생님 비밀번호 바꾸기 (비워 두면 그대로)</label><input id="tpw" type="password" autocomplete="new-password">
+      <p class="muted">글쓰기 미션 주제와 기간은 '글쓰기 미션' 메뉴에서 정해요.</p></div>
+    <div class="card"><h3>클로버 상점 보상</h3><div id="rw"></div><button type="button" class="ghost small" id="radd" style="margin-top:10px">${ic('plus')}보상 추가</button></div>
+    <div class="row" style="margin-top:16px"><button type="button" id="save" style="flex:1">${ic('save')}설정 저장</button></div>
     <div class="card"><h3>학생 관리</h3><p class="muted">학생이 비밀번호를 잊으면 0000으로 초기화해 주세요. 처음 들어온 학생은 스스로 등록돼요.</p>
       <table class="stack"><thead><tr><th>번호</th><th>이름</th><th>관리</th></tr></thead><tbody>${students.map(s=>`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td><div class="row"><button type="button" class="small ghost" data-pw="${s.no}">비밀번호 0000으로</button><button type="button" class="small ghost" data-del="${s.no}">삭제</button></div></td></tr>`).join('')}</tbody></table></div>`;
   const drawR=()=>{$('#rw').innerHTML=rewards.map((r,i)=>`<div class="row" style="margin-top:8px"><input data-rn="${i}" value="${esc(r.name)}" placeholder="보상 이름" style="flex:1 1 180px"><input data-rc="${i}" type="number" min="1" value="${r.cost}" style="width:90px" aria-label="필요한 클로버"><button type="button" class="small ghost" data-rx="${i}">삭제</button></div>`).join('');
@@ -644,14 +927,13 @@ async function tSet(pane){
     $$('[data-rx]').forEach(x=>x.onclick=()=>{rewards.splice(Number(x.dataset.rx),1);drawR();});};
   drawR();$('#radd').onclick=()=>{rewards.push({name:'',cost:10});drawR();};
   $('#np').onclick=async()=>{const v=$('#nt').value.trim();if(!v)return;await api('tSaveSettings',{...tc(),patch:{notice:v}});toast('알림장을 올렸어요.');render();};
-  $('#save').onclick=async()=>{const pw=$('#tpw').value;try{await api('tSaveSettings',{...tc(),patch:{className:$('#cn').value,classCode:$('#cc').value,minLines:$('#ml').value,teacherPin:pw||undefined,
-      mission:{topic:$('#mt').value,minChars:$('#mc').value,on:$('#mo').checked},rewards}});if(pw){S.tpin=pw;keep();}toast('설정을 저장했어요.');render();}catch(e){toast(String(e));}};
+  $('#save').onclick=async()=>{const pw=$('#tpw').value;try{await api('tSaveSettings',{...tc(),patch:{className:$('#cn').value,classCode:$('#cc').value,minLines:$('#ml').value,teacherPin:pw||undefined,rewards}});if(pw){S.tpin=pw;keep();}toast('설정을 저장했어요.');render();}catch(e){toast(String(e));}};
   $$('[data-pw]').forEach(b=>confirmBtn(b,'0000으로 바꿀까요?',async()=>{await api('tResetPin',{...tc(),no:b.dataset.pw,pin:'0000'});toast('비밀번호를 0000으로 바꿨어요.');render();}));
   $$('[data-del]').forEach(b=>confirmBtn(b,'정말 삭제할까요?',async()=>{await api('tDeleteStudent',{...tc(),no:b.dataset.del});toast('삭제했어요. 그 번호로 다시 등록할 수 있어요.');render();}));
 }
 async function tData(pane){
-  pane.innerHTML=`<div class="card"><h3>자료 내려받기</h3><p class="muted">엑셀에서 열 수 있는 CSV로 저장해요. 다운로드가 막힌 화면에서는 복사 버튼을 쓰세요.</p>
-    <div class="row"><button type="button" data-f="d">글똥누기 CSV</button><button type="button" data-f="e">글쓰기 미션 CSV</button><button type="button" class="ghost" data-f="dc">글똥누기 복사</button><button type="button" class="ghost" data-f="ec">미션 글 복사</button></div></div>
+  pane.innerHTML=`<div class="card" style="margin-top:0"><h3>자료 내려받기</h3><p class="muted">엑셀에서 열 수 있는 CSV로 저장해요. 다운로드가 막힌 화면에서는 복사 버튼을 쓰세요.</p>
+    <div class="row"><button type="button" data-f="d">${ic('down')}글똥누기 CSV</button><button type="button" data-f="e">${ic('down')}글쓰기 미션 CSV</button><button type="button" class="ghost" data-f="dc">글똥누기 복사</button><button type="button" class="ghost" data-f="ec">미션 글 복사</button></div></div>
     ${API_URL?'':`<div class="card"><h3>체험 모드</h3><p class="muted">지금은 이 브라우저에만 저장돼요. 반 전체가 쓰려면 설치 안내대로 Apps Script 주소를 연결하세요.</p><button type="button" class="ghost" id="rs">체험 데이터 처음으로</button></div>`}`;
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const csv=async k=>{const A=await api('tAll',tc());return '﻿'+(k==='d'?['날짜,번호,이름,기분,글,별,선생님 댓글,확인 필요'].concat(A.diaries.sort((a,b)=>a.date.localeCompare(b.date)||a.no-b.no).map(d=>[d.date,d.no,d.name,MOOD_NAME[d.mood],d.text,d.feedback&&d.feedback.stars||'',d.teacherComment,d.alert?'예':''].map(q).join(',')))
