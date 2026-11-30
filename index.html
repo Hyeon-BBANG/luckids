@@ -9,83 +9,114 @@
 <style>
 /* VOICE: 따뜻하고 명랑한 초등 교실, 아이가 매일 아침 펼치는 공책
    IDEA: 줄 공책 + 네잎클로버 도장판 — 글을 쓰면 클로버가 하나씩 자란다
-   PICTURE: 줄이 그어진 글똥누기 공책 자체가 첫 화면의 주인공
+   PICTURE: 줄이 그어진 글똥누기 공책, 달력, 채점 리포트가 각 화면의 주인공
    COLOUR and TYPE: 클로버 초록(주) · 공책 크림 노랑(보조) · 산호(강조) / Jua + Gowun Dodum
-   LAYOUT: 상단 바 + 한 열 카드, 선생님 화면은 번호판 격자 + 글 목록 */
+   LAYOUT: 상단 바 + 탭 + 한 열 카드, 선생님 화면은 번호판 격자 + 목록 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f8ee,#0f1a12);--paper:light-dark(#fffdf4,#18251b);--ink:light-dark(#1d2a1f,#e9f2e6);
---muted:light-dark(#5d6d5f,#a6b8a8);--green:light-dark(#2f9e4f,#5cc47a);--green-d:light-dark(#1f7a3a,#8fe0a5);
---green-l:light-dark(#dff2e2,#1f3a26);--yellow:light-dark(#ffe58a,#5a4b12);--coral:light-dark(#ef5b4c,#ff8a7d);
---line:light-dark(#cfe3d2,#2c4232);--rule:light-dark(#b9d6f0,#2b4560)}
+--muted:light-dark(#5d6d5f,#a6b8a8);--green:light-dark(#2f9e4f,#4fb46c);--green-d:light-dark(#1f7a3a,#8fe0a5);
+--green-l:light-dark(#dff2e2,#1f3a26);--yellow:light-dark(#ffe58a,#5a4b12);--yink:light-dark(#3b3000,#fff3c4);--coral:light-dark(#e2483a,#ff8a7d);
+--coral-l:light-dark(#ffe3df,#3a1c19);--line:light-dark(#cfe3d2,#2c4232);--rule:light-dark(#b9d6f0,#2b4560)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.15;margin:0}
+h1,h2,h3,h4,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.2;margin:0}
+h3{font-size:24px}h4{font-size:19px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 18px;background:var(--green);color:#fff;font-family:Jua,sans-serif;font-size:18px}
 button.ghost{background:transparent;color:var(--green-d);border:2px solid var(--line)}
+button.warn{background:var(--coral)}
 button.small{min-height:36px;font-size:15px;padding:0 12px}
 button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 input,select,textarea{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
-.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+input[type=checkbox]{width:20px;height:20px;min-height:0}
+label{display:block;font-size:15px;color:var(--muted);margin:12px 0 4px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px) 60px}
 header.top{background:var(--green);color:#fff;padding:12px max(4vw,14px)}
-header.top .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header.top .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header.top h1{font-size:30px;display:flex;align-items:center;gap:8px}
 header.top .who{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:15px}
 header.top .who button{background:rgba(255,255,255,.18);min-height:36px;font-size:15px}
-.mode{font-size:12px;background:var(--yellow);color:#3b3000;border-radius:99px;padding:2px 10px;font-family:"Gowun Dodum"}
+.mode{font-size:12px;background:var(--yellow);color:var(--yink);border-radius:99px;padding:2px 10px}
 .card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,26px);margin-top:18px}
-.tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
-.tabs button{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+.tabs{display:flex;gap:8px;margin-top:18px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;background:var(--paper);color:var(--ink);border:2px solid var(--line)}
 .tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:26px}
 .hero h2{font-size:clamp(34px,6vw,52px);text-wrap:balance}
 .hero p{color:var(--muted)}
-.login label{display:block;font-size:15px;color:var(--muted);margin:12px 0 4px}
 .muted{color:var(--muted);font-size:15px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.notice{background:var(--yellow);color:#3b3000;border-radius:16px;padding:12px 16px;margin-top:18px}
-.notice b{font-family:Jua}
+.between{justify-content:space-between}
+.notice{background:var(--yellow);color:var(--yink);border-radius:16px;padding:12px 16px;margin-top:18px}
 .moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 16px}
 .moods button{background:var(--bg);color:var(--ink);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 4px;min-height:70px;font-family:"Gowun Dodum";font-size:14px}
 .moods button span{font-size:28px;line-height:1.1}
 .moods button[aria-pressed=true]{border-color:var(--green);background:var(--green-l)}
-.note{position:relative;background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);background-position:0 9px;border:2px solid var(--line);border-left:6px solid var(--coral);border-radius:14px;line-height:34px;padding:8px 14px 8px 18px;min-height:220px;resize:vertical;font-size:17px}
-.guide{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.chip{font-size:14px;border-radius:99px;padding:4px 12px;background:var(--green-l);color:var(--green-d);border:0;min-height:32px;font-family:"Gowun Dodum"}
+.note{background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);background-position:0 9px;border-left:6px solid var(--coral);line-height:34px;padding:8px 14px 8px 18px;min-height:220px;resize:vertical;font-size:17px}
+.essay{min-height:320px;line-height:1.8;resize:vertical}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:14px;border-radius:99px;padding:4px 12px;background:var(--green-l);color:var(--green-d)}
 .chip.ok{background:var(--green);color:#fff}
-.counter{font-family:Jua;font-size:18px}
+.mission{margin-top:12px}
+.mission .bar{height:16px;border-radius:99px;background:var(--green-l);overflow:hidden}
+.mission .bar i{display:block;height:100%;background:var(--coral);border-radius:99px;transition:width .3s}
+.mission.done .bar i{background:var(--green)}
+.mission .lab{display:flex;justify-content:space-between;font-family:Jua;font-size:17px;margin-bottom:4px}
 .fb{border:3px dashed var(--green);border-radius:20px;padding:18px;margin-top:16px;background:var(--green-l);animation:pop .5s ease}
-.fb h3{font-size:22px;color:var(--green-d)}
+.fb h4{color:var(--green-d)}
 .fb p{margin:8px 0}
 .fb .lab{font-family:Jua;color:var(--green-d);margin-right:6px}
-.stars{color:#f2b705;font-size:22px;letter-spacing:2px}
-.alertbox{border-color:var(--coral);background:light-dark(#fff0ee,#3a1c19)}
-.tc{background:var(--yellow);color:#3b3000;border-radius:14px;padding:10px 14px;margin-top:10px}
+.stars{color:#e0a800;font-size:22px;letter-spacing:2px}
+.alertbox{border-color:var(--coral);background:var(--coral-l)}
+.tc{background:var(--yellow);color:var(--yink);border-radius:14px;padding:10px 14px;margin-top:10px}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.fb{animation:none}}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+@media (prefers-reduced-motion:reduce){.fb,.mission .bar i{animation:none;transition:none}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center;font-size:15px}
 .stat b{display:block;font-family:Jua;font-size:clamp(26px,5vw,36px);color:var(--green-d);font-weight:400}
-.clovers{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
 .entry{border-top:2px dashed var(--line);padding:14px 0}
-.entry:first-child{border-top:0}
-.entry .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--muted)}
-.entry .txt{white-space:pre-wrap;margin:6px 0}
+.entry:first-child{border-top:0;padding-top:0}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.txt{white-space:pre-wrap;margin:6px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:12px}
 .tile{border-radius:14px;padding:8px 4px;text-align:center;background:var(--bg);border:2px solid var(--line);font-size:13px;min-height:64px}
 .tile b{display:block;font-family:Jua;font-size:18px;font-weight:400}
 .tile.done{background:var(--green-l);border-color:var(--green)}
-.tile.warn{background:light-dark(#ffe3df,#3a1c19);border-color:var(--coral)}
-.badge{font-size:13px;border-radius:99px;padding:2px 10px;background:var(--coral);color:#fff}
-.bars .b{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:15px;margin:4px 0}
+.tile.warn{background:var(--coral-l);border-color:var(--coral)}
+.badge{font-size:13px;border-radius:99px;padding:2px 10px;background:var(--coral);color:#fff;white-space:nowrap}
+.badge.g{background:var(--green)}
+.bars .b{display:grid;grid-template-columns:6em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:15px;margin:6px 0}
 .bars .b i{display:block;height:14px;border-radius:99px;background:var(--green)}
-.bars .b span:last-child{text-align:right}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;z-index:9;max-width:90vw}
+.bars .b span:last-child{text-align:right;white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.cal .h{text-align:center;font-size:14px;color:var(--muted)}
+.cal button{background:var(--bg);color:var(--ink);border:2px solid var(--line);min-height:58px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-family:"Gowun Dodum";font-size:13px;border-radius:12px}
+.cal button.has{background:var(--green-l);border-color:var(--green)}
+.cal button.today{outline:2px solid var(--coral);outline-offset:-2px}
+.cal button[aria-pressed=true]{background:var(--green);color:#fff}
+.cal button span{font-size:22px;line-height:1.2}
+.cal .empty{min-height:58px}
+.score{font-family:Jua;font-size:clamp(48px,10vw,72px);color:var(--green-d);line-height:1}
+.fix{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:2px 10px;margin:3px 4px 3px 0;font-size:15px}
+.fix s{color:var(--coral)}
+.secret{background:var(--green);color:#fff;border-radius:22px;padding:26px;text-align:center}
+.secret .name{font-family:Jua;font-size:clamp(36px,8vw,56px);margin:8px 0}
+.reward{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:2px dashed var(--line)}
+.reward:first-child{border-top:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:8px 0}
+.checks label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:6px 8px;font-size:15px;cursor:pointer}
+.inline-q{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-size:15px;z-index:9;max-width:90vw;text-align:center}
 .hide{display:none!important}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}header.top h1{font-size:26px}}
+@media(max-width:600px){.hero{grid-template-columns:1fr}header.top h1{font-size:26px}.cal button{min-height:48px}.cal button span{font-size:18px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--muted)}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -93,294 +124,542 @@ header.top .who button{background:rgba(255,255,255,.18);min-height:36px;font-siz
   <span class="mode" id="modeTag"></span>
   <div class="who" id="who"></div>
 </div></header>
-
 <main class="wrap" id="app"></main>
 <div class="toast hide" id="toast" role="status"></div>
 
 <script>
-{
 /* =========================================================
-   설정: Google Apps Script 웹앱 주소를 넣으면 반 전체가 같은 데이터를 씁니다.
-   비워 두면 이 브라우저 안에서만 동작하는 체험 모드입니다.
+   설정: Google Apps Script 웹앱 주소(…/exec)를 따옴표 안에 넣으면
+   반 전체가 같은 데이터를 씁니다. 비워 두면 이 브라우저 안에서만
+   동작하는 체험 모드입니다.
    ========================================================= */
 const API_URL = '';
+</script>
+<script>
+/* ===== 럭키즈 공통 로직 (화면과 서버가 똑같이 사용) ===== */
+var MOOD_KEYS = ['best','good','excited','soso','sad','angry','tired','worry'];
+var MOOD_NAME = {best:'최고야',good:'좋아',excited:'설레',soso:'그저 그래',sad:'슬퍼',angry:'화나',tired:'피곤해',worry:'걱정돼'};
 
-const MOODS = [
-  {k:'best',e:'😄',t:'최고야'},{k:'good',e:'🙂',t:'좋아'},{k:'excited',e:'🤩',t:'설레'},{k:'soso',e:'😐',t:'그저 그래'},
-  {k:'sad',e:'😢',t:'슬퍼'},{k:'angry',e:'😠',t:'화나'},{k:'tired',e:'😴',t:'피곤해'},{k:'worry',e:'😰',t:'걱정돼'}];
-const moodOf = k => MOODS.find(m=>m.k===k)||MOODS[3];
+function kstToday(){ return new Date(Date.now()+9*3600e3).toISOString().slice(0,10); }
+function hashStr(s){ var h=0; for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return Math.abs(h); }
+function pickBy(arr,seed){ return arr[seed%arr.length]; }
+function hasW(t,list){ return list.filter(function(w){ return t.indexOf(w)>=0; }); }
+function charCount(t){ return String(t||'').replace(/\s/g,'').length; }
+function countLines(t){
+  t=String(t||'');
+  var s=t.split(/[.!?…\n]+/).filter(function(x){return x.trim().length>=4;}).length;
+  var l=t.split('\n').filter(function(x){return x.trim().length>=4;}).length;
+  return Math.max(s,l);
+}
 
-/* ---------- 유틸 ---------- */
-const $ = s => document.querySelector(s);
-const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad = n => String(n).padStart(2,'0');
-const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const today = () => ymd(new Date());
-const korDate = s => { const d=new Date(s+'T00:00:00'); return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'; };
-const hash = s => { let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))|0; return Math.abs(h); };
-const pick = (arr,seed) => arr[seed%arr.length];
-/* 미리보기처럼 form 제출이 막힌 곳에서도 동작하도록 클릭·Enter로 처리 */
-function onGo(form,fn){ const ev={preventDefault(){}};
-  form.querySelectorAll('button:not([type=button])').forEach(b=>{b.type='button';b.onclick=()=>fn(ev);});
-  form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();fn(ev);}}); }
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.remove('hide'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.add('hide'),2600); }
-
-/* ---------- 글똥누기 자동 피드백 (규칙 기반, 인터넷/AI 없이 동작) ---------- */
-const W = {
+var WORDS = {
   pos:['기쁘','기뻤','행복','신나','신났','좋았','재밌','재미있','즐거','즐겁','뿌듯','설레','설렜','고마','감사','편안','신기','웃겼','웃었'],
-  neg:['슬프','슬펐','속상','화가','화났','짜증','걱정','불안','무서','무섭','피곤','힘들','힘들었','아쉬','서운','외로','심심','졸려','졸렸','긴장','억울','미안','우울','답답'],
+  neg:['슬프','슬펐','속상','화가','화났','짜증','걱정','불안','무서','무섭','피곤','힘들','아쉬','서운','외로','심심','졸려','졸렸','긴장','억울','미안','우울','답답'],
   reason:['왜냐하면','때문','덕분','해서 ','라서','니까'],
   time:['어제','오늘','아침','점심','저녁','밤','주말','아까','방금','등교','하교','쉬는 시간','학원','집에'],
   alert:['죽고 싶','죽고싶','죽을래','죽어 버','죽어버','자해','사라지고 싶','사라지고싶','살기 싫','살기싫','때렸','맞았','학대','괴롭혀','괴롭힘','따돌림','왕따','협박','아무도 날','아무도 나를','극단']
 };
-const has = (t,list) => list.filter(w=>t.includes(w));
-function sentences(t){ return t.split(/[.!?…\n]+/).map(s=>s.trim()).filter(s=>s.length>=4); }
-function lineCount(t){ return Math.max(sentences(t).length, t.split('\n').filter(l=>l.trim().length>=4).length); }
+function isAlert(t){ return hasW(String(t||''),WORDS.alert).length>0; }
 
-function ruleFeedback(mood,text){
-  const t=text.replace(/\s+/g,' '), seed=hash(text), m=moodOf(mood);
-  const pos=has(t,W.pos), neg=has(t,W.neg), feel=pos.length+neg.length>0;
-  const reason=has(t,W.reason).length>0, time=has(t,W.time).length>0, alert=has(t,W.alert).length>0;
-  const len=t.replace(/\s/g,'').length, ands=(t.match(/그리고/g)||[]).length;
-  let stars=1+(feel?1:0)+(reason?1:0)+((len>=90&&time)?1:0); stars=Math.max(1,Math.min(3,stars));
-
-  if(alert) return {stars:null,alert:true,source:'rule',
-    praise:'솔직하게 써 줘서 정말 고마워.',
-    empathy:'요즘 마음이 많이 힘들었을 것 같아. 이런 이야기는 혼자 안고 있지 않아도 돼. 선생님이 꼭 읽고 따로 이야기 나눌게.',
-    tip:'', question:''};
-
-  const praise = feel&&reason ? '기분과 그 이유를 함께 써서 네 마음이 또렷하게 전해져!'
+/* ---------- 글똥누기 피드백 ---------- */
+function diaryFeedback(mood,text){
+  var t=String(text).replace(/\s+/g,' '), seed=hashStr(text);
+  var feel=hasW(t,WORDS.pos).length+hasW(t,WORDS.neg).length>0;
+  var reason=hasW(t,WORDS.reason).length>0, time=hasW(t,WORDS.time).length>0;
+  var len=charCount(t), ands=(t.match(/그리고/g)||[]).length;
+  if(isAlert(t)) return {stars:null,alert:true,source:'rule',praise:'솔직하게 써 줘서 정말 고마워.',
+    empathy:'요즘 마음이 많이 힘들었을 것 같아. 이런 이야기는 혼자 안고 있지 않아도 돼. 선생님이 꼭 읽고 따로 이야기 나눌게.',tip:'',question:''};
+  var stars=Math.max(1,Math.min(3,1+(feel?1:0)+(reason?1:0)+((len>=90&&time)?1:0)));
+  var praise = feel&&reason ? '기분과 그 이유를 함께 써서 네 마음이 또렷하게 전해져!'
     : len>=150 ? '자세하게 써 줘서 그 장면이 눈앞에 그려지는 것 같아.'
     : time ? '언제 있었던 일인지 분명하게 써서 읽기 쉬웠어.'
-    : pick(['오늘도 글똥누기를 끝까지 써 낸 것 자체가 멋져!','아침마다 마음을 글로 꺼내는 습관, 정말 대단해!'],seed);
-
-  const E = {
-    best:'최고의 하루였구나! 그 기분이 오늘 하루 종일 이어지면 좋겠다.',
-    good:'기분 좋은 하루였구나. 좋은 일을 기록해 두면 나중에 다시 꺼내 볼 수 있어.',
-    excited:'두근두근 설레는 마음이 글에서도 느껴져!',
-    soso:'평범한 날도 소중한 하루야. 그런 날을 기록하는 것도 멋진 습관이야.',
-    sad:'속상한 마음을 솔직하게 적어 줘서 고마워. 글로 쓰고 나면 마음이 조금 가벼워지기도 해.',
-    angry:'화가 날 만한 일이었겠다. 그 마음을 글로 정리한 건 정말 어른스러운 방법이야.',
-    tired:'많이 피곤했구나. 오늘은 물 자주 마시고 조금 일찍 자 보자!',
-    worry:'걱정되는 일이 있구나. 혼자 끙끙 앓지 말고 선생님이나 친구에게 이야기해도 좋아.'};
-
-  const tip = !feel ? "다음엔 '설렜다', '속상했다'처럼 기분을 나타내는 낱말을 넣어 보자."
+    : pickBy(['오늘도 글똥누기를 끝까지 써 낸 것 자체가 멋져!','아침마다 마음을 글로 꺼내는 습관, 정말 대단해!'],seed);
+  var E={best:'최고의 하루였구나! 그 기분이 오늘 하루 종일 이어지면 좋겠다.',good:'기분 좋은 하루였구나. 좋은 일을 기록해 두면 나중에 다시 꺼내 볼 수 있어.',
+    excited:'두근두근 설레는 마음이 글에서도 느껴져!',soso:'평범한 날도 소중한 하루야. 그런 날을 기록하는 것도 멋진 습관이야.',
+    sad:'속상한 마음을 솔직하게 적어 줘서 고마워. 글로 쓰고 나면 마음이 조금 가벼워지기도 해.',angry:'화가 날 만한 일이었겠다. 그 마음을 글로 정리한 건 정말 어른스러운 방법이야.',
+    tired:'많이 피곤했구나. 오늘은 물 자주 마시고 조금 일찍 자 보자!',worry:'걱정되는 일이 있구나. 혼자 끙끙 앓지 말고 선생님이나 친구에게 이야기해도 좋아.'};
+  var tip = !feel ? "다음엔 '설렜다', '속상했다'처럼 기분을 나타내는 낱말을 넣어 보자."
     : !reason ? "'왜냐하면 ~ 때문이다'로 그런 기분이 든 이유를 한 문장 더해 보자."
     : !time ? "'어제 저녁에', '오늘 아침에'처럼 언제 있었던 일인지 써 보자."
     : ands>=3 ? "'그리고'가 여러 번 나왔어. '그래서', '그런데', '덕분에'로 바꿔 보면 글이 매끄러워져."
     : len<80 ? '누구와, 어디서 있었던 일인지 한 문장만 더 덧붙이면 훨씬 생생해질 거야.'
     : "기분·이유·사건이 다 들어간 완성형 글똥누기야! 내일은 '마치 ~처럼' 같은 비유 표현에 도전해 볼까?";
-
-  const posMood=['best','good','excited'].includes(m.k), negMood=['sad','angry','tired','worry'].includes(m.k);
-  const question = posMood ? pick(['그 기분을 색깔로 표현한다면 무슨 색일까?','오늘 그 기분을 누구에게 가장 먼저 나누고 싶어?','이 좋은 일이 또 생기려면 무엇을 하면 될까?'],seed)
-    : negMood ? pick(['내일은 어떤 일이 있으면 기분이 나아질 것 같아?','이럴 때 나를 웃게 해 주는 건 뭐가 있을까?','친구가 같은 기분이라면 뭐라고 말해 주고 싶어?'],seed)
-    : pick(['오늘 하루 중 가장 기억에 남는 1분은 언제였어?','오늘 새로 알게 된 것이 하나 있다면 뭘까?'],seed);
-
-  return {stars,alert:false,source:'rule',praise,empathy:E[m.k],tip,question};
+  var posM=['best','good','excited'].indexOf(mood)>=0, negM=['sad','angry','tired','worry'].indexOf(mood)>=0;
+  var question = posM ? pickBy(['그 기분을 색깔로 표현한다면 무슨 색일까?','오늘 그 기분을 누구에게 가장 먼저 나누고 싶어?','이 좋은 일이 또 생기려면 무엇을 하면 될까?'],seed)
+    : negM ? pickBy(['내일은 어떤 일이 있으면 기분이 나아질 것 같아?','이럴 때 나를 웃게 해 주는 건 뭐가 있을까?','친구가 같은 기분이라면 뭐라고 말해 주고 싶어?'],seed)
+    : pickBy(['오늘 하루 중 가장 기억에 남는 1분은 언제였어?','오늘 새로 알게 된 것이 하나 있다면 뭘까?'],seed);
+  return {stars:stars,alert:false,source:'rule',praise:praise,empathy:E[mood]||E.soso,tip:tip,question:question};
 }
 
-/* ---------- 체험 모드 저장소 (이 브라우저에만 저장) ---------- */
-const KEY='luckids-demo-v1';
-function seed(){
-  const names=['김하늘','이도윤','박서연','최지호','정하린','강민준','조예린','윤시우','장수아','임준서','한지안','오태윤','서다은','신우진','권나윤','황현우','안채원','송건우','류소율','전은호','홍가은','문재원','양서진','배하준'];
-  const students=names.map((n,i)=>({no:i+1,name:n,pin:'0000'}));
-  const d0=new Date(), y=new Date(d0); y.setDate(d0.getDate()-1);
-  const samples=[
-    [1,'best','어제 저녁에 가족이랑 고기를 먹었다. 오랜만에 외식이라 정말 행복했다. 왜냐하면 아빠가 요즘 바빠서 같이 밥을 못 먹었기 때문이다.'],
-    [2,'tired','오늘 아침에 늦잠을 잤다.\n엄마가 깨워서 겨우 일어났다.\n어제 늦게까지 게임을 해서 그런 것 같다. 오늘은 일찍 자야겠다.'],
-    [3,'excited','이번 주말에 사촌 동생이 놀러 온다. 같이 보드게임을 하기로 했다. 벌써부터 설레서 잠이 안 올 것 같다.'],
-    [5,'sad','어제 학원에서 단어 시험을 봤는데 많이 틀렸다. 열심히 외웠는데 속상했다. 그래도 다음엔 더 잘하고 싶다.'],
-    [7,'soso','오늘은 그냥 평범한 날이다. 아침에 밥을 먹고 학교에 왔다. 그리고 친구랑 이야기를 했다.']];
-  const diaries=samples.map(([no,mood,text],i)=>({id:'d'+i,date:today(),no,name:names[no-1],mood,text,feedback:ruleFeedback(mood,text),teacherComment:i===0?'가족과의 시간이 정말 소중했겠구나! 🍀':'',alert:false,createdAt:Date.now()-i*6e5}));
-  diaries.push({id:'dy',date:ymd(y),no:1,name:names[0],mood:'good',text:'어제는 체육 시간에 피구를 했다. 우리 팀이 이겨서 기뻤다. 내가 마지막까지 살아남았기 때문이다.',feedback:ruleFeedback('good','어제는 체육 시간에 피구를 했다. 우리 팀이 이겨서 기뻤다. 내가 마지막까지 살아남았기 때문이다.'),teacherComment:'',alert:false,createdAt:Date.now()-864e5});
-  return {students,teacherPin:'1234',diaries,notices:[{id:'n1',date:today(),text:'오늘은 글똥누기 3줄 이상 쓰기! 기분 + 있었던 일 + 그 이유를 꼭 넣어 봐요.'}]};
-}
-let mem=null;
-function load(){ if(mem) return mem; try{ mem=JSON.parse(localStorage.getItem(KEY)); }catch(e){} if(!mem) mem=seed(); return mem; }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(mem)); }catch(e){} }
-const pub = s => ({no:s.no,name:s.name});
-function authS(db,p){ const s=db.students.find(x=>x.no==p.no&&x.pin===String(p.pin)); if(!s) throw '번호나 비밀번호가 맞지 않아요.'; return s; }
-function authT(db,p){ if(String(p.teacherPin)!==db.teacherPin) throw '선생님 비밀번호가 맞지 않아요.'; }
-const local = {
-  students:()=>load().students.map(pub),
-  studentLogin:p=>pub(authS(load(),p)),
-  teacherLogin:p=>{authT(load(),p);return true;},
-  notices:()=>load().notices.slice(-5).reverse(),
-  myDiaries:p=>{const db=load();const s=authS(db,p);return db.diaries.filter(d=>d.no==s.no).sort((a,b)=>b.date.localeCompare(a.date));},
-  submit:p=>{const db=load();const s=authS(db,p);const date=today();
-    let d=db.diaries.find(x=>x.no==s.no&&x.date===date);
-    const fb=p.feedback||ruleFeedback(p.mood,p.text);
-    if(d){Object.assign(d,{mood:p.mood,text:p.text,feedback:fb,alert:fb.alert,createdAt:Date.now()});}
-    else{d={id:'d'+Date.now(),date,no:s.no,name:s.name,mood:p.mood,text:p.text,feedback:fb,teacherComment:'',alert:fb.alert,createdAt:Date.now()};db.diaries.push(d);}
-    save();return d;},
-  teacherDay:p=>{const db=load();authT(db,p);return {students:db.students.map(pub),diaries:db.diaries.filter(d=>d.date===p.date)};},
-  teacherAll:p=>{const db=load();authT(db,p);return db.diaries;},
-  comment:p=>{const db=load();authT(db,p);const d=db.diaries.find(x=>x.id===p.id);if(d){d.teacherComment=p.comment;save();}return d;},
-  postNotice:p=>{const db=load();authT(db,p);db.notices.push({id:'n'+Date.now(),date:today(),text:p.text});save();return true;},
-  resetDemo:()=>{mem=seed();save();return true;}
-};
-async function api(action,payload={}){
-  if(!API_URL){ try{ return local[action](payload); }catch(e){ throw String(e); } }
-  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({action,...payload})});
-  const j=await r.json(); if(!j.ok) throw j.error||'오류가 났어요.'; return j.data;
+/* ---------- 글쓰기 미션 채점 리포트 ---------- */
+var SPELL = [['됬','됐'],['안되요','안 돼요'],['되요','돼요'],['몇일','며칠'],['어의없','어이없'],['금새','금세'],['일부로','일부러'],['역활','역할'],
+  ['설겆이','설거지'],['희안','희한'],['오랫만','오랜만'],['않되','안 되'],['왠만','웬만'],['깨끗히','깨끗이'],['곰곰히','곰곰이'],['할께','할게'],
+  ['갈께','갈게'],['어떻해','어떡해'],['낳아졌','나아졌'],['바램','바람'],['궂이','굳이']];
+var SPACE = [[/([가-힣])것같/g,'$1 것 같'],[/하지않/g,'하지 않'],
+  [/(할|갈|볼|먹을|있을|없을)때/g,'$1 때'],[/([.,!?])([가-힣])/g,'$1 $2']];
+var CLAIM=['해야 한다','해야한다','생각한다','주장한다','필요하다','바람직하다','해야 합니다','생각합니다','주장합니다','필요합니다'];
+var GROUND=['첫째','둘째','셋째','왜냐하면','때문','예를 들어','예를 들면','근거','조사에 따르면'];
+var CONCL=['따라서','그러므로','결론적으로','이처럼','이와 같이','정리하면','그래서 나는'];
+
+function gradeEssay(title,text,minChars){
+  var t=String(text||''), len=charCount(t), items=[], spelling=[], spacing=[];
+  var paras=t.split(/\n+/).filter(function(x){return x.trim().length>0;});
+  var s1=Math.round(Math.min(1,len/minChars)*20);
+  items.push({k:'글자 수',s:s1,m:20,msg:len>=minChars?len+'자! 목표 '+minChars+'자를 채웠어.':len+'자예요. 목표까지 '+(minChars-len)+'자 남았어.'});
+  var s2=paras.length>=3?20:paras.length===2?12:5;
+  items.push({k:'문단 구별',s:s2,m:20,msg:paras.length>=3?'서론·본론·결론처럼 문단을 '+paras.length+'개로 잘 나눴어.':'문단이 '+paras.length+'개예요. 처음·가운데·끝을 Enter로 나눠 보자.'});
+  var ind=paras.filter(function(p){return /^[ 　\t]/.test(p);}).length;
+  var s3=paras.length?Math.round(ind/paras.length*10):0;
+  items.push({k:'들여쓰기',s:s3,m:10,msg:ind===paras.length&&paras.length?'모든 문단 첫머리를 한 칸 띄웠어.':'문단 첫머리는 스페이스로 한 칸 띄어 쓰자.'});
+  SPACE.forEach(function(r){ var m=t.match(r[0]); if(m) m.forEach(function(w){ var fix=w.replace(new RegExp(r[0].source),r[1]); if(fix!==w&&spacing.length<6) spacing.push({w:w,f:fix}); }); });
+  (t.match(/[가-힣]+수(?= ?[있없])/g)||[]).forEach(function(w){ var c=w.charCodeAt(w.length-2)-0xAC00; if(c%28===8&&spacing.length<6) spacing.push({w:w,f:w.slice(0,-1)+' 수'}); });
+  var s4=Math.max(0,15-spacing.length*3);
+  items.push({k:'띄어쓰기',s:s4,m:15,msg:spacing.length?'띄어 쓸 곳 '+spacing.length+'군데를 찾았어.':'띄어쓰기 실수를 찾지 못했어. 훌륭해!'});
+  SPELL.forEach(function(p){ if(p[0]!==p[1]&&t.indexOf(p[0])>=0) spelling.push({w:p[0],f:p[1]}); });
+  var s5=Math.max(0,15-spelling.length*3);
+  items.push({k:'맞춤법',s:s5,m:15,msg:spelling.length?'자주 틀리는 맞춤법 '+spelling.length+'개를 찾았어.':'자주 틀리는 맞춤법 실수가 없어.'});
+  var c=hasW(t,CLAIM).length>0, g=hasW(t,GROUND).length, e=hasW(t,CONCL).length>0;
+  var s6=(c?6:0)+Math.min(8,g*3)+(e?6:0);
+  items.push({k:'주장과 근거',s:s6,m:20,msg:!c?"'~해야 한다고 생각한다'처럼 내 주장을 분명히 써 보자.":g<2?"'첫째, 둘째'나 '왜냐하면'으로 근거를 두 가지 이상 들어 보자.":!e?"마지막 문단을 '따라서', '그러므로'로 시작해 주장을 다시 정리해 보자.":'주장, 근거, 정리가 모두 들어갔어!'});
+  var score=items.reduce(function(a,b){return a+b.s;},0);
+  var summary=score>=90?'완벽에 가까운 주장하는 글이야. 친구들 앞에서 발표해 봐도 좋겠어!':score>=75?'탄탄한 글이야. 아래 한 가지만 고치면 최고 점수!':score>=55?'기본 뼈대는 갖췄어. 근거와 문단을 조금 더 다듬어 보자.':'시작이 반이야! 리포트를 보면서 하나씩 고쳐 보자.';
+  return {score:score,items:items,spelling:spelling,spacing:spacing,summary:summary,source:'rule'};
 }
 
-/* ---------- 상태와 화면 ---------- */
-const S={role:null,me:null,pin:null,tpin:null,tab:'write',mood:null,date:today(),last:null};
-try{ const r=JSON.parse(sessionStorage.getItem('luckids-s')||'null'); if(r) Object.assign(S,r); }catch(e){}
-function keep(){ try{ sessionStorage.setItem('luckids-s',JSON.stringify({role:S.role,me:S.me,pin:S.pin,tpin:S.tpin})); }catch(e){} }
-$('#modeTag').textContent = API_URL ? '우리 반 연결됨' : '체험 모드';
-
-function header(){
-  $('#who').innerHTML = S.role ? `<span>${S.role==='t'?'선생님':esc(S.me.no+'번 '+S.me.name)}</span><button id="out">나가기</button>` : '';
-  if(S.role) $('#out').onclick=()=>{S.role=S.me=S.pin=S.tpin=null;S.last=null;keep();render();};
-}
-async function render(){ header(); try{ if(!S.role) await viewLogin(); else if(S.role==='s') await viewStudent(); else await viewTeacher(); }catch(e){ toast(String(e)); } }
-
-/* 입장 */
-async function viewLogin(){
-  const list=await api('students');
-  $('#app').innerHTML=`
-  <section class="hero">
-    <div><h2>매일 아침,<br>마음 한 줄이<br>행운이 되는 곳</h2>
-      <p>글똥누기를 쓰면 바로 피드백이 오고, 네잎클로버가 하나씩 자라요.</p></div>
-    <div class="card login" style="margin-top:0">
-      <div class="tabs" style="margin-top:0" role="tablist">
-        <button role="tab" aria-selected="true" id="tS">학생</button><button role="tab" aria-selected="false" id="tT">선생님</button></div>
-      <form id="fS"><label for="no">내 번호</label>
-        <select id="no">${list.map(s=>`<option value="${esc(s.no)}">${esc(s.no)}번 ${esc(s.name)}</option>`).join('')}</select>
-        <label for="pin">비밀번호 4자리</label><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
-        <button style="width:100%;margin-top:14px">입장하기</button></form>
-      <form id="fT" class="hide"><label for="tp">선생님 비밀번호</label><input id="tp" type="password" autocomplete="off">
-        <button style="width:100%;margin-top:14px">선생님으로 입장</button></form>
-      ${API_URL?'':'<p class="muted" style="margin-bottom:0">체험 모드: 학생 비밀번호 0000, 선생님 1234</p>'}
-    </div>
-  </section>`;
-  const sw=t=>{$('#tS').setAttribute('aria-selected',t==='s');$('#tT').setAttribute('aria-selected',t==='t');$('#fS').classList.toggle('hide',t!=='s');$('#fT').classList.toggle('hide',t!=='t');};
-  $('#tS').onclick=()=>sw('s'); $('#tT').onclick=()=>sw('t');
-  onGo($('#fS'),async e=>{e.preventDefault();try{const no=$('#no').value,pin=$('#pin').value.trim();S.me=await api('studentLogin',{no,pin});S.pin=pin;S.role='s';S.tab='write';keep();render();}catch(err){toast(String(err));}});
-  onGo($('#fT'),async e=>{e.preventDefault();try{const p=$('#tp').value;await api('teacherLogin',{teacherPin:p});S.tpin=p;S.role='t';S.tab='today';keep();render();}catch(err){toast(String(err));}});
+/* ---------- 마니또 배정 (제외 쌍 지킴) ---------- */
+function assignManito(nos,excludes){
+  if(nos.length<3) throw '마니또는 3명 이상일 때 시작할 수 있어요.';
+  var bad={}; (excludes||[]).forEach(function(p){ bad[p[0]+'-'+p[1]]=1; bad[p[1]+'-'+p[0]]=1; });
+  for(var tries=0;tries<3000;tries++){
+    var a=nos.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x; }
+    var ok=true, pairs=[];
+    for(var k=0;k<a.length;k++){ var g=a[k], r=a[(k+1)%a.length]; if(bad[g+'-'+r]){ ok=false; break; } pairs.push([g,r]); }
+    if(ok) return pairs; // [주는 사람, 받는 사람]
+  }
+  throw '제외 조건이 너무 많아서 배정할 수 없어요. 제외 쌍을 줄여 주세요.';
 }
 
-/* 학생 */
-function streak(ds){
-  const set=new Set(ds.map(d=>d.date)); let n=0; const d=new Date();
-  for(let i=0;i<60;i++){ const k=ymd(d), w=d.getDay();
-    if(set.has(k)) n++; else if(w!==0&&w!==6&&i>0) break;
-    d.setDate(d.getDate()-1); }
+/* ---------- 클로버 ---------- */
+function cloversOf(no,D){
+  var n=0;
+  D.diaries.forEach(function(d){ if(d.no==no){ n+=1; if(d.feedback&&d.feedback.stars===3) n+=1; } });
+  D.essays.forEach(function(e){ if(e.no==no) n+=2; });
+  D.ledger.forEach(function(l){ if(l.no==no) n+=Number(l.delta)||0; });
   return n;
 }
-function fbHTML(f,tc){
-  if(!f) return '';
-  return `<div class="fb ${f.alert?'alertbox':''}">
-    <div class="row" style="justify-content:space-between"><h3>${f.source==='ai'?'AI 선생님':'럭키 도우미'}의 피드백</h3>${f.stars?`<span class="stars" aria-label="별 ${f.stars}개">${'★'.repeat(f.stars)}${'☆'.repeat(3-f.stars)}</span>`:''}</div>
-    <p><span class="lab">칭찬</span>${esc(f.praise)}</p>
-    <p><span class="lab">공감</span>${esc(f.empathy)}</p>
-    ${f.tip?`<p><span class="lab">한 걸음 더</span>${esc(f.tip)}</p>`:''}
-    ${f.question?`<p><span class="lab">생각 질문</span>${esc(f.question)}</p>`:''}
-  </div>${tc?`<div class="tc"><b class="jua">선생님 댓글</b> ${esc(tc)}</div>`:''}`;
-}
-async function viewStudent(){
-  const [mine,notices]=await Promise.all([api('myDiaries',{no:S.me.no,pin:S.pin}),api('notices')]);
-  const todayD=mine.find(d=>d.date===today());
-  const clovers=mine.length+mine.filter(d=>d.feedback&&d.feedback.stars===3).length;
-  $('#app').innerHTML=`
-  ${notices[0]?`<div class="notice"><b>알림장</b> · ${esc(korDate(notices[0].date))}<br>${esc(notices[0].text)}</div>`:''}
-  <div class="tabs" role="tablist"><button role="tab" data-t="write" aria-selected="${S.tab==='write'}">오늘의 글똥누기</button><button role="tab" data-t="mine" aria-selected="${S.tab==='mine'}">내 글 모음</button></div>
-  <div id="pane"></div>`;
-  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;viewStudent();});
-  const pane=$('#pane');
-  if(S.tab==='mine'){
-    pane.innerHTML=`<div class="stats" style="margin-top:18px">
-      <div class="stat"><b>${mine.length}</b>쓴 글</div><div class="stat"><b>${streak(mine)}</b>연속 일(평일)</div><div class="stat"><b>${clovers}</b>네잎클로버</div></div>
-      <div class="card"><h3 style="font-size:22px">내 클로버 밭</h3><p class="muted" style="margin:4px 0 0">글 1편마다 1개, 별 3개 글은 1개 더!</p>
-      <div class="clovers">${clovers?Array.from({length:Math.min(clovers,120)},()=>'🍀').join(''):'<span class="muted">첫 글을 쓰면 클로버가 자라요.</span>'}</div></div>
-      <div class="card">${mine.length?mine.map(d=>`<div class="entry"><div class="meta"><span style="font-size:24px">${moodOf(d.mood).e}</span><b class="jua" style="color:var(--ink)">${esc(korDate(d.date))}</b>${d.teacherComment?'<span class="badge">선생님 댓글</span>':''}</div>
-        <div class="txt">${esc(d.text)}</div><details><summary class="muted">피드백 보기</summary>${fbHTML(d.feedback,d.teacherComment)}</details></div>`).join(''):'<p class="muted">아직 쓴 글이 없어요.</p>'}</div>`;
-    return;
+
+var DEFAULT_SETTINGS = {className:'우리 반',classCode:'LUCKY',teacherPin:'1234',minLines:3,
+  mission:{id:'m1',topic:'초등학생에게 스마트폰 사용 시간 제한이 필요할까?',minChars:200,on:true},
+  rewards:[{id:'r1',name:'자리 바꾸기권',cost:10},{id:'r2',name:'급식 먼저 먹기',cost:15},{id:'r3',name:'선생님과 점심 데이트',cost:20},{id:'r4',name:'숙제 하루 면제',cost:25}],
+  notices:[{id:'n1',date:'',text:'오늘은 글똥누기 3줄 이상 쓰기! 기분 + 있었던 일 + 그 이유를 꼭 넣어 봐요.'}],
+  manito:{pairs:[],excludes:[],revealed:false,startedAt:''}};
+
+/* ---------- 요청 처리 ----------
+   R: 저장소 { all(table), put(table,obj), del(table,id), settings(), saveSettings(s) }
+   hooks: { ai(kind,payload) } (서버에서만, 없으면 규칙 피드백) */
+function runAction(R,p,hooks){
+  hooks=hooks||{};
+  var S=R.settings();
+  function pub(s){ return {no:s.no,name:s.name}; }
+  function needCode(){ if(String(p.code||'').trim().toUpperCase()!==String(S.classCode).toUpperCase()) throw '접속 코드가 맞지 않아요.'; }
+  function student(){ needCode(); var s=R.all('students').filter(function(x){return x.no==p.no;})[0];
+    if(!s||String(s.pin)!==String(p.pin)) throw '비밀번호가 맞지 않아요.'; return s; }
+  function teacher(){ if(String(p.tpin)!==String(S.teacherPin)) throw '선생님 비밀번호가 맞지 않아요.'; }
+  function data(){ return {diaries:R.all('diaries'),essays:R.all('essays'),ledger:R.all('ledger')}; }
+  function nameMap(){ var m={}; R.all('students').forEach(function(s){m[s.no]=s.name;}); return m; }
+  var now=Date.now(), today=kstToday();
+  switch(p.action){
+    case 'info': return {className:S.className};
+    case 'checkNo': { needCode(); var no=Number(p.no); if(!(no>=1&&no<=99)) throw '출석 번호는 1~99 숫자로 써 주세요.';
+      var s=R.all('students').filter(function(x){return x.no==no;})[0]; return s?{exists:true,name:s.name}:{exists:false}; }
+    case 'register': { needCode(); var no2=Number(p.no), nm=String(p.name||'').trim(), pin=String(p.pin||'');
+      if(!(no2>=1&&no2<=99)) throw '출석 번호를 확인해 주세요.'; if(!nm||nm.length>10) throw '이름(닉네임)은 1~10글자로 써 주세요.';
+      if(!/^\d{4}$/.test(pin)) throw '비밀번호는 숫자 4자리예요.';
+      if(R.all('students').some(function(x){return x.no==no2;})) throw '이미 다른 친구가 쓰는 번호예요.';
+      var st={id:String(no2),no:no2,name:nm,pin:pin,createdAt:now}; R.put('students',st); return pub(st); }
+    case 'studentLogin': return pub(student());
+    case 'teacherLogin': teacher(); return true;
+    case 'home': { var me=student(), D=data(), M=S.manito||{};
+      var giveTo=(M.pairs||[]).filter(function(x){return x[0]==me.no;})[0], getFrom=(M.pairs||[]).filter(function(x){return x[1]==me.no;})[0], names=nameMap();
+      return {me:pub(me),className:S.className,minLines:S.minLines,mission:S.mission,rewards:S.rewards,notice:(S.notices||[]).slice(-1)[0]||null,
+        diaries:D.diaries.filter(function(d){return d.no==me.no;}),essays:D.essays.filter(function(e){return e.no==me.no;}),
+        ledger:D.ledger.filter(function(l){return l.no==me.no;}),clovers:cloversOf(me.no,D),
+        manito:{started:!!(M.pairs&&M.pairs.length),revealed:!!M.revealed,giveTo:giveTo?names[giveTo[1]]||'':'',getFrom:(M.revealed&&getFrom)?names[getFrom[0]]||'':''}}; }
+    case 'submitDiary': { var me2=student(), text=String(p.text||'').slice(0,3000);
+      if(countLines(text)<S.minLines) throw S.minLines+'줄 이상 써 주세요.'; if(MOOD_KEYS.indexOf(p.mood)<0) throw '오늘 기분을 골라 주세요.';
+      var al=isAlert(text), fb=null; if(!al&&hooks.ai) fb=hooks.ai('diary',{mood:p.mood,text:text}); if(!fb) fb=diaryFeedback(p.mood,text); fb.alert=al;
+      var old=R.all('diaries').filter(function(d){return d.no==me2.no&&d.date===today;})[0];
+      var d={id:old?old.id:'d'+now+'_'+me2.no,date:today,no:me2.no,name:me2.name,mood:p.mood,text:text,feedback:fb,teacherComment:old?old.teacherComment:'',alert:al,createdAt:now};
+      R.put('diaries',d); return d; }
+    case 'submitEssay': { var me3=student(), mi=S.mission; if(!mi||!mi.on) throw '지금은 글쓰기 미션이 없어요.';
+      var tx=String(p.text||'').slice(0,6000), ti=String(p.title||'').trim().slice(0,60);
+      if(!ti) throw '제목을 써 주세요.'; if(charCount(tx)<mi.minChars) throw mi.minChars+'자 이상 써야 제출할 수 있어요.';
+      var rep=null; if(hooks.ai) rep=hooks.ai('essay',{topic:mi.topic,title:ti,text:tx}); var base=gradeEssay(ti,tx,mi.minChars);
+      if(rep){ base.ai=rep; base.source='ai'; } var al2=isAlert(tx);
+      var oe=R.all('essays').filter(function(e){return e.no==me3.no&&e.missionId===mi.id;})[0];
+      var e={id:oe?oe.id:'e'+now+'_'+me3.no,date:today,no:me3.no,name:me3.name,missionId:mi.id,topic:mi.topic,title:ti,text:tx,report:base,teacherComment:oe?oe.teacherComment:'',alert:al2,createdAt:now};
+      R.put('essays',e); return e; }
+    case 'redeem': { var me4=student(), rw=(S.rewards||[]).filter(function(r){return r.id===p.rewardId;})[0]; if(!rw) throw '없는 보상이에요.';
+      if(cloversOf(me4.no,data())<rw.cost) throw '클로버가 모자라요.';
+      var l={id:'l'+now+'_'+me4.no,date:today,no:me4.no,name:me4.name,delta:-rw.cost,reason:rw.name+' 교환',status:'요청',createdAt:now}; R.put('ledger',l); return l; }
+
+    /* ---- 선생님 ---- */
+    case 'tDay': teacher(); return {students:R.all('students').map(pub),diaries:R.all('diaries').filter(function(d){return d.date===p.date;}),minLines:S.minLines};
+    case 'tEssays': teacher(); return {students:R.all('students').map(pub),mission:S.mission,essays:R.all('essays').filter(function(e){return e.missionId===S.mission.id;})};
+    case 'tAll': teacher(); return data();
+    case 'tComment': { teacher(); var tb=p.kind==='essay'?'essays':'diaries', it=R.all(tb).filter(function(x){return x.id===p.id;})[0]; if(!it) throw '글을 찾을 수 없어요.';
+      it.teacherComment=String(p.comment||'').slice(0,500); R.put(tb,it); return true; }
+    case 'tSettings': { teacher(); var c=JSON.parse(JSON.stringify(S)); c.teacherPin=''; return {settings:c,students:R.all('students').map(function(s){return {no:s.no,name:s.name};})}; }
+    case 'tSaveSettings': { teacher(); var q=p.patch||{};
+      if(q.className!=null) S.className=String(q.className).slice(0,20)||'우리 반';
+      if(q.classCode!=null){ var cc=String(q.classCode).trim().toUpperCase(); if(!/^[A-Z0-9]{3,10}$/.test(cc)) throw '접속 코드는 영어·숫자 3~10자예요.'; S.classCode=cc; }
+      if(q.teacherPin){ if(String(q.teacherPin).length<4) throw '선생님 비밀번호는 4자 이상이에요.'; S.teacherPin=String(q.teacherPin); }
+      if(q.minLines!=null) S.minLines=Math.max(1,Math.min(10,Number(q.minLines)||3));
+      if(q.mission){ var nm2=q.mission, changed=nm2.topic!=null&&nm2.topic!==S.mission.topic;
+        S.mission={id:changed?'m'+now:S.mission.id,topic:nm2.topic!=null?String(nm2.topic).slice(0,100):S.mission.topic,minChars:Math.max(50,Math.min(2000,Number(nm2.minChars)||S.mission.minChars)),on:nm2.on!=null?!!nm2.on:S.mission.on}; }
+      if(q.rewards) S.rewards=q.rewards.filter(function(r){return r.name;}).map(function(r,i){return {id:r.id||'r'+now+i,name:String(r.name).slice(0,30),cost:Math.max(1,Number(r.cost)||1)};});
+      if(q.notice){ S.notices=(S.notices||[]).concat([{id:'n'+now,date:today,text:String(q.notice).slice(0,500)}]).slice(-20); }
+      R.saveSettings(S); return true; }
+    case 'tResetPin': { teacher(); var s3=R.all('students').filter(function(x){return x.no==p.no;})[0]; if(!s3) throw '없는 번호예요.';
+      if(!/^\d{4}$/.test(String(p.pin))) throw '비밀번호는 숫자 4자리예요.'; s3.pin=String(p.pin); R.put('students',s3); return true; }
+    case 'tDeleteStudent': teacher(); R.del('students',String(p.no)); return true;
+    case 'tGive': { teacher(); var names2=nameMap(), d2=Number(p.delta)||0; if(!d2) throw '클로버 개수를 써 주세요.';
+      (p.nos||[]).forEach(function(n,i){ if(names2[n]!=null) R.put('ledger',{id:'l'+now+'_'+n+'_'+i,date:today,no:Number(n),name:names2[n],delta:d2,reason:String(p.reason||'선생님 칭찬').slice(0,40),status:'지급',createdAt:now}); });
+      return true; }
+    case 'tLedger': { teacher(); var D2=data(); return {ledger:D2.ledger,balances:R.all('students').map(function(s){return {no:s.no,name:s.name,clovers:cloversOf(s.no,D2)};})}; }
+    case 'tLedgerDone': { teacher(); var it2=R.all('ledger').filter(function(x){return x.id===p.id;})[0]; if(it2){ it2.status='완료'; R.put('ledger',it2); } return true; }
+    case 'tManito': { teacher(); var M2=S.manito||{}, nm3=nameMap(); return {students:R.all('students').map(pub),excludes:M2.excludes||[],revealed:!!M2.revealed,startedAt:M2.startedAt||'',
+      pairs:(M2.pairs||[]).map(function(x){return {from:x[0],fromName:nm3[x[0]]||'?',to:x[1],toName:nm3[x[1]]||'?'};})}; }
+    case 'tManitoExclude': { teacher(); var M3=S.manito=S.manito||{pairs:[],excludes:[]}, a=Number(p.a), b=Number(p.b);
+      if(p.remove){ M3.excludes=(M3.excludes||[]).filter(function(x){return !((x[0]==a&&x[1]==b)||(x[0]==b&&x[1]==a));}); }
+      else { if(!a||!b||a===b) throw '서로 다른 두 학생을 골라 주세요.'; if(!(M3.excludes||[]).some(function(x){return (x[0]==a&&x[1]==b)||(x[0]==b&&x[1]==a);})) (M3.excludes=M3.excludes||[]).push([a,b]); }
+      R.saveSettings(S); return true; }
+    case 'tManitoStart': { teacher(); var M4=S.manito=S.manito||{excludes:[]};
+      M4.pairs=assignManito(R.all('students').map(function(s){return s.no;}),M4.excludes); M4.revealed=false; M4.startedAt=today; R.saveSettings(S); return true; }
+    case 'tManitoReveal': teacher(); S.manito.revealed=!!p.on; R.saveSettings(S); return true;
+    case 'tManitoReset': teacher(); S.manito.pairs=[]; S.manito.revealed=false; S.manito.startedAt=''; R.saveSettings(S); return true;
   }
-  if(todayD && S.last!=='edit'){
-    pane.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:24px">${esc(korDate(todayD.date))} 글똥누기 완료! 🍀</h3><button class="ghost small" id="edit">고쳐 쓰기</button></div>
-      <p class="muted" style="margin:6px 0">${moodOf(todayD.mood).e} 오늘 기분: ${esc(moodOf(todayD.mood).t)}</p><div class="txt" style="white-space:pre-wrap">${esc(todayD.text)}</div>
-      ${fbHTML(todayD.feedback,todayD.teacherComment)}</div>`;
-    $('#edit').onclick=()=>{S.last='edit';S.mood=todayD.mood;viewStudent().then(()=>{$('#txt').value=todayD.text;$('#txt').dispatchEvent(new Event('input'));});};
-    return;
-  }
-  let draft=''; try{draft=localStorage.getItem('luckids-draft-'+S.me.no)||'';}catch(e){}
-  pane.innerHTML=`<form class="card" id="fw">
-    <h3 style="font-size:26px">${esc(S.me.name)}, 오늘 아침 기분은 어때?</h3>
-    <div class="moods" role="group" aria-label="오늘 기분">${MOODS.map(m=>`<button type="button" data-m="${m.k}" aria-pressed="${S.mood===m.k}"><span>${m.e}</span>${m.t}</button>`).join('')}</div>
-    <label for="txt" class="jua" style="font-size:20px">어제·오늘 있었던 일과 그때 기분을 3줄 이상 써 봐요</label>
-    <div class="guide" id="guide"></div>
-    <textarea id="txt" class="note" placeholder="예) 어제 저녁에 동생이랑 자전거를 탔다.&#10;처음으로 손을 놓고 탈 수 있어서 너무 뿌듯했다.&#10;왜냐하면 일주일 동안 연습했기 때문이다.">${esc(draft)}</textarea>
-    <div class="row" style="justify-content:space-between;margin-top:12px"><span class="counter" id="cnt"></span><button id="go" disabled>제출하고 피드백 받기</button></div>
-  </form>`;
-  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mood=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));check();});
-  const txt=$('#txt');
-  function check(){
-    const v=txt.value, n=lineCount(v), t=v.replace(/\s+/g,' ');
-    const g=[['기분 낱말',has(t,W.pos.concat(W.neg)).length>0],['있었던 일(언제)',has(t,W.time).length>0],['이유',has(t,W.reason).length>0]];
-    $('#guide').innerHTML=g.map(([l,ok])=>`<span class="chip ${ok?'ok':''}">${ok?'✓ ':''}${l}</span>`).join('');
-    $('#cnt').textContent=`${Math.min(n,99)}줄 / 3줄 이상`; $('#cnt').style.color=n>=3?'var(--green-d)':'var(--coral)';
-    $('#go').disabled=!(n>=3&&S.mood);
-    try{localStorage.setItem('luckids-draft-'+S.me.no,v);}catch(e){}
-  }
-  txt.oninput=check; check();
-  onGo($('#fw'),async e=>{e.preventDefault(); const text=txt.value.trim();
-    if(lineCount(text)<3||!S.mood){toast('기분을 고르고 3줄 이상 써 주세요.');return;}
-    $('#go').disabled=true; $('#go').textContent='피드백 만드는 중…';
-    try{ await api('submit',{no:S.me.no,pin:S.pin,mood:S.mood,text,feedback:ruleFeedback(S.mood,text)});
-      try{localStorage.removeItem('luckids-draft-'+S.me.no);}catch(e){}
-      S.last=null; S.mood=null; toast('제출 완료! 네잎클로버 1개 획득 🍀'); viewStudent();
-    }catch(err){toast(String(err));$('#go').disabled=false;$('#go').textContent='제출하고 피드백 받기';}
-  });
+  throw '알 수 없는 요청이에요.';
 }
 
-/* 선생님 */
-async function viewTeacher(){
-  $('#app').innerHTML=`<div class="tabs" role="tablist">
-    ${[['today','제출 현황'],['notice','알림장 쓰기'],['data','자료·설정']].map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div><div id="pane"></div>`;
-  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;viewTeacher();});
-  const pane=$('#pane');
-  if(S.tab==='notice'){
-    const ns=await api('notices');
-    pane.innerHTML=`<form class="card" id="fn"><h3 style="font-size:24px">오늘의 알림장</h3><p class="muted">학생 화면 맨 위에 보여요.</p>
-      <textarea id="nt" rows="4" placeholder="예) 내일 체육복 챙겨 오기"></textarea><div class="row" style="margin-top:10px"><button>올리기</button></div></form>
-      <div class="card"><h3 style="font-size:20px">최근 알림장</h3>${ns.map(n=>`<div class="entry"><div class="meta">${esc(korDate(n.date))}</div><div class="txt">${esc(n.text)}</div></div>`).join('')||'<p class="muted">아직 없어요.</p>'}</div>`;
-    onGo($('#fn'),async e=>{e.preventDefault();const v=$('#nt').value.trim();if(!v)return;try{await api('postNotice',{teacherPin:S.tpin,text:v});toast('알림장을 올렸어요.');viewTeacher();}catch(err){toast(String(err));}});
-    return;
+</script>
+<script>
+{
+const MOODS=[{k:'best',e:'😄'},{k:'good',e:'🙂'},{k:'excited',e:'🤩'},{k:'soso',e:'😐'},{k:'sad',e:'😢'},{k:'angry',e:'😠'},{k:'tired',e:'😴'},{k:'worry',e:'😰'}].map(m=>({...m,t:MOOD_NAME[m.k]}));
+const moodOf=k=>MOODS.find(m=>m.k===k)||MOODS[3];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const korDate=s=>{const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')';};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),2800);}
+const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+/* 미리보기처럼 form 제출이 막힌 곳에서도 동작하도록 클릭·Enter로 처리 */
+function onGo(form,fn){form.querySelectorAll('button:not([type=button])').forEach(b=>{b.type='button';b.onclick=fn;});
+  form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();fn();}});}
+/* 확인 창 대신 버튼 옆에 '정말요?'를 띄움 */
+function confirmBtn(btn,question,fn){btn.onclick=()=>{const s=document.createElement('span');s.className='inline-q';s.innerHTML=`${esc(question)} <button class="small warn" type="button">네</button><button class="small ghost" type="button">아니요</button>`;
+  btn.replaceWith(s);const [y,n]=s.querySelectorAll('button');y.onclick=fn;n.onclick=()=>s.replaceWith(btn);};}
+
+/* ---------- 체험 모드 저장소 ---------- */
+const KEY='luckids-demo-v2';let mem=null;
+function seedDB(){
+  const names=['김하늘','이도윤','박서연','최지호','정하린','강민준','조예린','윤시우','장수아','임준서','한지안','오태윤','서다은','신우진','권나윤','황현우','안채원','송건우','류소율','전은호'];
+  const t=kstToday(), d=new Date(t+'T00:00:00'), back=n=>{const x=new Date(d);x.setDate(d.getDate()-n);return ymd(x);};
+  const db={students:names.map((n,i)=>({id:String(i+1),no:i+1,name:n,pin:'0000',createdAt:0})),diaries:[],essays:[],ledger:[],settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS))};
+  db.settings.notices[0].date=t;
+  const S=[[1,0,'best','어제 저녁에 가족이랑 고기를 먹었다.\n오랜만에 외식이라 정말 행복했다.\n왜냐하면 아빠가 요즘 바빠서 같이 밥을 못 먹었기 때문이다.'],
+    [2,0,'tired','오늘 아침에 늦잠을 잤다.\n엄마가 깨워서 겨우 일어났다.\n어제 늦게까지 게임을 해서 그런 것 같다. 오늘은 일찍 자야겠다.'],
+    [3,0,'excited','이번 주말에 사촌 동생이 놀러 온다.\n같이 보드게임을 하기로 했다.\n벌써부터 설레서 잠이 안 올 것 같다.'],
+    [5,0,'sad','어제 학원에서 단어 시험을 봤다.\n열심히 외웠는데 많이 틀려서 속상했다.\n그래도 다음엔 더 잘하고 싶다.'],
+    [7,0,'soso','오늘은 그냥 평범한 날이다.\n아침에 밥을 먹고 학교에 왔다.\n그리고 친구랑 이야기를 했다.'],
+    [1,1,'good','어제는 체육 시간에 피구를 했다.\n우리 팀이 이겨서 기뻤다.\n내가 마지막까지 살아남았기 때문이다.'],
+    [1,2,'worry','내일 수학 단원평가가 있다.\n분수 나눗셈이 아직 헷갈려서 걱정된다.\n오늘 저녁에 문제집을 풀어 봐야겠다.'],
+    [1,4,'excited','오늘 아침에 눈이 왔다.\n첫눈이라서 너무 설렜다.\n쉬는 시간에 친구들이랑 눈사람을 만들 것이다.']];
+  S.forEach(([no,ago,mood,text],i)=>db.diaries.push({id:'d'+i,date:back(ago),no,name:names[no-1],mood,text,feedback:diaryFeedback(mood,text),teacherComment:i===0?'가족과의 시간이 정말 소중했겠구나! 🍀':'',alert:false,createdAt:Date.now()-i*6e5}));
+  const ess=' 요즘 많은 초등학생이 스마트폰을 오래 사용합니다. 나는 초등학생에게 스마트폰 사용 시간 제한이 필요하다고 생각합니다.\n 첫째, 스마트폰을 오래 하면 눈이 나빠지고 잠을 늦게 자게 됩니다. 실제로 저도 밤에 영상을 보다가 늦게 자서 다음 날 수업 시간에 졸았던 적이 있습니다.\n 둘째, 스마트폰 때문에 가족이나 친구와 이야기하는 시간이 줄어듭니다. 예를 들어 저녁을 먹을 때도 휴대폰만 보면 대화를 할 수 없습니다.\n 따라서 하루 사용 시간을 정해 두고 지키는 것이 필요합니다. 스스로 시간을 정하면 더 건강하고 즐겁게 생활할 수 있을 것입니다.';
+  db.essays.push({id:'e1',date:t,no:3,name:names[2],missionId:'m1',topic:db.settings.mission.topic,title:'스마트폰, 시간을 정해서 쓰자',text:ess,report:gradeEssay('',ess,200),teacherComment:'',alert:false,createdAt:Date.now()});
+  db.ledger.push({id:'l1',date:t,no:1,name:names[0],delta:5,reason:'청소 당번 최고!',status:'지급',createdAt:Date.now()});
+  db.ledger.push({id:'l2',date:t,no:3,name:names[2],delta:-10,reason:'자리 바꾸기권 교환',status:'요청',createdAt:Date.now()});
+  db.ledger.push({id:'l3',date:t,no:3,name:names[2],delta:12,reason:'발표왕',status:'지급',createdAt:Date.now()});
+  db.settings.manito.excludes=[[4,6]];
+  return db;
+}
+function load(){if(mem)return mem;try{mem=JSON.parse(store.get(KEY));}catch(e){}if(!mem||!mem.settings)mem=seedDB();return mem;}
+function save(){store.set(KEY,JSON.stringify(mem));}
+const LocalRepo={all:t=>load()[t],put(t,o){const a=load()[t],i=a.findIndex(x=>x.id===o.id);if(i>=0)a[i]=o;else a.push(o);save();},
+  del(t,id){const db=load();db[t]=db[t].filter(x=>x.id!==id);save();},settings:()=>JSON.parse(JSON.stringify(load().settings)),saveSettings(s){load().settings=s;save();}};
+async function api(action,p={}){
+  const body={action,...p};
+  if(!API_URL){try{return JSON.parse(JSON.stringify(runAction(LocalRepo,body)));}catch(e){throw String(e);}}
+  let r;try{r=await fetch(API_URL,{method:'POST',body:JSON.stringify(body)});}catch(e){throw '인터넷 연결을 확인해 주세요.';}
+  const j=await r.json();if(!j.ok)throw j.error||'오류가 났어요.';return j.data;
+}
+
+/* ---------- 상태 ---------- */
+const S={role:null,code:'',no:null,pin:'',tpin:'',name:'',tab:'diary',ttab:'today',date:kstToday(),cal:kstToday().slice(0,7),pick:null,edit:{}};
+try{Object.assign(S,JSON.parse(sessionStorage.getItem('lk-s')||'{}'));}catch(e){}
+function keep(){try{sessionStorage.setItem('lk-s',JSON.stringify({role:S.role,code:S.code,no:S.no,pin:S.pin,tpin:S.tpin,name:S.name}));}catch(e){}}
+const cred=()=>({code:S.code,no:S.no,pin:S.pin}), tc=()=>({tpin:S.tpin});
+$('#modeTag').textContent=API_URL?'우리 반 연결됨':'체험 모드';
+let autosave=null;
+function header(){$('#who').innerHTML=S.role?`<span>${S.role==='t'?'선생님':esc(S.no+'번 '+S.name)}</span><button id="out" type="button">나가기</button>`:'';
+  if(S.role)$('#out').onclick=()=>{Object.assign(S,{role:null,no:null,pin:'',tpin:'',name:''});keep();render();};}
+async function render(){clearInterval(autosave);header();try{if(!S.role)await vLogin();else if(S.role==='s')await vStudent();else await vTeacher();}catch(e){toast(String(e));}}
+function tabs(list,cur,attr){return `<div class="tabs" role="tablist">${list.map(([k,l])=>`<button type="button" role="tab" ${attr}="${k}" aria-selected="${cur===k}">${l}</button>`).join('')}</div>`;}
+
+/* ---------- 입장 ---------- */
+async function vLogin(step){
+  $('#app').innerHTML=`<section class="hero">
+    <div><h2>매일 아침,<br>마음 한 줄이<br>행운이 되는 곳</h2><p>접속 코드와 출석 번호로 들어와요. 처음 온 번호라면 이름과 비밀번호를 직접 정해요.</p></div>
+    <div class="card" style="margin-top:0">
+      ${tabs([['s','학생'],['t','선생님']],'s','data-lt').replace('margin-top:18px','')}
+      <form id="fS"><div id="step1"><label for="code">접속 코드</label><input id="code" autocomplete="off" autocapitalize="characters" value="${esc(S.code)}" placeholder="선생님이 알려 준 코드">
+        <label for="no">출석 번호 (숫자 2자리까지)</label><input id="no" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="예) 7">
+        <button style="width:100%;margin-top:14px">다음</button></div><div id="step2"></div></form>
+      <form id="fT" class="hide"><label for="tp">선생님 비밀번호</label><input id="tp" type="password" autocomplete="off"><button style="width:100%;margin-top:14px">선생님으로 입장</button></form>
+      ${API_URL?'':'<p class="muted" style="margin-bottom:0">체험 모드 · 접속 코드 LUCKY · 1~20번 비밀번호 0000 · 21번부터는 새로 등록해 보세요 · 선생님 1234</p>'}
+    </div></section>`;
+  $$('[data-lt]').forEach(b=>b.onclick=()=>{const t=b.dataset.lt;$$('[data-lt]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#fS').classList.toggle('hide',t!=='s');$('#fT').classList.toggle('hide',t!=='t');});
+  $('#no').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,2);
+  $('#code').oninput=e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  onGo($('#fT'),async()=>{try{const p=$('#tp').value;await api('teacherLogin',{tpin:p});Object.assign(S,{tpin:p,role:'t',ttab:'today'});keep();render();}catch(e){toast(String(e));}});
+  const step1=async()=>{const code=$('#code').value.trim(),no=$('#no').value.trim();if(!code||!no){toast('접속 코드와 출석 번호를 써 주세요.');return;}
+    try{const r=await api('checkNo',{code,no});S.code=code;S.no=Number(no);showStep2(r);}catch(e){toast(String(e));}};
+  onGo($('#fS'),step1);
+  function showStep2(r){
+    $('#step1').classList.add('hide');
+    $('#step2').innerHTML=r.exists?`<h4 style="margin-top:6px">${esc(S.no)}번 ${esc(r.name)} 친구구나!</h4><p class="muted" style="margin:4px 0">비밀번호를 입력해 줘.</p>
+      <label for="pin">비밀번호 4자리</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+      <div class="row" style="margin-top:14px"><button type="button" id="go2" style="flex:1">입장하기</button><button type="button" class="ghost" id="back">다른 번호</button></div>
+      <p class="muted">내 번호가 아니라면 '다른 번호'를 눌러 내 번호로 다시 들어와요. 비밀번호를 잊었으면 선생님께 말해요.</p>`
+     :`<h4 style="margin-top:6px">${esc(S.no)}번, 처음 왔구나!</h4><p class="muted" style="margin:4px 0">이름(닉네임)과 사용할 비밀번호를 정해 줘.</p>
+      <label for="nm">이름(닉네임)</label><input id="nm" maxlength="10" autocomplete="off">
+      <label for="pin">비밀번호 4자리 (숫자)</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+      <label for="pin2">비밀번호 한 번 더</label><input id="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+      <div class="row" style="margin-top:14px"><button type="button" id="go2" style="flex:1">등록하고 입장</button><button type="button" class="ghost" id="back">다른 번호</button></div>`;
+    $('#back').onclick=()=>vLogin();
+    $$('#step2 input[inputmode=numeric]').forEach(i=>i.oninput=()=>i.value=i.value.replace(/\D/g,'').slice(0,4));
+    const go=async()=>{try{const pin=$('#pin').value;let me;
+      if(r.exists)me=await api('studentLogin',{code:S.code,no:S.no,pin});
+      else{if(pin!==$('#pin2').value){toast('비밀번호 두 개가 달라요.');return;}me=await api('register',{code:S.code,no:S.no,name:$('#nm').value,pin});toast('등록 완료! 환영해 🍀');}
+      Object.assign(S,{pin,name:me.name,role:'s',tab:'diary'});keep();render();}catch(e){toast(String(e));}};
+    $('#go2').onclick=go;$('#step2').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();go();}});
+    ($('#nm')||$('#pin')).focus();
   }
-  if(S.tab==='data'){
-    pane.innerHTML=`<div class="card"><h3 style="font-size:24px">글똥누기 내려받기</h3><p class="muted">전체 글을 엑셀에서 열 수 있는 CSV로 저장해요. 다운로드가 막힌 화면에서는 복사 버튼을 쓰세요.</p>
-      <div class="row"><button id="dl">CSV 내려받기</button><button class="ghost" id="cp">CSV 복사</button></div></div>
-      ${API_URL?'':`<div class="card"><h3 style="font-size:24px">체험 모드</h3><p class="muted">지금은 이 브라우저에만 저장돼요. 반 전체가 쓰려면 함께 드린 설치 안내대로 Apps Script 주소를 연결하세요.</p><button class="ghost" id="rs">체험 데이터 처음으로</button><span id="rsq" class="hide"> 정말 지울까요? <button class="small" id="rsy">네, 지우기</button></span></div>`}`;
-    const csv=async()=>{const all=await api('teacherAll',{teacherPin:S.tpin});const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-      return '﻿'+['날짜,번호,이름,기분,글,별,선생님 댓글,주의'].concat(all.sort((a,b)=>a.date.localeCompare(b.date)||a.no-b.no).map(d=>[d.date,d.no,d.name,moodOf(d.mood).t,d.text,d.feedback&&d.feedback.stars||'',d.teacherComment,d.alert?'확인 필요':''].map(q).join(','))).join('\n');};
-    $('#dl').onclick=async()=>{try{const b=new Blob([await csv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='럭키즈_글똥누기_'+today()+'.csv';a.click();}catch(e){toast('다운로드가 막혀 있어요. 복사를 써 주세요.');}};
-    $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(await csv());toast('복사했어요. 엑셀에 붙여 넣으세요.');}catch(e){toast('복사가 막혀 있어요.');}};
-    if($('#rs')){$('#rs').onclick=()=>$('#rsq').classList.remove('hide');$('#rsy').onclick=async()=>{await api('resetDemo');toast('처음 상태로 돌렸어요.');viewTeacher();};}
-    return;
-  }
-  const {students,diaries}=await api('teacherDay',{teacherPin:S.tpin,date:S.date});
-  const by=new Map(diaries.map(d=>[String(d.no),d]));
-  const alerts=diaries.filter(d=>d.alert);
-  const counts=MOODS.map(m=>({m,n:diaries.filter(d=>d.mood===m.k).length})).filter(x=>x.n);
-  const max=Math.max(1,...counts.map(x=>x.n));
-  const order=[...diaries].sort((a,b)=>(b.alert-a.alert)||a.no-b.no);
-  pane.innerHTML=`<div class="card">
-    <div class="row" style="justify-content:space-between"><h3 style="font-size:26px">${esc(korDate(S.date))} 제출 ${diaries.length} / ${students.length}명</h3>
-      <input type="date" id="dt" value="${S.date}" style="width:auto"></div>
-    ${alerts.length?`<p style="color:var(--coral);margin:8px 0 0"><b class="jua">선생님 확인 필요 ${alerts.length}건</b> · 힘든 마음이나 위험 신호 낱말이 들어간 글이에요. 아래 맨 위에 있어요.</p>`:''}
+}
+
+/* ---------- 학생 공통 조각 ---------- */
+function fbHTML(f,tcm){if(!f)return '';
+  return `<div class="fb ${f.alert?'alertbox':''}"><div class="row between"><h4>${f.source==='ai'?'AI 선생님':'럭키 도우미'}의 피드백</h4>${f.stars?`<span class="stars" aria-label="별 ${f.stars}개">${'★'.repeat(f.stars)}${'☆'.repeat(3-f.stars)}</span>`:''}</div>
+    <p><span class="lab">칭찬</span>${esc(f.praise)}</p><p><span class="lab">공감</span>${esc(f.empathy)}</p>
+    ${f.tip?`<p><span class="lab">한 걸음 더</span>${esc(f.tip)}</p>`:''}${f.question?`<p><span class="lab">생각 질문</span>${esc(f.question)}</p>`:''}</div>${tcm?`<div class="tc"><b class="jua">선생님 댓글</b> ${esc(tcm)}</div>`:''}`;}
+function reportHTML(r,tcm){if(!r)return '';
+  return `<div class="fb"><div class="row between"><h4>선생님 채점 리포트</h4><div class="score">${r.score}<span style="font-size:22px">점</span></div></div>
+    <p>${esc(r.summary)}</p><div class="bars">${r.items.map(i=>`<div class="b"><span>${esc(i.k)}</span><i style="width:${Math.max(4,i.s/i.m*100)}%;${i.s/i.m<.6?'background:var(--coral)':''}"></i><span>${i.s}/${i.m}</span></div><p class="muted" style="margin:0 0 6px 6.5em">${esc(i.msg)}</p>`).join('')}</div>
+    ${r.spelling.length?`<p><span class="lab">맞춤법</span>${r.spelling.map(x=>`<span class="fix"><s>${esc(x.w)}</s> → ${esc(x.f)}</span>`).join('')}</p>`:''}
+    ${r.spacing.length?`<p><span class="lab">띄어쓰기</span>${r.spacing.map(x=>`<span class="fix"><s>${esc(x.w)}</s> → ${esc(x.f)}</span>`).join('')}</p>`:''}
+    ${r.ai?`<p><span class="lab">AI 선생님</span>${esc(r.ai.comment||'')}</p>${r.ai.logic?`<p><span class="lab">논리 구조</span>${esc(r.ai.logic)}</p>`:''}`:''}</div>${tcm?`<div class="tc"><b class="jua">선생님 댓글</b> ${esc(tcm)}</div>`:''}`;}
+function missionBar(cur,goal,unit,doneText){const ok=cur>=goal;return `<div class="mission ${ok?'done':''}"><div class="lab"><span>${ok?doneText:'미션 달성 중'}</span><span>${Math.min(cur,9999)}${unit} / ${goal}${unit}</span></div><div class="bar"><i style="width:${Math.min(100,cur/goal*100)}%"></i></div></div>`;}
+function draftTools(key,getVal,setInfo){
+  const saveDraft=silent=>{const v=getVal();if(!v.trim())return;const ok=store.set(key,JSON.stringify({v,at:Date.now()}));if(!silent)toast(ok?'임시 저장했어! 컴퓨터가 꺼져도 다시 불러올 수 있어.':'이 화면에서는 임시 저장이 막혀 있어요.');if(ok&&setInfo)setInfo();};
+  autosave=setInterval(()=>saveDraft(true),120000); /* 2분마다 몰래 자동 저장 */
+  return saveDraft;}
+function readDraft(key){try{return JSON.parse(store.get(key)||'null');}catch(e){return null;}}
+
+/* ---------- 학생 ---------- */
+async function vStudent(){
+  const H=await api('home',cred());S.name=H.me.name;
+  $('#app').innerHTML=`${H.notice?`<div class="notice"><b class="jua">알림장</b> · ${esc(H.notice.date?korDate(H.notice.date):'')}<br>${esc(H.notice.text)}</div>`:''}
+    ${tabs([['diary','글똥누기'],['essay','글쓰기 미션'],['cal','내 기록'],['manito','나의 마니또'],['clover','클로버 '+H.clovers]],S.tab,'data-t')}<div id="pane"></div>`;
+  $$('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;S.edit={};render();});
+  ({diary:sDiary,essay:sEssay,cal:sCal,manito:sManito,clover:sClover})[S.tab](H,$('#pane'));
+}
+function sDiary(H,pane){
+  const today=kstToday(),d=H.diaries.find(x=>x.date===today);
+  if(d&&!S.edit.diary){pane.innerHTML=`<div class="card"><div class="row between"><h3>${esc(korDate(today))} 글똥누기 완료! 🍀</h3><button class="ghost small" id="ed" type="button">고쳐 쓰기</button></div>
+    <p class="muted" style="margin:6px 0">${moodOf(d.mood).e} 오늘 기분: ${esc(moodOf(d.mood).t)}</p><div class="txt">${esc(d.text)}</div>${fbHTML(d.feedback,d.teacherComment)}</div>`;
+    $('#ed').onclick=()=>{S.edit.diary=d;render();};return;}
+  const key='lk-draft-d-'+S.no, dr=readDraft(key), init=S.edit.diary?S.edit.diary.text:(dr?dr.v:'');let mood=S.edit.diary?S.edit.diary.mood:null;
+  pane.innerHTML=`<form class="card" id="fw"><div class="row between"><h3>${esc(H.me.name)}, 오늘 아침 기분은 어때?</h3><button type="button" class="ghost small" id="tmp">임시 저장</button></div>
+    ${dr&&!S.edit.diary?`<p class="muted" style="margin:4px 0">임시 저장한 글을 불러왔어요.</p>`:''}
+    <div class="moods" role="group" aria-label="오늘 기분">${MOODS.map(m=>`<button type="button" data-m="${m.k}" aria-pressed="${mood===m.k}"><span>${m.e}</span>${m.t}</button>`).join('')}</div>
+    <label for="txt" class="jua" style="font-size:20px;color:var(--ink)">어제·오늘 있었던 일과 그때 기분을 ${H.minLines}줄 이상 써 봐요</label>
+    <div class="chips" id="chips"></div>
+    <textarea id="txt" class="note" placeholder="예) 어제 저녁에 동생이랑 자전거를 탔다.&#10;처음으로 손을 놓고 탈 수 있어서 너무 뿌듯했다.&#10;왜냐하면 일주일 동안 연습했기 때문이다.">${esc(init)}</textarea>
+    <div id="mb"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button id="go" disabled>제출하고 피드백 받기</button></div></form>`;
+  const txt=$('#txt');
+  $$('[data-m]').forEach(b=>b.onclick=()=>{mood=b.dataset.m;$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));check();});
+  function check(){const v=txt.value,n=countLines(v),t=v.replace(/\s+/g,' ');
+    $('#chips').innerHTML=[['기분 낱말',hasW(t,WORDS.pos.concat(WORDS.neg)).length>0],['언제 있었던 일',hasW(t,WORDS.time).length>0],['이유',hasW(t,WORDS.reason).length>0],['오늘 기분 고르기',!!mood]].map(([l,ok])=>`<span class="chip ${ok?'ok':''}">${ok?'✓ ':''}${l}</span>`).join('');
+    $('#mb').innerHTML=missionBar(n,H.minLines,'줄','글똥누기 미션 완료! 이제 제출할 수 있어');$('#go').disabled=!(n>=H.minLines&&mood);}
+  txt.oninput=check;check();
+  const sv=draftTools(key,()=>txt.value);$('#tmp').onclick=()=>sv(false);
+  onGo($('#fw'),async()=>{const text=txt.value.trim();if(countLines(text)<H.minLines||!mood){toast('기분을 고르고 '+H.minLines+'줄 이상 써 주세요.');return;}
+    $('#go').disabled=true;$('#go').textContent='피드백 만드는 중…';
+    try{await api('submitDiary',{...cred(),mood,text});store.del(key);S.edit={};toast('멋진 기록이야! 선생님께 소중하게 전달했어 🍀');render();}
+    catch(e){toast(String(e));$('#go').disabled=false;$('#go').textContent='제출하고 피드백 받기';}});
+}
+const SAMPLE_ESSAY={title:'스마트폰, 시간을 정해서 쓰자',text:' 요즘 우리 반 친구들은 쉬는 시간에도 스마트폰 이야기를 많이 합니다. 나는 초등학생에게 스마트폰 사용 시간 제한이 필요하다고 생각합니다.\n 첫째, 스마트폰을 오래 하면 눈이 나빠지고 잠을 늦게 자게 됩니다. 저도 밤에 영상을 보다가 늦게 자서 다음 날 수업 시간에 졸게 됬습니다.\n 둘째, 스마트폰 때문에 가족과 대화하는 시간이 줄어듭니다. 예를 들어 저녁을 먹을 때도 휴대폰만 보면 이야기를 나눌수 없습니다.\n 따라서 하루 사용 시간을 정해 두고 지키는 것이 필요합니다. 스스로 약속을 지키면 더 건강하고 즐겁게 생활할 수 있을 것입니다.'};
+function sEssay(H,pane){
+  const mi=H.mission;if(!mi||!mi.on){pane.innerHTML='<div class="card"><h3>지금은 글쓰기 미션이 없어요</h3><p class="muted">선생님이 새 미션을 열면 여기에 나타나요.</p></div>';return;}
+  const e=H.essays.find(x=>x.missionId===mi.id);
+  if(e&&!S.edit.essay){pane.innerHTML=`<div class="card"><p class="muted" style="margin:0">글쓰기 미션 · ${esc(mi.topic)}</p><div class="row between"><h3>${esc(e.title)}</h3><button class="ghost small" id="ed" type="button">고쳐 쓰기</button></div>
+    <div class="txt">${esc(e.text)}</div>${reportHTML(e.report,e.teacherComment)}</div>`;$('#ed').onclick=()=>{S.edit.essay=e;render();};return;}
+  const key='lk-draft-e-'+S.no+'-'+mi.id, dr=readDraft(key), init=S.edit.essay?{t:S.edit.essay.title,v:S.edit.essay.text}:(dr?{t:dr.t||'',v:dr.v}:{t:'',v:''});
+  pane.innerHTML=`<form class="card" id="fe"><div class="row between"><p class="muted" style="margin:0">이번 글쓰기 미션 · 주장하는 글</p><button type="button" class="ghost small" id="tmp">임시 저장</button></div>
+    <h3 style="margin-top:4px">${esc(mi.topic)}</h3>
+    <p class="muted">내 주장 → 근거 두 가지(첫째, 둘째) → 정리(따라서). 문단은 Enter로 나누고, 문단 첫머리는 한 칸 띄어 써요.</p>
+    <label for="ti">제목</label><input id="ti" maxlength="60" value="${esc(init.t)}">
+    <label for="tx">내용</label><textarea id="tx" class="essay">${esc(init.v)}</textarea>
+    <div id="mb"></div><div class="row" style="justify-content:flex-end;margin-top:12px">${API_URL?'':'<button type="button" class="ghost" id="ex">예시 글 자동 완성</button>'}<button id="go" disabled>제출하고 피드백 받기</button></div></form>`;
+  const tx=$('#tx'),ti=$('#ti');
+  const check=()=>{const n=charCount(tx.value);$('#mb').innerHTML=missionBar(n,mi.minChars,'자','글쓰기 미션 완료! 이제 제출할 수 있어');$('#go').disabled=!(n>=mi.minChars&&ti.value.trim());};
+  tx.oninput=check;ti.oninput=check;check();
+  const sv=draftTools(key,()=>tx.value);$('#tmp').onclick=()=>{const ok=store.set(key,JSON.stringify({t:ti.value,v:tx.value,at:Date.now()}));toast(ok?'임시 저장했어! 컴퓨터가 꺼져도 다시 불러올 수 있어.':'이 화면에서는 임시 저장이 막혀 있어요.');};
+  if($('#ex'))$('#ex').onclick=()=>{ti.value=SAMPLE_ESSAY.title;tx.value=SAMPLE_ESSAY.text;check();};
+  onGo($('#fe'),async()=>{if(charCount(tx.value)<mi.minChars||!ti.value.trim()){toast('제목을 쓰고 '+mi.minChars+'자 이상 채워 주세요.');return;}
+    $('#go').disabled=true;$('#go').textContent='채점하는 중…';
+    try{await api('submitEssay',{...cred(),title:ti.value,text:tx.value});store.del(key);S.edit={};toast('멋진 글이야! 선생님께 소중하게 전달했어 ✏️');render();}
+    catch(e){toast(String(e));$('#go').disabled=false;$('#go').textContent='제출하고 피드백 받기';}});
+}
+function streakOf(ds){const set=new Set(ds.map(d=>d.date));let n=0;const d=new Date(kstToday()+'T00:00:00');
+  for(let i=0;i<90;i++){const k=ymd(d),w=d.getDay();if(set.has(k))n++;else if(w!==0&&w!==6&&i>0)break;d.setDate(d.getDate()-1);}return n;}
+function sCal(H,pane){
+  const [y,m]=S.cal.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),by={};H.diaries.forEach(d=>by[d.date]=d);
+  const eDates=new Set(H.essays.map(e=>e.date)),today=kstToday();
+  let cells='';for(let i=0;i<first.getDay();i++)cells+='<div class="empty"></div>';
+  for(let dd=1;dd<=days;dd++){const k=ymd(new Date(y,m-1,dd)),d=by[k];
+    cells+=`<button type="button" data-d="${k}" class="${d?'has':''} ${k===today?'today':''}" aria-pressed="${S.pick===k}" aria-label="${m}월 ${dd}일${d?' 글 있음':''}">${dd}<span>${d?moodOf(d.mood).e:eDates.has(k)?'✏️':''}</span></button>`;}
+  const pk=S.pick&&by[S.pick],pe=S.pick&&H.essays.filter(e=>e.date===S.pick);
+  pane.innerHTML=`<div class="stats"><div class="stat"><b>${H.diaries.length}</b>글똥누기</div><div class="stat"><b>${streakOf(H.diaries)}</b>연속 기록(평일)</div><div class="stat"><b>${H.essays.length}</b>미션 글</div></div>
+    <div class="card"><div class="row between"><button type="button" class="ghost small" id="pm" aria-label="이전 달">‹</button><h3>${y}년 ${m}월</h3><button type="button" class="ghost small" id="nm" aria-label="다음 달">›</button></div>
+    <div class="cal">${'일월화수목금토'.split('').map(c=>`<div class="h">${c}</div>`).join('')}${cells}</div>
+    <p class="muted" style="margin:10px 0 0">날짜를 누르면 그날 쓴 글과 피드백을 볼 수 있어요.</p></div>
+    ${S.pick?`<div class="card"><h3>${esc(korDate(S.pick))}</h3>${pk?`<p class="muted" style="margin:6px 0">${moodOf(pk.mood).e} ${esc(moodOf(pk.mood).t)}</p><div class="txt">${esc(pk.text)}</div>${fbHTML(pk.feedback,pk.teacherComment)}`:'<p class="muted">이날은 글똥누기를 쓰지 않았어요.</p>'}
+      ${(pe||[]).map(e=>`<div class="entry" style="margin-top:12px"><h4>✏️ ${esc(e.title)}</h4><details><summary class="muted">미션 글과 리포트 보기</summary><div class="txt">${esc(e.text)}</div>${reportHTML(e.report,e.teacherComment)}</details></div>`).join('')}</div>`:''}`;
+  const mv=n=>{const d=new Date(y,m-1+n,1);S.cal=ymd(d).slice(0,7);S.pick=null;sCal(H,pane);};
+  $('#pm').onclick=()=>mv(-1);$('#nm').onclick=()=>mv(1);
+  $$('[data-d]').forEach(b=>b.onclick=()=>{S.pick=b.dataset.d;sCal(H,pane);});
+}
+function sManito(H,pane){
+  const M=H.manito;
+  if(!M.started){pane.innerHTML='<div class="card"><h3>마니또가 아직 시작되지 않았어요</h3><p class="muted">선생님이 마니또를 시작하면 내가 몰래 챙겨 줄 친구가 여기에 나타나요.</p></div>';return;}
+  pane.innerHTML=`${M.revealed?`<div class="secret" style="margin-top:18px;background:var(--coral)"><p style="margin:0">두구두구… 나를 몰래 챙겨 준 마니또는</p><div class="name">${esc(M.getFrom||'?')}</div><p style="margin:0">고맙다고 한마디 해 볼까?</p></div>`:''}
+    <div class="secret" style="margin-top:18px"><p style="margin:0">내가 몰래 챙겨 줄 친구는</p><div class="name" id="nm">? ? ?</div><button type="button" class="ghost" id="sh" style="color:#fff;border-color:rgba(255,255,255,.6)">눌러서 확인하기</button>
+    <p style="margin:10px 0 0;font-size:15px">친구들이 옆에서 보지 않을 때 확인해요. 들키지 않는 게 핵심!</p></div>
+    <div class="card"><h3>마니또 미션 아이디어</h3><ul>${['아침에 먼저 인사하기','칭찬 쪽지 몰래 책상에 넣기','청소 당번 몰래 도와주기','모둠 활동 때 의견에 맞장구쳐 주기','급식 메뉴 중 좋아하는 것 물어보기'].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  let on=false;$('#sh').onclick=()=>{on=!on;$('#nm').textContent=on?M.giveTo:'? ? ?';$('#sh').textContent=on?'다시 숨기기':'눌러서 확인하기';};
+}
+function sClover(H,pane){
+  const bal=H.clovers;
+  pane.innerHTML=`<div class="card"><div class="row between"><h3>내 네잎클로버</h3><span class="score">${bal}</span></div>
+    <p class="muted">글똥누기 1편 +1 · 별 3개 글 +1 · 글쓰기 미션 +2 · 선생님 칭찬은 선생님이 직접 줘요</p></div>
+    <div class="card"><h3>클로버 상점</h3>${H.rewards.map(r=>`<div class="reward"><div><b class="jua" style="font-size:19px">${esc(r.name)}</b><br><span class="muted">🍀 ${r.cost}개</span></div><button type="button" data-r="${esc(r.id)}" ${bal<r.cost?'disabled':''}>바꾸기</button></div>`).join('')||'<p class="muted">아직 보상이 없어요.</p>'}</div>
+    <div class="card"><h3>클로버 기록</h3>${H.ledger.length?`<table class="stack"><thead><tr><th>날짜</th><th>내용</th><th>클로버</th><th>상태</th></tr></thead><tbody>${H.ledger.slice().reverse().map(l=>`<tr><td>${esc(korDate(l.date))}</td><td>${esc(l.reason)}</td><td class="n">${l.delta>0?'+':''}${l.delta}</td><td>${esc(l.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">선생님 칭찬과 교환 기록이 여기에 쌓여요.</p>'}</div>`;
+  $$('[data-r]').forEach(b=>{const r=H.rewards.find(x=>x.id===b.dataset.r);confirmBtn(b,`클로버 ${r.cost}개로 바꿀까?`,async()=>{try{await api('redeem',{...cred(),rewardId:r.id});toast('교환 요청 완료! 선생님이 확인해 줄 거야.');render();}catch(e){toast(String(e));}});});
+}
+
+/* ---------- 선생님 ---------- */
+async function vTeacher(){
+  $('#app').innerHTML=tabs([['today','제출 현황'],['essay','글쓰기 미션'],['manito','마니또'],['clover','클로버'],['set','학급 설정'],['data','자료']],S.ttab,'data-tt')+'<div id="pane"></div>';
+  $$('[data-tt]').forEach(b=>b.onclick=()=>{S.ttab=b.dataset.tt;render();});
+  await ({today:tToday,essay:tEssay,manito:tManito,clover:tClover,set:tSet,data:tData})[S.ttab]($('#pane'));
+}
+function commentRow(kind,it){return `<div class="row" style="margin-top:8px"><input data-c="${esc(it.id)}" value="${esc(it.teacherComment)}" placeholder="선생님 댓글 (학생에게 보여요)" style="flex:1 1 220px"><button type="button" class="small" data-s="${esc(it.id)}" data-k="${kind}">저장</button></div>`;}
+function bindComments(){$$('[data-s]').forEach(b=>b.onclick=async()=>{const v=document.querySelector(`[data-c="${CSS.escape(b.dataset.s)}"]`).value;try{await api('tComment',{...tc(),kind:b.dataset.k,id:b.dataset.s,comment:v});toast('댓글을 저장했어요.');}catch(e){toast(String(e));}});}
+async function tToday(pane){
+  const {students,diaries}=await api('tDay',{...tc(),date:S.date}),by=new Map(diaries.map(d=>[String(d.no),d]));
+  const counts=MOODS.map(m=>({m,n:diaries.filter(d=>d.mood===m.k).length})).filter(x=>x.n),max=Math.max(1,...counts.map(x=>x.n));
+  const alerts=diaries.filter(d=>d.alert),order=[...diaries].sort((a,b)=>(b.alert-a.alert)||a.no-b.no);
+  pane.innerHTML=`<div class="card"><div class="row between"><h3>${esc(korDate(S.date))} 글똥누기 ${diaries.length} / ${students.length}명</h3><input type="date" id="dt" value="${S.date}" style="width:auto"></div>
+    ${alerts.length?`<p style="color:var(--coral);margin:8px 0 0"><b class="jua">선생님 확인 필요 ${alerts.length}건</b> · 힘든 마음이나 위험 신호 낱말이 들어간 글이에요. 목록 맨 위에 있어요.</p>`:''}
     <div class="grid">${students.map(s=>{const d=by.get(String(s.no));return `<div class="tile ${d?(d.alert?'warn':'done'):''}" title="${esc(s.name)}"><b>${esc(s.no)}</b>${d?moodOf(d.mood).e:esc(s.name)}</div>`;}).join('')}</div>
-    <p class="muted" style="margin:10px 0 0">아직 안 쓴 친구: ${esc(students.filter(s=>!by.has(String(s.no))).map(s=>s.no+'번 '+s.name).join(', ')||'없음')}</p>
-  </div>
-  ${counts.length?`<div class="card"><h3 style="font-size:20px">오늘 우리 반 기분</h3><div class="bars">${counts.map(x=>`<div class="b"><span>${x.m.e} ${x.m.t}</span><i style="width:${x.n/max*100}%"></i><span>${x.n}</span></div>`).join('')}</div></div>`:''}
-  <div class="card">${order.length?order.map(d=>`<div class="entry"><div class="meta"><span style="font-size:24px">${moodOf(d.mood).e}</span><b class="jua" style="color:var(--ink)">${esc(d.no)}번 ${esc(d.name)}</b>${d.alert?'<span class="badge">확인 필요</span>':''}${d.feedback&&d.feedback.stars?`<span class="stars" style="font-size:16px">${'★'.repeat(d.feedback.stars)}</span>`:''}</div>
-      <div class="txt">${esc(d.text)}</div>
-      <details><summary class="muted">자동 피드백 보기</summary>${fbHTML(d.feedback)}</details>
-      <div class="row" style="margin-top:8px"><input data-c="${esc(d.id)}" value="${esc(d.teacherComment)}" placeholder="선생님 댓글 (학생에게 보여요)" style="flex:1 1 220px"><button class="small" data-s="${esc(d.id)}">저장</button></div></div>`).join(''):'<p class="muted">이 날 제출된 글이 없어요.</p>'}</div>`;
-  $('#dt').onchange=e=>{S.date=e.target.value||today();viewTeacher();};
-  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const id=b.dataset.s;const v=document.querySelector(`[data-c="${CSS.escape(id)}"]`).value;try{await api('comment',{teacherPin:S.tpin,id,comment:v});toast('댓글을 저장했어요.');}catch(err){toast(String(err));}});
+    <p class="muted" style="margin:10px 0 0">아직 안 쓴 친구: ${esc(students.filter(s=>!by.has(String(s.no))).map(s=>s.no+'번 '+s.name).join(', ')||'없음')}</p></div>
+    ${counts.length?`<div class="card"><h4>오늘 우리 반 기분</h4><div class="bars">${counts.map(x=>`<div class="b"><span>${x.m.e} ${x.m.t}</span><i style="width:${x.n/max*100}%"></i><span>${x.n}</span></div>`).join('')}</div></div>`:''}
+    <div class="card">${order.map(d=>`<div class="entry"><div class="meta"><span style="font-size:24px">${moodOf(d.mood).e}</span><b class="jua" style="color:var(--ink)">${esc(d.no)}번 ${esc(d.name)}</b>${d.alert?'<span class="badge">확인 필요</span>':''}${d.feedback&&d.feedback.stars?`<span class="stars" style="font-size:16px">${'★'.repeat(d.feedback.stars)}</span>`:''}</div>
+      <div class="txt">${esc(d.text)}</div><details><summary class="muted">자동 피드백 보기</summary>${fbHTML(d.feedback)}</details>${commentRow('diary',d)}</div>`).join('')||'<p class="muted">이날 제출된 글이 없어요.</p>'}</div>`;
+  $('#dt').onchange=e=>{S.date=e.target.value||kstToday();render();};bindComments();
+}
+async function tEssay(pane){
+  const {students,mission,essays}=await api('tEssays',tc()),by=new Map(essays.map(e=>[String(e.no),e]));
+  const avg=essays.length?Math.round(essays.reduce((a,e)=>a+e.report.score,0)/essays.length):0;
+  pane.innerHTML=`<div class="card"><p class="muted" style="margin:0">지금 미션 · 최소 ${mission.minChars}자 · ${mission.on?'열림':'닫힘'} (학급 설정에서 바꿔요)</p><h3 style="margin-top:4px">${esc(mission.topic)}</h3>
+    <div class="stats"><div class="stat"><b>${essays.length}/${students.length}</b>제출</div><div class="stat"><b>${avg}</b>평균 점수</div><div class="stat"><b>${essays.filter(e=>e.report.score>=90).length}</b>90점 이상</div></div>
+    <div class="grid">${students.map(s=>{const e=by.get(String(s.no));return `<div class="tile ${e?'done':''}"><b>${esc(s.no)}</b>${e?e.report.score+'점':esc(s.name)}</div>`;}).join('')}</div></div>
+    <div class="card">${essays.sort((a,b)=>a.no-b.no).map(e=>`<div class="entry"><div class="meta"><b class="jua" style="color:var(--ink)">${esc(e.no)}번 ${esc(e.name)}</b><span class="badge g">${e.report.score}점</span>${e.alert?'<span class="badge">확인 필요</span>':''}</div>
+      <h4 style="margin-top:4px">${esc(e.title)}</h4><details><summary class="muted">글과 채점 리포트 보기</summary><div class="txt">${esc(e.text)}</div>${reportHTML(e.report)}</details>${commentRow('essay',e)}</div>`).join('')||'<p class="muted">아직 제출된 글이 없어요.</p>'}</div>`;
+  bindComments();
+}
+async function tManito(pane){
+  const M=await api('tManito',tc()),nm=n=>{const s=M.students.find(x=>x.no==n);return s?s.no+'번 '+s.name:n+'번';};
+  const opts=M.students.map(s=>`<option value="${s.no}">${esc(s.no)}번 ${esc(s.name)}</option>`).join('');
+  pane.innerHTML=`<div class="card"><h3>매칭하면 안 되는 학생</h3><p class="muted">학교폭력 이력이나 갈등이 있는 학생끼리는 서로 마니또가 되지 않게 해요. 학생에게는 보이지 않아요.</p>
+    <div class="row"><select id="ea" style="flex:1 1 140px">${opts}</select><span>↔</span><select id="eb" style="flex:1 1 140px">${opts}</select><button type="button" id="eadd">제외 추가</button></div>
+    ${M.excludes.map(x=>`<div class="row between entry"><span>${esc(nm(x[0]))} ↔ ${esc(nm(x[1]))}</span><button type="button" class="small ghost" data-x="${x[0]}-${x[1]}">삭제</button></div>`).join('')||'<p class="muted">제외 쌍이 없어요.</p>'}</div>
+    <div class="card"><h3>마니또 ${M.pairs.length?'진행 중':'시작하기'}</h3>
+    ${M.pairs.length?`<p class="muted">${esc(korDate(M.startedAt))}에 배정 · ${M.revealed?'공개됨':'비공개'}</p>
+      <div class="row"><button type="button" id="rv">${M.revealed?'공개 취소':'마니또 공개하기'}</button><button type="button" class="ghost" id="tg">배정표 보기</button><button type="button" class="ghost" id="re">다시 배정</button><button type="button" class="ghost" id="rs">마니또 끝내기</button></div>
+      <div id="tbl" class="hide" style="margin-top:12px"><table class="stack"><thead><tr><th>몰래 챙겨 주는 사람</th><th>챙김 받는 친구</th></tr></thead><tbody>${M.pairs.map(p=>`<tr><td>${esc(p.from+'번 '+p.fromName)}</td><td>${esc(p.to+'번 '+p.toName)}</td></tr>`).join('')}</tbody></table></div>`
+     :`<p class="muted">누르면 등록된 학생 ${M.students.length}명 모두에게 마니또가 자동 배정돼요. 화면 공유 중이라면 배정표는 열지 마세요.</p><button type="button" id="st">마니또 시작하기</button>`}</div>`;
+  $('#eadd').onclick=async()=>{try{await api('tManitoExclude',{...tc(),a:$('#ea').value,b:$('#eb').value});render();}catch(e){toast(String(e));}};
+  $$('[data-x]').forEach(b=>b.onclick=async()=>{const [a,c]=b.dataset.x.split('-');await api('tManitoExclude',{...tc(),a,b:c,remove:true});render();});
+  const start=async()=>{try{await api('tManitoStart',tc());toast('마니또 배정 완료! 학생 화면에서 확인할 수 있어요.');render();}catch(e){toast(String(e));}};
+  if($('#st'))$('#st').onclick=start;
+  if($('#rv'))$('#rv').onclick=async()=>{await api('tManitoReveal',{...tc(),on:!M.revealed});render();};
+  if($('#tg'))$('#tg').onclick=()=>$('#tbl').classList.toggle('hide');
+  if($('#re'))confirmBtn($('#re'),'새로 배정할까요?',start);
+  if($('#rs'))confirmBtn($('#rs'),'마니또를 끝낼까요?',async()=>{await api('tManitoReset',tc());render();});
+}
+async function tClover(pane){
+  const L=await api('tLedger',tc()),req=L.ledger.filter(l=>l.status==='요청');
+  pane.innerHTML=`<div class="card"><h3>칭찬 클로버 주기</h3><div class="checks">${L.balances.map(s=>`<label><input type="checkbox" value="${s.no}">${esc(s.no)}번 ${esc(s.name)}</label>`).join('')}</div>
+    <div class="row"><button type="button" class="ghost small" id="all">모두 선택</button><input id="gd" type="number" value="1" style="width:90px" aria-label="클로버 개수"><input id="gr" placeholder="이유 (예: 발표왕)" style="flex:1 1 180px"><button type="button" id="give">주기</button></div>
+    <p class="muted" style="margin-bottom:0">빼야 할 때는 개수에 -1처럼 음수를 써요.</p></div>
+    <div class="card"><h3>교환 요청 ${req.length}건</h3>${req.map(l=>`<div class="row between entry"><span>${esc(l.no)}번 ${esc(l.name)} · ${esc(l.reason)} · ${esc(korDate(l.date))}</span><button type="button" class="small" data-done="${esc(l.id)}">지급 완료</button></div>`).join('')||'<p class="muted">새 요청이 없어요.</p>'}</div>
+    <div class="card"><h3>학생별 클로버</h3><table><thead><tr><th>번호</th><th>이름</th><th style="text-align:right">클로버</th></tr></thead><tbody>${L.balances.map(s=>`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td class="n">🍀 ${s.clovers}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#all').onclick=()=>$$('.checks input').forEach(c=>c.checked=true);
+  $('#give').onclick=async()=>{const nos=$$('.checks input:checked').map(c=>Number(c.value));if(!nos.length){toast('학생을 골라 주세요.');return;}
+    try{await api('tGive',{...tc(),nos,delta:$('#gd').value,reason:$('#gr').value});toast(nos.length+'명에게 클로버를 줬어요.');render();}catch(e){toast(String(e));}};
+  $$('[data-done]').forEach(b=>b.onclick=async()=>{await api('tLedgerDone',{...tc(),id:b.dataset.done});render();});
+}
+async function tSet(pane){
+  const {settings:st,students}=await api('tSettings',tc());let rewards=st.rewards.map(r=>({...r}));
+  const notes=(st.notices||[]).slice().reverse().slice(0,3);
+  pane.innerHTML=`<div class="card"><h3>알림장</h3><textarea id="nt" rows="3" placeholder="예) 내일 체육복 챙겨 오기"></textarea><div class="row" style="margin-top:10px"><button type="button" id="np">올리기</button></div>
+    ${notes.map(n=>`<div class="entry" style="margin-top:10px"><div class="meta">${esc(n.date?korDate(n.date):'')}</div><div class="txt">${esc(n.text)}</div></div>`).join('')}</div>
+    <div class="card"><h3>입장과 글똥누기</h3>
+      <label for="cn">반 이름</label><input id="cn" value="${esc(st.className)}">
+      <label for="cc">접속 코드 (학생이 입장할 때 써요)</label><input id="cc" value="${esc(st.classCode)}" autocapitalize="characters">
+      <label for="ml">글똥누기 최소 줄 수</label><input id="ml" type="number" min="1" max="10" value="${st.minLines}">
+      <label for="tpw">선생님 비밀번호 바꾸기 (비워 두면 그대로)</label><input id="tpw" type="password" autocomplete="new-password"></div>
+    <div class="card"><h3>글쓰기 미션</h3><label for="mt">주제 (바꾸면 새 미션으로 시작해요)</label><input id="mt" value="${esc(st.mission.topic)}">
+      <label for="mc">최소 글자 수 (공백 빼고)</label><input id="mc" type="number" min="50" max="2000" value="${st.mission.minChars}">
+      <label class="row" style="color:var(--ink)"><input type="checkbox" id="mo" ${st.mission.on?'checked':''}> 학생에게 미션 열기</label></div>
+    <div class="card"><h3>클로버 상점 보상</h3><div id="rw"></div><button type="button" class="ghost small" id="radd" style="margin-top:8px">보상 추가</button></div>
+    <div class="row" style="margin-top:18px"><button type="button" id="save" style="flex:1">설정 저장</button></div>
+    <div class="card"><h3>학생 관리</h3><p class="muted">학생이 비밀번호를 잊으면 0000으로 초기화해 주세요. 처음 들어온 학생은 스스로 등록돼요.</p>
+      <table class="stack"><thead><tr><th>번호</th><th>이름</th><th>관리</th></tr></thead><tbody>${students.map(s=>`<tr><td>${esc(s.no)}</td><td>${esc(s.name)}</td><td><div class="row"><button type="button" class="small ghost" data-pw="${s.no}">비밀번호 0000으로</button><button type="button" class="small ghost" data-del="${s.no}">삭제</button></div></td></tr>`).join('')}</tbody></table></div>`;
+  const drawR=()=>{$('#rw').innerHTML=rewards.map((r,i)=>`<div class="row" style="margin-top:8px"><input data-rn="${i}" value="${esc(r.name)}" placeholder="보상 이름" style="flex:1 1 180px"><input data-rc="${i}" type="number" min="1" value="${r.cost}" style="width:90px" aria-label="필요한 클로버"><button type="button" class="small ghost" data-rx="${i}">삭제</button></div>`).join('');
+    $$('[data-rn]').forEach(x=>x.oninput=()=>rewards[x.dataset.rn].name=x.value);$$('[data-rc]').forEach(x=>x.oninput=()=>rewards[x.dataset.rc].cost=x.value);
+    $$('[data-rx]').forEach(x=>x.onclick=()=>{rewards.splice(Number(x.dataset.rx),1);drawR();});};
+  drawR();$('#radd').onclick=()=>{rewards.push({name:'',cost:10});drawR();};
+  $('#np').onclick=async()=>{const v=$('#nt').value.trim();if(!v)return;await api('tSaveSettings',{...tc(),patch:{notice:v}});toast('알림장을 올렸어요.');render();};
+  $('#save').onclick=async()=>{const pw=$('#tpw').value;try{await api('tSaveSettings',{...tc(),patch:{className:$('#cn').value,classCode:$('#cc').value,minLines:$('#ml').value,teacherPin:pw||undefined,
+      mission:{topic:$('#mt').value,minChars:$('#mc').value,on:$('#mo').checked},rewards}});if(pw){S.tpin=pw;keep();}toast('설정을 저장했어요.');render();}catch(e){toast(String(e));}};
+  $$('[data-pw]').forEach(b=>confirmBtn(b,'0000으로 바꿀까요?',async()=>{await api('tResetPin',{...tc(),no:b.dataset.pw,pin:'0000'});toast('비밀번호를 0000으로 바꿨어요.');render();}));
+  $$('[data-del]').forEach(b=>confirmBtn(b,'정말 삭제할까요?',async()=>{await api('tDeleteStudent',{...tc(),no:b.dataset.del});toast('삭제했어요. 그 번호로 다시 등록할 수 있어요.');render();}));
+}
+async function tData(pane){
+  pane.innerHTML=`<div class="card"><h3>자료 내려받기</h3><p class="muted">엑셀에서 열 수 있는 CSV로 저장해요. 다운로드가 막힌 화면에서는 복사 버튼을 쓰세요.</p>
+    <div class="row"><button type="button" data-f="d">글똥누기 CSV</button><button type="button" data-f="e">글쓰기 미션 CSV</button><button type="button" class="ghost" data-f="dc">글똥누기 복사</button><button type="button" class="ghost" data-f="ec">미션 글 복사</button></div></div>
+    ${API_URL?'':`<div class="card"><h3>체험 모드</h3><p class="muted">지금은 이 브라우저에만 저장돼요. 반 전체가 쓰려면 설치 안내대로 Apps Script 주소를 연결하세요.</p><button type="button" class="ghost" id="rs">체험 데이터 처음으로</button></div>`}`;
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=async k=>{const A=await api('tAll',tc());return '﻿'+(k==='d'?['날짜,번호,이름,기분,글,별,선생님 댓글,확인 필요'].concat(A.diaries.sort((a,b)=>a.date.localeCompare(b.date)||a.no-b.no).map(d=>[d.date,d.no,d.name,MOOD_NAME[d.mood],d.text,d.feedback&&d.feedback.stars||'',d.teacherComment,d.alert?'예':''].map(q).join(',')))
+      :['날짜,번호,이름,주제,제목,글,점수,선생님 댓글'].concat(A.essays.sort((a,b)=>a.date.localeCompare(b.date)||a.no-b.no).map(e=>[e.date,e.no,e.name,e.topic,e.title,e.text,e.report.score,e.teacherComment].map(q).join(',')))).join('\n');};
+  $$('[data-f]').forEach(b=>b.onclick=async()=>{const f=b.dataset.f,text=await csv(f[0]);
+    if(f.length===2){try{await navigator.clipboard.writeText(text);toast('복사했어요. 엑셀에 붙여 넣으세요.');}catch(e){toast('복사가 막혀 있어요.');}return;}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=`럭키즈_${f==='d'?'글똥누기':'글쓰기미션'}_${kstToday()}.csv`;a.click();toast('내려받기를 시작했어요. 안 되면 복사 버튼을 써 주세요.');});
+  if($('#rs'))confirmBtn($('#rs'),'체험 데이터를 지울까요?',()=>{mem=seedDB();save();toast('처음 상태로 돌렸어요.');render();});
 }
 
 render();
