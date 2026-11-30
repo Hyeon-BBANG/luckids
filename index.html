@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>럭키즈 학급 플랫폼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 따뜻하고 명랑한 초등 교실, 아이가 매일 아침 펼치는 공책
+   IDEA: 줄 공책 + 네잎클로버 도장판 — 글을 쓰면 클로버가 하나씩 자란다
+   PICTURE: 줄이 그어진 글똥누기 공책 자체가 첫 화면의 주인공
+   COLOUR and TYPE: 클로버 초록(주) · 공책 크림 노랑(보조) · 산호(강조) / Jua + Gowun Dodum
+   LAYOUT: 상단 바 + 한 열 카드, 선생님 화면은 번호판 격자 + 글 목록 */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f8ee,#0f1a12);--paper:light-dark(#fffdf4,#18251b);--ink:light-dark(#1d2a1f,#e9f2e6);
+--muted:light-dark(#5d6d5f,#a6b8a8);--green:light-dark(#2f9e4f,#5cc47a);--green-d:light-dark(#1f7a3a,#8fe0a5);
+--green-l:light-dark(#dff2e2,#1f3a26);--yellow:light-dark(#ffe58a,#5a4b12);--coral:light-dark(#ef5b4c,#ff8a7d);
+--line:light-dark(#cfe3d2,#2c4232);--rule:light-dark(#b9d6f0,#2b4560)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 18px;background:var(--green);color:#fff;font-family:Jua,sans-serif;font-size:18px}
+button.ghost{background:transparent;color:var(--green-d);border:2px solid var(--line)}
+button.small{min-height:36px;font-size:15px;padding:0 12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select,textarea{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+header.top{background:var(--green);color:#fff;padding:12px max(4vw,14px)}
+header.top .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header.top h1{font-size:30px;display:flex;align-items:center;gap:8px}
+header.top .who{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:15px}
+header.top .who button{background:rgba(255,255,255,.18);min-height:36px;font-size:15px}
+.mode{font-size:12px;background:var(--yellow);color:#3b3000;border-radius:99px;padding:2px 10px;font-family:"Gowun Dodum"}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,26px);margin-top:18px}
+.tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.tabs button{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:26px}
+.hero h2{font-size:clamp(34px,6vw,52px);text-wrap:balance}
+.hero p{color:var(--muted)}
+.login label{display:block;font-size:15px;color:var(--muted);margin:12px 0 4px}
+.muted{color:var(--muted);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.notice{background:var(--yellow);color:#3b3000;border-radius:16px;padding:12px 16px;margin-top:18px}
+.notice b{font-family:Jua}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 16px}
+.moods button{background:var(--bg);color:var(--ink);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 4px;min-height:70px;font-family:"Gowun Dodum";font-size:14px}
+.moods button span{font-size:28px;line-height:1.1}
+.moods button[aria-pressed=true]{border-color:var(--green);background:var(--green-l)}
+.note{position:relative;background:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);background-position:0 9px;border:2px solid var(--line);border-left:6px solid var(--coral);border-radius:14px;line-height:34px;padding:8px 14px 8px 18px;min-height:220px;resize:vertical;font-size:17px}
+.guide{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:14px;border-radius:99px;padding:4px 12px;background:var(--green-l);color:var(--green-d);border:0;min-height:32px;font-family:"Gowun Dodum"}
+.chip.ok{background:var(--green);color:#fff}
+.counter{font-family:Jua;font-size:18px}
+.fb{border:3px dashed var(--green);border-radius:20px;padding:18px;margin-top:16px;background:var(--green-l);animation:pop .5s ease}
+.fb h3{font-size:22px;color:var(--green-d)}
+.fb p{margin:8px 0}
+.fb .lab{font-family:Jua;color:var(--green-d);margin-right:6px}
+.stars{color:#f2b705;font-size:22px;letter-spacing:2px}
+.alertbox{border-color:var(--coral);background:light-dark(#fff0ee,#3a1c19)}
+.tc{background:var(--yellow);color:#3b3000;border-radius:14px;padding:10px 14px;margin-top:10px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.fb{animation:none}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.stat b{display:block;font-family:Jua;font-size:clamp(26px,5vw,36px);color:var(--green-d);font-weight:400}
+.clovers{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.entry{border-top:2px dashed var(--line);padding:14px 0}
+.entry:first-child{border-top:0}
+.entry .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.entry .txt{white-space:pre-wrap;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:12px}
+.tile{border-radius:14px;padding:8px 4px;text-align:center;background:var(--bg);border:2px solid var(--line);font-size:13px;min-height:64px}
+.tile b{display:block;font-family:Jua;font-size:18px;font-weight:400}
+.tile.done{background:var(--green-l);border-color:var(--green)}
+.tile.warn{background:light-dark(#ffe3df,#3a1c19);border-color:var(--coral)}
+.badge{font-size:13px;border-radius:99px;padding:2px 10px;background:var(--coral);color:#fff}
+.bars .b{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:15px;margin:4px 0}
+.bars .b i{display:block;height:14px;border-radius:99px;background:var(--green)}
+.bars .b span:last-child{text-align:right}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;z-index:9;max-width:90vw}
+.hide{display:none!important}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}header.top h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><g fill="#fff"><circle cx="14" cy="14" r="8"/><circle cx="26" cy="14" r="8"/><circle cx="14" cy="26" r="8"/><circle cx="26" cy="26" r="8"/></g><path d="M20 22 q4 10 10 14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>럭키즈</h1>
+  <span class="mode" id="modeTag"></span>
+  <div class="who" id="who"></div>
+</div></header>
+
+<main class="wrap" id="app"></main>
+<div class="toast hide" id="toast" role="status"></div>
+
+<script>
+{
+/* =========================================================
+   설정: Google Apps Script 웹앱 주소를 넣으면 반 전체가 같은 데이터를 씁니다.
+   비워 두면 이 브라우저 안에서만 동작하는 체험 모드입니다.
+   ========================================================= */
+const API_URL = '';
+
+const MOODS = [
+  {k:'best',e:'😄',t:'최고야'},{k:'good',e:'🙂',t:'좋아'},{k:'excited',e:'🤩',t:'설레'},{k:'soso',e:'😐',t:'그저 그래'},
+  {k:'sad',e:'😢',t:'슬퍼'},{k:'angry',e:'😠',t:'화나'},{k:'tired',e:'😴',t:'피곤해'},{k:'worry',e:'😰',t:'걱정돼'}];
+const moodOf = k => MOODS.find(m=>m.k===k)||MOODS[3];
+
+/* ---------- 유틸 ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today = () => ymd(new Date());
+const korDate = s => { const d=new Date(s+'T00:00:00'); return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+'일월화수목금토'[d.getDay()]+')'; };
+const hash = s => { let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))|0; return Math.abs(h); };
+const pick = (arr,seed) => arr[seed%arr.length];
+/* 미리보기처럼 form 제출이 막힌 곳에서도 동작하도록 클릭·Enter로 처리 */
+function onGo(form,fn){ const ev={preventDefault(){}};
+  form.querySelectorAll('button:not([type=button])').forEach(b=>{b.type='button';b.onclick=()=>fn(ev);});
+  form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();fn(ev);}}); }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.remove('hide'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.add('hide'),2600); }
+
+/* ---------- 글똥누기 자동 피드백 (규칙 기반, 인터넷/AI 없이 동작) ---------- */
+const W = {
+  pos:['기쁘','기뻤','행복','신나','신났','좋았','재밌','재미있','즐거','즐겁','뿌듯','설레','설렜','고마','감사','편안','신기','웃겼','웃었'],
+  neg:['슬프','슬펐','속상','화가','화났','짜증','걱정','불안','무서','무섭','피곤','힘들','힘들었','아쉬','서운','외로','심심','졸려','졸렸','긴장','억울','미안','우울','답답'],
+  reason:['왜냐하면','때문','덕분','해서 ','라서','니까'],
+  time:['어제','오늘','아침','점심','저녁','밤','주말','아까','방금','등교','하교','쉬는 시간','학원','집에'],
+  alert:['죽고 싶','죽고싶','죽을래','죽어 버','죽어버','자해','사라지고 싶','사라지고싶','살기 싫','살기싫','때렸','맞았','학대','괴롭혀','괴롭힘','따돌림','왕따','협박','아무도 날','아무도 나를','극단']
+};
+const has = (t,list) => list.filter(w=>t.includes(w));
+function sentences(t){ return t.split(/[.!?…\n]+/).map(s=>s.trim()).filter(s=>s.length>=4); }
+function lineCount(t){ return Math.max(sentences(t).length, t.split('\n').filter(l=>l.trim().length>=4).length); }
+
+function ruleFeedback(mood,text){
+  const t=text.replace(/\s+/g,' '), seed=hash(text), m=moodOf(mood);
+  const pos=has(t,W.pos), neg=has(t,W.neg), feel=pos.length+neg.length>0;
+  const reason=has(t,W.reason).length>0, time=has(t,W.time).length>0, alert=has(t,W.alert).length>0;
+  const len=t.replace(/\s/g,'').length, ands=(t.match(/그리고/g)||[]).length;
+  let stars=1+(feel?1:0)+(reason?1:0)+((len>=90&&time)?1:0); stars=Math.max(1,Math.min(3,stars));
+
+  if(alert) return {stars:null,alert:true,source:'rule',
+    praise:'솔직하게 써 줘서 정말 고마워.',
+    empathy:'요즘 마음이 많이 힘들었을 것 같아. 이런 이야기는 혼자 안고 있지 않아도 돼. 선생님이 꼭 읽고 따로 이야기 나눌게.',
+    tip:'', question:''};
+
+  const praise = feel&&reason ? '기분과 그 이유를 함께 써서 네 마음이 또렷하게 전해져!'
+    : len>=150 ? '자세하게 써 줘서 그 장면이 눈앞에 그려지는 것 같아.'
+    : time ? '언제 있었던 일인지 분명하게 써서 읽기 쉬웠어.'
+    : pick(['오늘도 글똥누기를 끝까지 써 낸 것 자체가 멋져!','아침마다 마음을 글로 꺼내는 습관, 정말 대단해!'],seed);
+
+  const E = {
+    best:'최고의 하루였구나! 그 기분이 오늘 하루 종일 이어지면 좋겠다.',
+    good:'기분 좋은 하루였구나. 좋은 일을 기록해 두면 나중에 다시 꺼내 볼 수 있어.',
+    excited:'두근두근 설레는 마음이 글에서도 느껴져!',
+    soso:'평범한 날도 소중한 하루야. 그런 날을 기록하는 것도 멋진 습관이야.',
+    sad:'속상한 마음을 솔직하게 적어 줘서 고마워. 글로 쓰고 나면 마음이 조금 가벼워지기도 해.',
+    angry:'화가 날 만한 일이었겠다. 그 마음을 글로 정리한 건 정말 어른스러운 방법이야.',
+    tired:'많이 피곤했구나. 오늘은 물 자주 마시고 조금 일찍 자 보자!',
+    worry:'걱정되는 일이 있구나. 혼자 끙끙 앓지 말고 선생님이나 친구에게 이야기해도 좋아.'};
+
+  const tip = !feel ? "다음엔 '설렜다', '속상했다'처럼 기분을 나타내는 낱말을 넣어 보자."
+    : !reason ? "'왜냐하면 ~ 때문이다'로 그런 기분이 든 이유를 한 문장 더해 보자."
+    : !time ? "'어제 저녁에', '오늘 아침에'처럼 언제 있었던 일인지 써 보자."
+    : ands>=3 ? "'그리고'가 여러 번 나왔어. '그래서', '그런데', '덕분에'로 바꿔 보면 글이 매끄러워져."
+    : len<80 ? '누구와, 어디서 있었던 일인지 한 문장만 더 덧붙이면 훨씬 생생해질 거야.'
+    : "기분·이유·사건이 다 들어간 완성형 글똥누기야! 내일은 '마치 ~처럼' 같은 비유 표현에 도전해 볼까?";
+
+  const posMood=['best','good','excited'].includes(m.k), negMood=['sad','angry','tired','worry'].includes(m.k);
+  const question = posMood ? pick(['그 기분을 색깔로 표현한다면 무슨 색일까?','오늘 그 기분을 누구에게 가장 먼저 나누고 싶어?','이 좋은 일이 또 생기려면 무엇을 하면 될까?'],seed)
+    : negMood ? pick(['내일은 어떤 일이 있으면 기분이 나아질 것 같아?','이럴 때 나를 웃게 해 주는 건 뭐가 있을까?','친구가 같은 기분이라면 뭐라고 말해 주고 싶어?'],seed)
+    : pick(['오늘 하루 중 가장 기억에 남는 1분은 언제였어?','오늘 새로 알게 된 것이 하나 있다면 뭘까?'],seed);
+
+  return {stars,alert:false,source:'rule',praise,empathy:E[m.k],tip,question};
+}
+
+/* ---------- 체험 모드 저장소 (이 브라우저에만 저장) ---------- */
+const KEY='luckids-demo-v1';
+function seed(){
+  const names=['김하늘','이도윤','박서연','최지호','정하린','강민준','조예린','윤시우','장수아','임준서','한지안','오태윤','서다은','신우진','권나윤','황현우','안채원','송건우','류소율','전은호','홍가은','문재원','양서진','배하준'];
+  const students=names.map((n,i)=>({no:i+1,name:n,pin:'0000'}));
+  const d0=new Date(), y=new Date(d0); y.setDate(d0.getDate()-1);
+  const samples=[
+    [1,'best','어제 저녁에 가족이랑 고기를 먹었다. 오랜만에 외식이라 정말 행복했다. 왜냐하면 아빠가 요즘 바빠서 같이 밥을 못 먹었기 때문이다.'],
+    [2,'tired','오늘 아침에 늦잠을 잤다.\n엄마가 깨워서 겨우 일어났다.\n어제 늦게까지 게임을 해서 그런 것 같다. 오늘은 일찍 자야겠다.'],
+    [3,'excited','이번 주말에 사촌 동생이 놀러 온다. 같이 보드게임을 하기로 했다. 벌써부터 설레서 잠이 안 올 것 같다.'],
+    [5,'sad','어제 학원에서 단어 시험을 봤는데 많이 틀렸다. 열심히 외웠는데 속상했다. 그래도 다음엔 더 잘하고 싶다.'],
+    [7,'soso','오늘은 그냥 평범한 날이다. 아침에 밥을 먹고 학교에 왔다. 그리고 친구랑 이야기를 했다.']];
+  const diaries=samples.map(([no,mood,text],i)=>({id:'d'+i,date:today(),no,name:names[no-1],mood,text,feedback:ruleFeedback(mood,text),teacherComment:i===0?'가족과의 시간이 정말 소중했겠구나! 🍀':'',alert:false,createdAt:Date.now()-i*6e5}));
+  diaries.push({id:'dy',date:ymd(y),no:1,name:names[0],mood:'good',text:'어제는 체육 시간에 피구를 했다. 우리 팀이 이겨서 기뻤다. 내가 마지막까지 살아남았기 때문이다.',feedback:ruleFeedback('good','어제는 체육 시간에 피구를 했다. 우리 팀이 이겨서 기뻤다. 내가 마지막까지 살아남았기 때문이다.'),teacherComment:'',alert:false,createdAt:Date.now()-864e5});
+  return {students,teacherPin:'1234',diaries,notices:[{id:'n1',date:today(),text:'오늘은 글똥누기 3줄 이상 쓰기! 기분 + 있었던 일 + 그 이유를 꼭 넣어 봐요.'}]};
+}
+let mem=null;
+function load(){ if(mem) return mem; try{ mem=JSON.parse(localStorage.getItem(KEY)); }catch(e){} if(!mem) mem=seed(); return mem; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(mem)); }catch(e){} }
+const pub = s => ({no:s.no,name:s.name});
+function authS(db,p){ const s=db.students.find(x=>x.no==p.no&&x.pin===String(p.pin)); if(!s) throw '번호나 비밀번호가 맞지 않아요.'; return s; }
+function authT(db,p){ if(String(p.teacherPin)!==db.teacherPin) throw '선생님 비밀번호가 맞지 않아요.'; }
+const local = {
+  students:()=>load().students.map(pub),
+  studentLogin:p=>pub(authS(load(),p)),
+  teacherLogin:p=>{authT(load(),p);return true;},
+  notices:()=>load().notices.slice(-5).reverse(),
+  myDiaries:p=>{const db=load();const s=authS(db,p);return db.diaries.filter(d=>d.no==s.no).sort((a,b)=>b.date.localeCompare(a.date));},
+  submit:p=>{const db=load();const s=authS(db,p);const date=today();
+    let d=db.diaries.find(x=>x.no==s.no&&x.date===date);
+    const fb=p.feedback||ruleFeedback(p.mood,p.text);
+    if(d){Object.assign(d,{mood:p.mood,text:p.text,feedback:fb,alert:fb.alert,createdAt:Date.now()});}
+    else{d={id:'d'+Date.now(),date,no:s.no,name:s.name,mood:p.mood,text:p.text,feedback:fb,teacherComment:'',alert:fb.alert,createdAt:Date.now()};db.diaries.push(d);}
+    save();return d;},
+  teacherDay:p=>{const db=load();authT(db,p);return {students:db.students.map(pub),diaries:db.diaries.filter(d=>d.date===p.date)};},
+  teacherAll:p=>{const db=load();authT(db,p);return db.diaries;},
+  comment:p=>{const db=load();authT(db,p);const d=db.diaries.find(x=>x.id===p.id);if(d){d.teacherComment=p.comment;save();}return d;},
+  postNotice:p=>{const db=load();authT(db,p);db.notices.push({id:'n'+Date.now(),date:today(),text:p.text});save();return true;},
+  resetDemo:()=>{mem=seed();save();return true;}
+};
+async function api(action,payload={}){
+  if(!API_URL){ try{ return local[action](payload); }catch(e){ throw String(e); } }
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({action,...payload})});
+  const j=await r.json(); if(!j.ok) throw j.error||'오류가 났어요.'; return j.data;
+}
+
+/* ---------- 상태와 화면 ---------- */
+const S={role:null,me:null,pin:null,tpin:null,tab:'write',mood:null,date:today(),last:null};
+try{ const r=JSON.parse(sessionStorage.getItem('luckids-s')||'null'); if(r) Object.assign(S,r); }catch(e){}
+function keep(){ try{ sessionStorage.setItem('luckids-s',JSON.stringify({role:S.role,me:S.me,pin:S.pin,tpin:S.tpin})); }catch(e){} }
+$('#modeTag').textContent = API_URL ? '우리 반 연결됨' : '체험 모드';
+
+function header(){
+  $('#who').innerHTML = S.role ? `<span>${S.role==='t'?'선생님':esc(S.me.no+'번 '+S.me.name)}</span><button id="out">나가기</button>` : '';
+  if(S.role) $('#out').onclick=()=>{S.role=S.me=S.pin=S.tpin=null;S.last=null;keep();render();};
+}
+async function render(){ header(); try{ if(!S.role) await viewLogin(); else if(S.role==='s') await viewStudent(); else await viewTeacher(); }catch(e){ toast(String(e)); } }
+
+/* 입장 */
+async function viewLogin(){
+  const list=await api('students');
+  $('#app').innerHTML=`
+  <section class="hero">
+    <div><h2>매일 아침,<br>마음 한 줄이<br>행운이 되는 곳</h2>
+      <p>글똥누기를 쓰면 바로 피드백이 오고, 네잎클로버가 하나씩 자라요.</p></div>
+    <div class="card login" style="margin-top:0">
+      <div class="tabs" style="margin-top:0" role="tablist">
+        <button role="tab" aria-selected="true" id="tS">학생</button><button role="tab" aria-selected="false" id="tT">선생님</button></div>
+      <form id="fS"><label for="no">내 번호</label>
+        <select id="no">${list.map(s=>`<option value="${esc(s.no)}">${esc(s.no)}번 ${esc(s.name)}</option>`).join('')}</select>
+        <label for="pin">비밀번호 4자리</label><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+        <button style="width:100%;margin-top:14px">입장하기</button></form>
+      <form id="fT" class="hide"><label for="tp">선생님 비밀번호</label><input id="tp" type="password" autocomplete="off">
+        <button style="width:100%;margin-top:14px">선생님으로 입장</button></form>
+      ${API_URL?'':'<p class="muted" style="margin-bottom:0">체험 모드: 학생 비밀번호 0000, 선생님 1234</p>'}
+    </div>
+  </section>`;
+  const sw=t=>{$('#tS').setAttribute('aria-selected',t==='s');$('#tT').setAttribute('aria-selected',t==='t');$('#fS').classList.toggle('hide',t!=='s');$('#fT').classList.toggle('hide',t!=='t');};
+  $('#tS').onclick=()=>sw('s'); $('#tT').onclick=()=>sw('t');
+  onGo($('#fS'),async e=>{e.preventDefault();try{const no=$('#no').value,pin=$('#pin').value.trim();S.me=await api('studentLogin',{no,pin});S.pin=pin;S.role='s';S.tab='write';keep();render();}catch(err){toast(String(err));}});
+  onGo($('#fT'),async e=>{e.preventDefault();try{const p=$('#tp').value;await api('teacherLogin',{teacherPin:p});S.tpin=p;S.role='t';S.tab='today';keep();render();}catch(err){toast(String(err));}});
+}
+
+/* 학생 */
+function streak(ds){
+  const set=new Set(ds.map(d=>d.date)); let n=0; const d=new Date();
+  for(let i=0;i<60;i++){ const k=ymd(d), w=d.getDay();
+    if(set.has(k)) n++; else if(w!==0&&w!==6&&i>0) break;
+    d.setDate(d.getDate()-1); }
+  return n;
+}
+function fbHTML(f,tc){
+  if(!f) return '';
+  return `<div class="fb ${f.alert?'alertbox':''}">
+    <div class="row" style="justify-content:space-between"><h3>${f.source==='ai'?'AI 선생님':'럭키 도우미'}의 피드백</h3>${f.stars?`<span class="stars" aria-label="별 ${f.stars}개">${'★'.repeat(f.stars)}${'☆'.repeat(3-f.stars)}</span>`:''}</div>
+    <p><span class="lab">칭찬</span>${esc(f.praise)}</p>
+    <p><span class="lab">공감</span>${esc(f.empathy)}</p>
+    ${f.tip?`<p><span class="lab">한 걸음 더</span>${esc(f.tip)}</p>`:''}
+    ${f.question?`<p><span class="lab">생각 질문</span>${esc(f.question)}</p>`:''}
+  </div>${tc?`<div class="tc"><b class="jua">선생님 댓글</b> ${esc(tc)}</div>`:''}`;
+}
+async function viewStudent(){
+  const [mine,notices]=await Promise.all([api('myDiaries',{no:S.me.no,pin:S.pin}),api('notices')]);
+  const todayD=mine.find(d=>d.date===today());
+  const clovers=mine.length+mine.filter(d=>d.feedback&&d.feedback.stars===3).length;
+  $('#app').innerHTML=`
+  ${notices[0]?`<div class="notice"><b>알림장</b> · ${esc(korDate(notices[0].date))}<br>${esc(notices[0].text)}</div>`:''}
+  <div class="tabs" role="tablist"><button role="tab" data-t="write" aria-selected="${S.tab==='write'}">오늘의 글똥누기</button><button role="tab" data-t="mine" aria-selected="${S.tab==='mine'}">내 글 모음</button></div>
+  <div id="pane"></div>`;
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;viewStudent();});
+  const pane=$('#pane');
+  if(S.tab==='mine'){
+    pane.innerHTML=`<div class="stats" style="margin-top:18px">
+      <div class="stat"><b>${mine.length}</b>쓴 글</div><div class="stat"><b>${streak(mine)}</b>연속 일(평일)</div><div class="stat"><b>${clovers}</b>네잎클로버</div></div>
+      <div class="card"><h3 style="font-size:22px">내 클로버 밭</h3><p class="muted" style="margin:4px 0 0">글 1편마다 1개, 별 3개 글은 1개 더!</p>
+      <div class="clovers">${clovers?Array.from({length:Math.min(clovers,120)},()=>'🍀').join(''):'<span class="muted">첫 글을 쓰면 클로버가 자라요.</span>'}</div></div>
+      <div class="card">${mine.length?mine.map(d=>`<div class="entry"><div class="meta"><span style="font-size:24px">${moodOf(d.mood).e}</span><b class="jua" style="color:var(--ink)">${esc(korDate(d.date))}</b>${d.teacherComment?'<span class="badge">선생님 댓글</span>':''}</div>
+        <div class="txt">${esc(d.text)}</div><details><summary class="muted">피드백 보기</summary>${fbHTML(d.feedback,d.teacherComment)}</details></div>`).join(''):'<p class="muted">아직 쓴 글이 없어요.</p>'}</div>`;
+    return;
+  }
+  if(todayD && S.last!=='edit'){
+    pane.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:24px">${esc(korDate(todayD.date))} 글똥누기 완료! 🍀</h3><button class="ghost small" id="edit">고쳐 쓰기</button></div>
+      <p class="muted" style="margin:6px 0">${moodOf(todayD.mood).e} 오늘 기분: ${esc(moodOf(todayD.mood).t)}</p><div class="txt" style="white-space:pre-wrap">${esc(todayD.text)}</div>
+      ${fbHTML(todayD.feedback,todayD.teacherComment)}</div>`;
+    $('#edit').onclick=()=>{S.last='edit';S.mood=todayD.mood;viewStudent().then(()=>{$('#txt').value=todayD.text;$('#txt').dispatchEvent(new Event('input'));});};
+    return;
+  }
+  let draft=''; try{draft=localStorage.getItem('luckids-draft-'+S.me.no)||'';}catch(e){}
+  pane.innerHTML=`<form class="card" id="fw">
+    <h3 style="font-size:26px">${esc(S.me.name)}, 오늘 아침 기분은 어때?</h3>
+    <div class="moods" role="group" aria-label="오늘 기분">${MOODS.map(m=>`<button type="button" data-m="${m.k}" aria-pressed="${S.mood===m.k}"><span>${m.e}</span>${m.t}</button>`).join('')}</div>
+    <label for="txt" class="jua" style="font-size:20px">어제·오늘 있었던 일과 그때 기분을 3줄 이상 써 봐요</label>
+    <div class="guide" id="guide"></div>
+    <textarea id="txt" class="note" placeholder="예) 어제 저녁에 동생이랑 자전거를 탔다.&#10;처음으로 손을 놓고 탈 수 있어서 너무 뿌듯했다.&#10;왜냐하면 일주일 동안 연습했기 때문이다.">${esc(draft)}</textarea>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><span class="counter" id="cnt"></span><button id="go" disabled>제출하고 피드백 받기</button></div>
+  </form>`;
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mood=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));check();});
+  const txt=$('#txt');
+  function check(){
+    const v=txt.value, n=lineCount(v), t=v.replace(/\s+/g,' ');
+    const g=[['기분 낱말',has(t,W.pos.concat(W.neg)).length>0],['있었던 일(언제)',has(t,W.time).length>0],['이유',has(t,W.reason).length>0]];
+    $('#guide').innerHTML=g.map(([l,ok])=>`<span class="chip ${ok?'ok':''}">${ok?'✓ ':''}${l}</span>`).join('');
+    $('#cnt').textContent=`${Math.min(n,99)}줄 / 3줄 이상`; $('#cnt').style.color=n>=3?'var(--green-d)':'var(--coral)';
+    $('#go').disabled=!(n>=3&&S.mood);
+    try{localStorage.setItem('luckids-draft-'+S.me.no,v);}catch(e){}
+  }
+  txt.oninput=check; check();
+  onGo($('#fw'),async e=>{e.preventDefault(); const text=txt.value.trim();
+    if(lineCount(text)<3||!S.mood){toast('기분을 고르고 3줄 이상 써 주세요.');return;}
+    $('#go').disabled=true; $('#go').textContent='피드백 만드는 중…';
+    try{ await api('submit',{no:S.me.no,pin:S.pin,mood:S.mood,text,feedback:ruleFeedback(S.mood,text)});
+      try{localStorage.removeItem('luckids-draft-'+S.me.no);}catch(e){}
+      S.last=null; S.mood=null; toast('제출 완료! 네잎클로버 1개 획득 🍀'); viewStudent();
+    }catch(err){toast(String(err));$('#go').disabled=false;$('#go').textContent='제출하고 피드백 받기';}
+  });
+}
+
+/* 선생님 */
+async function viewTeacher(){
+  $('#app').innerHTML=`<div class="tabs" role="tablist">
+    ${[['today','제출 현황'],['notice','알림장 쓰기'],['data','자료·설정']].map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div><div id="pane"></div>`;
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;viewTeacher();});
+  const pane=$('#pane');
+  if(S.tab==='notice'){
+    const ns=await api('notices');
+    pane.innerHTML=`<form class="card" id="fn"><h3 style="font-size:24px">오늘의 알림장</h3><p class="muted">학생 화면 맨 위에 보여요.</p>
+      <textarea id="nt" rows="4" placeholder="예) 내일 체육복 챙겨 오기"></textarea><div class="row" style="margin-top:10px"><button>올리기</button></div></form>
+      <div class="card"><h3 style="font-size:20px">최근 알림장</h3>${ns.map(n=>`<div class="entry"><div class="meta">${esc(korDate(n.date))}</div><div class="txt">${esc(n.text)}</div></div>`).join('')||'<p class="muted">아직 없어요.</p>'}</div>`;
+    onGo($('#fn'),async e=>{e.preventDefault();const v=$('#nt').value.trim();if(!v)return;try{await api('postNotice',{teacherPin:S.tpin,text:v});toast('알림장을 올렸어요.');viewTeacher();}catch(err){toast(String(err));}});
+    return;
+  }
+  if(S.tab==='data'){
+    pane.innerHTML=`<div class="card"><h3 style="font-size:24px">글똥누기 내려받기</h3><p class="muted">전체 글을 엑셀에서 열 수 있는 CSV로 저장해요. 다운로드가 막힌 화면에서는 복사 버튼을 쓰세요.</p>
+      <div class="row"><button id="dl">CSV 내려받기</button><button class="ghost" id="cp">CSV 복사</button></div></div>
+      ${API_URL?'':`<div class="card"><h3 style="font-size:24px">체험 모드</h3><p class="muted">지금은 이 브라우저에만 저장돼요. 반 전체가 쓰려면 함께 드린 설치 안내대로 Apps Script 주소를 연결하세요.</p><button class="ghost" id="rs">체험 데이터 처음으로</button><span id="rsq" class="hide"> 정말 지울까요? <button class="small" id="rsy">네, 지우기</button></span></div>`}`;
+    const csv=async()=>{const all=await api('teacherAll',{teacherPin:S.tpin});const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+      return '﻿'+['날짜,번호,이름,기분,글,별,선생님 댓글,주의'].concat(all.sort((a,b)=>a.date.localeCompare(b.date)||a.no-b.no).map(d=>[d.date,d.no,d.name,moodOf(d.mood).t,d.text,d.feedback&&d.feedback.stars||'',d.teacherComment,d.alert?'확인 필요':''].map(q).join(','))).join('\n');};
+    $('#dl').onclick=async()=>{try{const b=new Blob([await csv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='럭키즈_글똥누기_'+today()+'.csv';a.click();}catch(e){toast('다운로드가 막혀 있어요. 복사를 써 주세요.');}};
+    $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(await csv());toast('복사했어요. 엑셀에 붙여 넣으세요.');}catch(e){toast('복사가 막혀 있어요.');}};
+    if($('#rs')){$('#rs').onclick=()=>$('#rsq').classList.remove('hide');$('#rsy').onclick=async()=>{await api('resetDemo');toast('처음 상태로 돌렸어요.');viewTeacher();};}
+    return;
+  }
+  const {students,diaries}=await api('teacherDay',{teacherPin:S.tpin,date:S.date});
+  const by=new Map(diaries.map(d=>[String(d.no),d]));
+  const alerts=diaries.filter(d=>d.alert);
+  const counts=MOODS.map(m=>({m,n:diaries.filter(d=>d.mood===m.k).length})).filter(x=>x.n);
+  const max=Math.max(1,...counts.map(x=>x.n));
+  const order=[...diaries].sort((a,b)=>(b.alert-a.alert)||a.no-b.no);
+  pane.innerHTML=`<div class="card">
+    <div class="row" style="justify-content:space-between"><h3 style="font-size:26px">${esc(korDate(S.date))} 제출 ${diaries.length} / ${students.length}명</h3>
+      <input type="date" id="dt" value="${S.date}" style="width:auto"></div>
+    ${alerts.length?`<p style="color:var(--coral);margin:8px 0 0"><b class="jua">선생님 확인 필요 ${alerts.length}건</b> · 힘든 마음이나 위험 신호 낱말이 들어간 글이에요. 아래 맨 위에 있어요.</p>`:''}
+    <div class="grid">${students.map(s=>{const d=by.get(String(s.no));return `<div class="tile ${d?(d.alert?'warn':'done'):''}" title="${esc(s.name)}"><b>${esc(s.no)}</b>${d?moodOf(d.mood).e:esc(s.name)}</div>`;}).join('')}</div>
+    <p class="muted" style="margin:10px 0 0">아직 안 쓴 친구: ${esc(students.filter(s=>!by.has(String(s.no))).map(s=>s.no+'번 '+s.name).join(', ')||'없음')}</p>
+  </div>
+  ${counts.length?`<div class="card"><h3 style="font-size:20px">오늘 우리 반 기분</h3><div class="bars">${counts.map(x=>`<div class="b"><span>${x.m.e} ${x.m.t}</span><i style="width:${x.n/max*100}%"></i><span>${x.n}</span></div>`).join('')}</div></div>`:''}
+  <div class="card">${order.length?order.map(d=>`<div class="entry"><div class="meta"><span style="font-size:24px">${moodOf(d.mood).e}</span><b class="jua" style="color:var(--ink)">${esc(d.no)}번 ${esc(d.name)}</b>${d.alert?'<span class="badge">확인 필요</span>':''}${d.feedback&&d.feedback.stars?`<span class="stars" style="font-size:16px">${'★'.repeat(d.feedback.stars)}</span>`:''}</div>
+      <div class="txt">${esc(d.text)}</div>
+      <details><summary class="muted">자동 피드백 보기</summary>${fbHTML(d.feedback)}</details>
+      <div class="row" style="margin-top:8px"><input data-c="${esc(d.id)}" value="${esc(d.teacherComment)}" placeholder="선생님 댓글 (학생에게 보여요)" style="flex:1 1 220px"><button class="small" data-s="${esc(d.id)}">저장</button></div></div>`).join(''):'<p class="muted">이 날 제출된 글이 없어요.</p>'}</div>`;
+  $('#dt').onchange=e=>{S.date=e.target.value||today();viewTeacher();};
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const id=b.dataset.s;const v=document.querySelector(`[data-c="${CSS.escape(id)}"]`).value;try{await api('comment',{teacherPin:S.tpin,id,comment:v});toast('댓글을 저장했어요.');}catch(err){toast(String(err));}});
+}
+
+render();
+}
+</script>
+</body>
+</html>
